@@ -5,7 +5,7 @@
 
 export const SITE_URL = 'https://www.lidunax.com';
 export const SITE_NAME = 'LIDUNAX';
-export const DEFAULT_OG_IMAGE = `${SITE_URL}/logo2.webp`;
+export const DEFAULT_OG_IMAGE = `${SITE_URL}/logo2.png`; // /public/logo2.png (no existe logo2.webp)
 
 export type Lang = 'es' | 'en';
 export type HwKind = 'cpu' | 'cooler' | 'gpu' | 'psu' | 'case';
