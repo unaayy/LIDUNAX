@@ -5,11 +5,15 @@ import Footer from '../../components/Footer.astro';
 import '../../styles/global.css';
 import { SmartAffiliateCTA } from '../../components/SmartAffiliateCTA.tsx';
 import { useTranslations } from '../../i18n/utils';
+import SeoHead from '../../components/SeoHead.astro';
+import PopularCombinations from '../../components/PopularCombinations.astro';
+import { PSEO_LIMITS } from '../../config/pseo';
+import { hwName, buildMeta, buildTechArticleSchema, buildBreadcrumbSchema } from '../../utils/seo';
 
 // 1. GENERADOR DE RUTAS (pSEO)
 export async function getStaticPaths() {
-  const cases = casesData.slice(0, 40);
-  const gpus = gpusData.slice(0, 40);
+  const cases = casesData.slice(0, PSEO_LIMITS.caseGpu.cases);
+  const gpus = gpusData.slice(0, PSEO_LIMITS.caseGpu.gpus);
 
   const paths = [];
   const langs = [undefined, 'en'];
@@ -70,8 +74,8 @@ if (margin < 0) {
 const canonicalURL = new URL(Astro.url.pathname, 'https://www.lidunax.com');
 
 // 4. SEO: nombres normalizados y respuestas dinámicas
-const gpuFullName = `${gpu.brand} ${gpu.model}`;
-const caseFullName = `${pcCase.brand} ${pcCase.model}`;
+const gpuFullName = hwName(gpu, 'gpu');
+const caseFullName = hwName(pcCase, 'case');
 const marginLabel = margin > 0 ? `+${margin}mm` : `${margin}mm`;
 
 const faqAnswerFit = lang === 'en'
@@ -95,7 +99,7 @@ const faqAnswerRadiator = lang === 'en'
     ? `Sí, quedarían aproximadamente ${radiatorMargin}mm libres tras descontar el hueco que ocupan los ventiladores frontales (25mm), suficiente para un radiador AIO en la mayoría de los casos.`
     : `No es recomendable. Una vez descontado el espacio de los ventiladores frontales (25mm), el margen real es insuficiente (${radiatorMargin}mm), por lo que un radiador AIO frontal probablemente no encaje junto a esta gráfica.`);
 
-const metaDescription = `${gpuFullName} (${gpuLength}mm) vs ${caseFullName} (max ${caseMaxLength}mm): ${marginLabel} clearance. ${statusText.toLowerCase()}.`;
+const { title: seoTitle, description: seoDescription } = buildMeta('caseGpu', lang, { gpu: gpuFullName, case: caseFullName });
 
 const faqSchema = {
   '@context': 'https://schema.org',
@@ -122,46 +126,38 @@ const faqSchema = {
   ],
 };
 
-const breadcrumbSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'BreadcrumbList',
-  itemListElement: [
-    { '@type': 'ListItem', position: 1, name: lang === 'en' ? 'Home' : 'Inicio', item: `https://www.lidunax.com${langPrefix}/` },
-    { '@type': 'ListItem', position: 2, name: `${caseFullName} vs ${gpuFullName}`, item: canonicalURL.toString() },
+const breadcrumbSchema = buildBreadcrumbSchema({
+  lang,
+  url: canonicalURL.toString(),
+  currentName: `${gpuFullName} + ${caseFullName}`,
+  section: { name: lang === 'en' ? 'GPU + Case' : 'GPU + Caja', path: '/gpu-caja' },
+});
+
+const techArticleSchema = buildTechArticleSchema({
+  lang,
+  url: canonicalURL.toString(),
+  title: seoTitle,
+  description: seoDescription,
+  abstract: faqAnswerFit,
+  products: [
+    { name: gpuFullName, category: 'Graphics card' },
+    { name: caseFullName, category: 'PC case' },
   ],
-};
+});
+
+const schemas = [techArticleSchema, breadcrumbSchema, faqSchema];
 ---
 <html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{gpu.brand} {gpu.model} vs {pcCase.brand} {pcCase.model} - LIDUNAX</title>
     <link rel="icon" type="image/png" href="/logo2.webp?v=5" />
-    <meta name="description" content={metaDescription} />
-    <meta name="robots" content="index, follow, max-image-preview:large" />
-    <meta name="author" content="LIDUNAX" />
-
-    <meta property="og:type" content="article" />
-    <meta property="og:site_name" content="LIDUNAX" />
-    <meta property="og:locale" content={lang === 'en' ? 'en_US' : 'es_ES'} />
-    <meta property="og:title" content={`${gpuFullName} vs ${caseFullName} - LIDUNAX`} />
-    <meta property="og:description" content={metaDescription} />
-    <meta property="og:url" content={canonicalURL} />
-    <meta property="og:image" content="https://www.lidunax.com/logo2.webp" />
-
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={`${gpuFullName} vs ${caseFullName}`} />
-    <meta name="twitter:description" content={metaDescription} />
-    <meta name="twitter:image" content="https://www.lidunax.com/logo2.webp" />
+    <SeoHead title={seoTitle} description={seoDescription} lang={lang} schemas={schemas} />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;800;900&display=swap" />
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
-    <link rel="canonical" href={canonicalURL} />
-
-    <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
-    <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
   </head>
 
   <body class="bg-[#050507] text-white min-h-screen font-sans selection:bg-[#00ffff] selection:text-black">
@@ -495,6 +491,9 @@ const breadcrumbSchema = {
           </p>
         </details>
       </div>
+
+      <!-- Enlazado interno estratégico -->
+      <PopularCombinations lang={lang} focus="case-gpu" />
 
     </main>
 

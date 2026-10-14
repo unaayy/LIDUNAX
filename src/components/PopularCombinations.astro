@@ -1,0 +1,63 @@
+---
+/**
+ * Enlazado interno cruzado: "COMBINACIONES DE HARDWARE MÁS BUSCADAS".
+ * Server-rendered (enlaces <a> rastreables, sin JS) con estructura semántica
+ * <section> > <nav> > <ul> y anchor text descriptivo.
+ */
+import { getPopularGroups } from '../utils/popularCombos';
+import type { Lang } from '../utils/seo';
+
+interface Props {
+  lang: Lang;
+  /** Grupo a mostrar primero (el de la plantilla actual). */
+  focus?: 'cooler-cpu' | 'case-gpu' | 'psu-gpu-cpu';
+}
+
+const { lang, focus } = Astro.props;
+const isEn = lang === 'en';
+
+const groups = getPopularGroups(lang, Astro.url.pathname).sort(
+  (a, b) => Number(b.id === focus) - Number(a.id === focus),
+);
+---
+
+{groups.length > 0 && (
+  <section aria-labelledby="popular-combos-title" class="mb-16">
+    <h2 id="popular-combos-title" class="text-2xl font-bold font-orbitron mb-2 uppercase tracking-wide">
+      {isEn ? 'Most searched hardware combinations' : 'Combinaciones de hardware más buscadas'}
+    </h2>
+    <p class="text-slate-400 text-sm mb-8 max-w-2xl">
+      {isEn
+        ? 'Jump to the most requested compatibility, thermal and power analyses on LIDUNAX.'
+        : 'Accede a los análisis de compatibilidad, temperaturas y consumo más solicitados en LIDUNAX.'}
+    </p>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      {groups.map((group) => (
+        <nav
+          aria-labelledby={`popular-${group.id}`}
+          class="bg-[#0a0a0c] border border-white/5 rounded-[20px] p-6"
+        >
+          <h3 id={`popular-${group.id}`} class="font-orbitron text-[11px] text-[#00ffff] tracking-widest uppercase mb-2">
+            {group.heading}
+          </h3>
+          <p class="text-xs text-slate-500 mb-4 leading-relaxed">{group.intro}</p>
+          <ul class="space-y-3 text-sm">
+            {group.links.map((link) => (
+              <li class="flex items-start gap-2">
+                <span class="text-slate-600" aria-hidden="true">↳</span>
+                <a
+                  href={link.href}
+                  title={link.title}
+                  class="text-slate-300 hover:text-[#00ffff] transition-colors leading-snug"
+                >
+                  {link.anchor}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      ))}
+    </div>
+  </section>
+)}

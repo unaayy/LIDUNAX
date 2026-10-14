@@ -5,11 +5,15 @@ import Footer from '../../components/Footer.astro';
 import '../../styles/global.css';
 import { SmartAffiliateCTA } from '../../components/SmartAffiliateCTA.tsx';
 import { useTranslations } from '../../i18n/utils';
+import SeoHead from '../../components/SeoHead.astro';
+import PopularCombinations from '../../components/PopularCombinations.astro';
+import { PSEO_LIMITS } from '../../config/pseo';
+import { hwName, buildMeta, buildTechArticleSchema, buildBreadcrumbSchema } from '../../utils/seo';
 
 // 1. GENERADOR DE RUTAS AMBAS LENGUAS
 export async function getStaticPaths() {
-  const cpus = cpusData.slice(0, 100);
-  const coolers = coolersData.slice(0, 100);
+  const cpus = cpusData.slice(0, PSEO_LIMITS.cpuCooler.cpus);
+  const coolers = coolersData.slice(0, PSEO_LIMITS.cpuCooler.coolers);
 
   const paths = [];
   const langs = [undefined, 'en'];
@@ -92,22 +96,44 @@ const statement = lang === 'en'
   : `El análisis de compatibilidad térmica de Lidunax evalúa la generación de calor TDP del procesador ${cpu.brand} ${cpu.model} frente a la capacidad de disipación del disipador ${cooler.brand} ${cooler.model}, comprobando la compatibilidad de socket y el despeje físico.`;
 const statementWords = statement.split(' ');
 
+// 4. SEO: title/description por intención de búsqueda + JSON-LD
+const cpuName = hwName(cpu, 'cpu');
+const coolerName = hwName(cooler, 'cooler');
+const { title: seoTitle, description: seoDescription } = buildMeta('cpuCooler', lang, { cpu: cpuName, cooler: coolerName });
 const canonicalURL = new URL(Astro.url.pathname, 'https://www.lidunax.com');
+
+const schemas = [
+  buildTechArticleSchema({
+    lang,
+    url: canonicalURL.toString(),
+    title: seoTitle,
+    description: seoDescription,
+    abstract: statement,
+    products: [
+      { name: cpuName, category: 'CPU' },
+      { name: coolerName, category: isAIO ? 'AIO liquid CPU cooler' : 'CPU air cooler' },
+    ],
+  }),
+  buildBreadcrumbSchema({
+    lang,
+    url: canonicalURL.toString(),
+    currentName: `${cpuName} + ${coolerName}`,
+    section: { name: lang === 'en' ? 'CPU + Cooler' : 'CPU + Refrigeración', path: '/cpu-refrig' },
+  }),
+];
 ---
 
 <html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{cpu.brand} {cpu.model} vs {cooler.brand} {cooler.model} - LIDUNAX</title>
     <link rel="icon" type="image/png" href="/logo2.webp?v=5" />
-    <meta name="description" content={`${cooler.brand} ${cooler.model} vs ${cpu.brand} ${cpu.model} (${cpuTdp}W TDP)`} />
+    <SeoHead title={seoTitle} description={seoDescription} lang={lang} schemas={schemas} />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;800;900&display=swap" />
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
-    <link rel="canonical" href={canonicalURL} />
   </head>
 
   <body class="bg-[#050507] text-white min-h-screen font-sans selection:bg-[#00ffff] selection:text-black">
@@ -456,6 +482,9 @@ const canonicalURL = new URL(Astro.url.pathname, 'https://www.lidunax.com');
           </ul>
         </div>
       </section>
+
+      <!-- Enlazado interno estratégico -->
+      <PopularCombinations lang={lang} focus="cooler-cpu" />
 
     </main>
 

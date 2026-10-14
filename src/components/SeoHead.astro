@@ -1,0 +1,52 @@
+---
+/**
+ * Bloque SEO para <head>: title, description, canonical, hreflang, OpenGraph,
+ * Twitter Cards y JSON-LD. Pensado para las plantillas pSEO.
+ */
+import { SITE_URL, SITE_NAME, DEFAULT_OG_IMAGE } from '../utils/seo';
+
+interface Props {
+  title: string;
+  description: string;
+  lang: 'es' | 'en';
+  /** Esquemas JSON-LD (TechArticle, BreadcrumbList, FAQPage...). */
+  schemas?: Record<string, unknown>[];
+  ogImage?: string;
+}
+
+const { title, description, lang, schemas = [], ogImage = DEFAULT_OG_IMAGE } = Astro.props;
+
+const pathname = Astro.url.pathname;
+const canonical = new URL(pathname, SITE_URL).toString();
+
+// Ruta sin prefijo de idioma -> URLs alternas es / en
+const barePath = pathname.replace(/^\/en(?=\/|$)/, '') || '/';
+const urlEs = new URL(barePath, SITE_URL).toString();
+const urlEn = new URL(`/en${barePath === '/' ? '/' : barePath}`, SITE_URL).toString();
+---
+
+<title>{title}</title>
+<meta name="description" content={description} />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="author" content={SITE_NAME} />
+<link rel="canonical" href={canonical} />
+
+<link rel="alternate" hreflang="es" href={urlEs} />
+<link rel="alternate" hreflang="en" href={urlEn} />
+<link rel="alternate" hreflang="x-default" href={urlEs} />
+
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content={SITE_NAME} />
+<meta property="og:locale" content={lang === 'en' ? 'en_US' : 'es_ES'} />
+<meta property="og:locale:alternate" content={lang === 'en' ? 'es_ES' : 'en_US'} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={ogImage} />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImage} />
+
+{schemas.map((schema) => <script type="application/ld+json" set:html={JSON.stringify(schema)} />)}

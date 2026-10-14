@@ -6,12 +6,16 @@ import Footer from '../../components/Footer.astro';
 import '../../styles/global.css';
 import { SmartAffiliateCTA } from '../../components/SmartAffiliateCTA.tsx';
 import { useTranslations } from '../../i18n/utils';
+import SeoHead from '../../components/SeoHead.astro';
+import PopularCombinations from '../../components/PopularCombinations.astro';
+import { PSEO_LIMITS } from '../../config/pseo';
+import { hwName, buildMeta, buildTechArticleSchema, buildBreadcrumbSchema } from '../../utils/seo';
 
 // 1. GENERADOR DE RUTAS AMBAS LENGUAS
 export async function getStaticPaths() {
-  const psus = psusData.slice(0, 10);
-  const gpus = gpusData.slice(0, 10);
-  const cpus = cpusData.slice(0, 10);
+  const psus = psusData.slice(0, PSEO_LIMITS.psuGpuCpu.psus);
+  const gpus = gpusData.slice(0, PSEO_LIMITS.psuGpuCpu.gpus);
+  const cpus = cpusData.slice(0, PSEO_LIMITS.psuGpuCpu.cpus);
 
   const paths = [];
   const langs = [undefined, 'en'];
@@ -87,22 +91,46 @@ const statement = lang === 'en'
   : `El motor de telemetría de Lidunax analiza la curva de consumo en pico de la tarjeta gráfica ${gpu.brand} ${gpu.model} junto al procesador ${cpu.brand} ${cpu.model}, verificando si la fuente ${psu.brand} ${psu.model} de ${psuPower}W ofrece la entrega de corriente estable requerida.`;
 const statementWords = statement.split(' ');
 
+// SEO: title/description por intención de búsqueda + JSON-LD
+const psuName = hwName(psu, 'psu');
+const gpuName = hwName(gpu, 'gpu');
+const cpuName = hwName(cpu, 'cpu');
+const { title: seoTitle, description: seoDescription } = buildMeta('psuGpuCpu', lang, { psu: psuName, gpu: gpuName, cpu: cpuName });
 const canonicalURL = new URL(Astro.url.pathname, 'https://www.lidunax.com');
+
+const schemas = [
+  buildTechArticleSchema({
+    lang,
+    url: canonicalURL.toString(),
+    title: seoTitle,
+    description: seoDescription,
+    abstract: statement,
+    products: [
+      { name: psuName, category: 'Power supply unit' },
+      { name: gpuName, category: 'Graphics card' },
+      { name: cpuName, category: 'CPU' },
+    ],
+  }),
+  buildBreadcrumbSchema({
+    lang,
+    url: canonicalURL.toString(),
+    currentName: `${psuName} + ${cpuName} + ${gpuName}`,
+    section: { name: lang === 'en' ? 'Power Supply (PSU)' : 'Fuente de alimentación (PSU)', path: '/fuente-psu' },
+  }),
+];
 ---
 
 <html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{psu.brand} {psu.model} + {gpu.brand} {gpu.model} + {cpu.model} - LIDUNAX</title>
     <link rel="icon" type="image/png" href="/logo2.webp?v=5" />
-    <meta name="description" content={`PSU Power Telemetry: ${psuPower}W for ${gpu.brand} ${gpu.model} & ${cpu.model}`} />
+    <SeoHead title={seoTitle} description={seoDescription} lang={lang} schemas={schemas} />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;800;900&display=swap" />
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
-    <link rel="canonical" href={canonicalURL} />
   </head>
 
   <body class="bg-[#050507] text-white min-h-screen font-sans selection:bg-[#00ffff] selection:text-black">
@@ -366,6 +394,9 @@ const canonicalURL = new URL(Astro.url.pathname, 'https://www.lidunax.com');
           </ul>
         </div>
       </section>
+
+      <!-- Enlazado interno estratégico -->
+      <PopularCombinations lang={lang} focus="psu-gpu-cpu" />
 
     </main>
 
