@@ -107,8 +107,8 @@ Dataset propio, recopilado con los scripts de `scripts/`:
 Requisitos: **Node.js ≥ 22.12**
 
 ```bash
-git clone https://github.com/unaayy/pc-clearence-lab.git
-cd pc-clearence-lab
+git clone https://github.com/unaayy/LIDUNAX.git
+cd LIDUNAX
 npm install
 npm run dev        # http://localhost:4321
 npm run build      # genera el sitio estático en dist/
