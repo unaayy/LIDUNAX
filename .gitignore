@@ -6,3 +6,12 @@ urls_cases_list.txt
 .astro/
 dist/
 node_modules/
+
+# Python
+__pycache__/
+.venv/
+
+# Env
+.env
+.env.*
+!.env.example
