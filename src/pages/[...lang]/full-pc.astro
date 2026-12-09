@@ -2,6 +2,7 @@
 // src/pages/[...lang]/full-pc.astro
 import SearchInterfaceFullPc from '../../components/SearchInterfaceFullPc.jsx';
 import Footer from '../../components/Footer.astro';
+import SeoHead from '../../components/SeoHead.astro';
 import '../../styles/global.css';
 import { useTranslations } from '../../i18n/utils';
 
@@ -50,10 +51,22 @@ const statementWords = statement.split(' ');
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{lang === 'en' ? 'Full PC Builder & Compatibility | LIDUNAX' : 'Configurador PC Completo y Compatibilidad | LIDUNAX'}</title>
+    <SeoHead
+      title={lang === 'en' ? 'PC Builder: Check Full Component Compatibility | LIDUNAX' : 'Configurador de PC: comprueba la compatibilidad completa | LIDUNAX'}
+      description={lang === 'en' ? 'Check the physical, thermal and power compatibility of every PC component before you buy and build.' : 'Comprueba la compatibilidad física, térmica y de consumo de todos los componentes de tu PC antes de comprar y montar.'}
+      lang={lang}
+      ogType="website"
+      schemas={[{
+        '@context': 'https://schema.org',
+        '@type': 'WebApplication',
+        name: lang === 'en' ? 'PC Builder: Check Full Component Compatibility' : 'Configurador de PC: comprueba la compatibilidad completa',
+        url: canonicalURL.toString(),
+        applicationCategory: 'UtilitiesApplication',
+        operatingSystem: 'Web',
+        inLanguage: lang === 'en' ? 'en-US' : 'es-ES',
+      }]}
+    />
     <link rel="icon" type="image/png" href="/logo2.png" />
-    <meta name="description" content="Configurador de PC Completo. Verifica la compatibilidad física, térmica y energética de todos tus componentes antes de ensamblar tu setup." />
-    <link rel="canonical" href={canonicalURL} />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

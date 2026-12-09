@@ -2,6 +2,7 @@
 // src/pages/[...lang]/fuente-psu.astro
 import PsuSearchInterface from '../../components/PsuSearchInterface.jsx';
 import Footer from '../../components/Footer.astro';
+import SeoHead from '../../components/SeoHead.astro';
 import '../../styles/global.css';
 import { useTranslations } from '../../i18n/utils';
 
@@ -41,15 +42,27 @@ const statementWords = statement.split(' ');
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{lang === 'en' ? 'PSU Power Calculator & Wattage | LIDUNAX' : 'Calculadora de Fuente de Alimentación (PSU) y Vatios | LIDUNAX'}</title>
+    <SeoHead
+      title={lang === 'en' ? 'How Many Watts Does Your PC Need? PSU Calculator | LIDUNAX' : '¿Cuántos vatios necesita tu PC? Calculadora de fuente PSU | LIDUNAX'}
+      description={lang === 'en' ? 'Calculate the PSU wattage your PC needs for your CPU and GPU, with headroom for power spikes and ATX 3.0 compatibility.' : 'Calcula los vatios que necesita tu PC según tu CPU y GPU, con margen para picos de consumo y compatibilidad ATX 3.0.'}
+      lang={lang}
+      ogType="website"
+      schemas={[{
+        '@context': 'https://schema.org',
+        '@type': 'WebApplication',
+        name: lang === 'en' ? 'How Many Watts Does Your PC Need? PSU Calculator' : '¿Cuántos vatios necesita tu PC? Calculadora de fuente PSU',
+        url: canonicalURL.toString(),
+        applicationCategory: 'UtilitiesApplication',
+        operatingSystem: 'Web',
+        inLanguage: lang === 'en' ? 'en-US' : 'es-ES',
+      }]}
+    />
     <link rel="icon" type="image/png" href="/logo2.png" />
-    <meta name="description" content={lang === 'en' ? 'Calculate real PSU wattage needed for your CPU and GPU. ATX 3.0 compatibility.' : 'Calcula los vatios reales que necesita tu PC según tu CPU y GPU. Verifica compatibilidad ATX 3.0.'} />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;800;900&display=swap" />
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
-    <link rel="canonical" href={canonicalURL} />
   </head>
 
   <body class="bg-[#050507] text-white min-h-screen relative overflow-x-hidden flex flex-col justify-between selection:bg-[#00ffff] selection:text-black">

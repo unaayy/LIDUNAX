@@ -2,6 +2,7 @@
 // src/pages/[...lang]/gpu-caja.astro
 import SearchInterface from '../../components/SearchInterface.jsx';
 import Footer from '../../components/Footer.astro';
+import SeoHead from '../../components/SeoHead.astro';
 import '../../styles/global.css';
 import { useTranslations } from '../../i18n/utils';
 
@@ -38,10 +39,22 @@ const pairs = cases.slice(0, 3).flatMap((caseItem) =>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{lang === 'en' ? 'GPU & Case Compatibility Checker | LIDUNAX' : 'LIDUNAX - Comprobador físico de hardware y compatibilidad'}</title>
+    <SeoHead
+      title={lang === 'en' ? 'Will Your GPU Fit Your Case? Compatibility Checker | LIDUNAX' : '¿Cabe tu GPU en tu caja? Comprobador de compatibilidad | LIDUNAX'}
+      description={lang === 'en' ? 'Check whether your graphics card fits your case: GPU length and height, front radiator space and power cable clearance, in millimeters.' : 'Comprueba si tu tarjeta gráfica cabe en tu caja: longitud y altura de la GPU, radiador frontal y margen para el cable de alimentación, en milímetros.'}
+      lang={lang}
+      ogType="website"
+      schemas={[{
+        '@context': 'https://schema.org',
+        '@type': 'WebApplication',
+        name: lang === 'en' ? 'Will Your GPU Fit Your Case? Compatibility Checker' : '¿Cabe tu GPU en tu caja? Comprobador de compatibilidad',
+        url: canonicalURL.toString(),
+        applicationCategory: 'UtilitiesApplication',
+        operatingSystem: 'Web',
+        inLanguage: lang === 'en' ? 'en-US' : 'es-ES',
+      }]}
+    />
     <link rel="icon" type="image/png" href="/logo2.png" />
-    <meta name="description" content="Verifica el espacio libre, holguras y compatibilidad física entre tu chasis y tarjeta gráfica en LIDUNAX." />
-    <link rel="canonical" href={canonicalURL} />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

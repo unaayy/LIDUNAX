@@ -2,6 +2,7 @@
 // src/pages/[...lang]/cpu-refrig.astro
 import CpuCoolerSearchInterface from '../../components/CpuCoolerSearchInterface.jsx';
 import Footer from '../../components/Footer.astro';
+import SeoHead from '../../components/SeoHead.astro';
 import '../../styles/global.css';
 import { useTranslations } from '../../i18n/utils';
 
@@ -33,10 +34,22 @@ const statementWords = statement.split(' ');
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{lang === 'en' ? 'CPU & Cooler Compatibility Calculator | LIDUNAX' : 'Calculadora de CPU y Refrigeración (Térmica) | LIDUNAX'}</title>
+    <SeoHead
+      title={lang === 'en' ? 'Is Your CPU Cooler Enough? Compatibility Checker | LIDUNAX' : '¿Es suficiente tu disipador para tu CPU? | LIDUNAX'}
+      description={lang === 'en' ? 'Check whether your air cooler or AIO is enough for your CPU: temperatures, socket support and RAM clearance before you buy.' : 'Comprueba si tu disipador de aire o líquida AIO basta para tu procesador: temperaturas, socket y holgura con la RAM antes de comprar.'}
+      lang={lang}
+      ogType="website"
+      schemas={[{
+        '@context': 'https://schema.org',
+        '@type': 'WebApplication',
+        name: lang === 'en' ? 'Is Your CPU Cooler Enough? Compatibility Checker' : '¿Es suficiente tu disipador para tu CPU?',
+        url: canonicalURL.toString(),
+        applicationCategory: 'UtilitiesApplication',
+        operatingSystem: 'Web',
+        inLanguage: lang === 'en' ? 'en-US' : 'es-ES',
+      }]}
+    />
     <link rel="icon" type="image/png" href="/logo2.png" />
-    <meta name="description" content="Verifica la compatibilidad térmica entre tu procesador Intel/AMD y disipadores de aire o líquidas AIO." />
-    <link rel="canonical" href={canonicalURL} />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

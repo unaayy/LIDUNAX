@@ -1,6 +1,6 @@
 {
-  "site.title": "LIDUNAX - Comprobador de Hardware y Compatibilidad Física",
-  "site.description": "Analizador dinámico de compatibilidad física para configuraciones de PC. Valida dimensiones de GPU, CPU, fuentes y chasis.",
+  "site.title": "Comprobador de compatibilidad PC: GPU, caja, CPU y fuente | LIDUNAX",
+  "site.description": "Comprueba antes de comprar si tu GPU cabe en la caja, si el disipador basta para tu CPU y cuántos vatios necesita tu fuente. Medidas y márgenes en milímetros.",
   "hero.title": "LIDUNAX",
   "hero.subtitle": "Selecciona los componentes que deseas analizar para tu próxima configuración.",
   "nav.home": "Inicio",

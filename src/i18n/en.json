@@ -1,6 +1,6 @@
 {
-  "site.title": "LIDUNAX - Hardware & Physical Compatibility Checker",
-  "site.description": "Dynamic physical clearance analyzer for PC builds. Validate exact GPU, CPU, PSU, and chassis dimensions.",
+  "site.title": "PC Compatibility Checker: GPU, Case, CPU Cooler & PSU | LIDUNAX",
+  "site.description": "Check before you buy whether your GPU fits your case, your cooler is enough for your CPU and how many watts your PSU needs. Clearances in millimeters.",
   "hero.title": "LIDUNAX",
   "hero.subtitle": "Select the components you want to analyze for your next PC build.",
   "nav.home": "Home",
