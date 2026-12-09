@@ -15,8 +15,8 @@ const canonicalURL = new URL(Astro.url.pathname, 'https://www.lidunax.com');
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{lang === 'en' ? 'Legal Notice & Affiliation - Terms | LIDUNAX' : 'Aviso Legal y Afiliación - Términos | LIDUNAX'}</title>
-    <link rel="icon" type="image/png" href="/logo2.webp?v=5" />
-    <meta name="description" content="Términos de uso, exención de responsabilidad sobre telemetría de hardware y divulgación del programa de afiliados de Lidunax." />
+    <link rel="icon" type="image/png" href="/logo2.png" />
+    <meta name="description" content={lang === 'en' ? 'Terms of use, hardware telemetry disclaimer and Lidunax affiliate programme disclosure.' : 'Términos de uso, exención de responsabilidad sobre telemetría de hardware y divulgación del programa de afiliados de Lidunax.'} />
     <link rel="canonical" href={canonicalURL} />
 
     <!-- Carga de Orbitron -->

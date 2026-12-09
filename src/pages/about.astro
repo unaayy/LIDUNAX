@@ -14,9 +14,9 @@ const canonicalURL = new URL(Astro.url.pathname, 'https://www.lidunax.com');
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Sobre Nosotros - Telemetría de Montaje | LIDUNAX</title>
-    <link rel="icon" type="image/png" href="/logo2.webp?v=5" />
-    <meta name="description" content="Conoce la filosofía técnica de Lidunax: la plataforma de metrología especializada en el cálculo de holguras físicas y compatibilidad de hardware para PC." />
+    <title>{lang === 'en' ? 'About Us - Build Telemetry | LIDUNAX' : 'Sobre Nosotros - Telemetría de Montaje | LIDUNAX'}</title>
+    <link rel="icon" type="image/png" href="/logo2.png" />
+    <meta name="description" content={lang === 'en' ? 'Meet Lidunax: the metrology platform specialised in physical clearance calculation and PC hardware compatibility.' : 'Conoce la filosofía técnica de Lidunax: la plataforma de metrología especializada en el cálculo de holguras físicas y compatibilidad de hardware para PC.'} />
     <link rel="canonical" href={canonicalURL} />
 
     <!-- Carga de Orbitron -->

@@ -1,0 +1,7 @@
+---
+// Ruta EN de /privacidad: reutiliza la página bilingüe de src/pages/privacidad.astro, que
+// detecta el idioma desde la URL (/en/...). Sin esto, los enlaces /en/privacidad
+// del nav/footer y la redirección automática de idioma caían en soft-404.
+import Page from '../privacidad.astro';
+---
+<Page />

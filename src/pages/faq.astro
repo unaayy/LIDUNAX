@@ -58,9 +58,9 @@ const faqs = lang === 'en' ? [
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{t('faq.title') || 'Preguntas Frecuentes (FAQ) - LIDUNAX'}</title>
-    <link rel="icon" type="image/png" href="/logo2.webp?v=5" />
-    <meta name="description" content="Resolvemos dudas técnicas sobre tolerancias físicas, holguras de GPU, instalación de radiadores AIO y márgenes de cableado 12VHPWR en el ensamble de PC." />
+    <title>{lang === 'en' ? 'Frequently Asked Questions (FAQ) - LIDUNAX' : 'Preguntas Frecuentes (FAQ) - LIDUNAX'}</title>
+    <link rel="icon" type="image/png" href="/logo2.png" />
+    <meta name="description" content={lang === 'en' ? 'Answers on physical tolerances, GPU clearances, AIO radiator installation and 12VHPWR cable margins in PC building.' : 'Resolvemos dudas técnicas sobre tolerancias físicas, holguras de GPU, instalación de radiadores AIO y márgenes de cableado 12VHPWR en el ensamble de PC.'} />
     <link rel="canonical" href={canonicalURL} />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />

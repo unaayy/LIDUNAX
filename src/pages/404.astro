@@ -1,0 +1,84 @@
+---
+// Página 404 real: Astro genera dist/404.html y Cloudflare Pages la sirve
+// con estado 404. Sin ella, cualquier URL inexistente devolvía la home
+// (soft-404), dañando la indexación. Recupera al visitante hacia las
+// herramientas en vez de dejarlo en un callejón sin salida.
+import Footer from '../components/Footer.astro';
+import '../styles/global.css';
+
+const tools = [
+  { href: '/gpu-caja', es: 'GPU + Caja: ¿cabe la gráfica?', en: 'GPU + Case: does it fit?' },
+  { href: '/cpu-refrig', es: 'CPU + Refrigeración: alturas y socket', en: 'CPU + Cooler: heights & socket' },
+  { href: '/fuente-psu', es: 'Fuente / PSU: vatios necesarios', en: 'PSU: wattage you need' },
+  { href: '/full-pc', es: 'PC completo: escáner de compatibilidad', en: 'Full PC: compatibility scan' },
+  { href: '/faq', es: 'Preguntas frecuentes', en: 'FAQ' },
+];
+---
+
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>404 · Página no encontrada | LIDUNAX</title>
+    <meta name="robots" content="noindex, follow" />
+    <link rel="icon" type="image/png" href="/logo2.png" />
+    <meta
+      name="description"
+      content="Esta página no existe en LIDUNAX. Comprueba la compatibilidad física de tu PC: GPU y caja, CPU y refrigeración, fuente y PC completo."
+    />
+  </head>
+  <body class="bg-[#050507] text-white min-h-screen flex flex-col justify-between selection:bg-[#00ffff] selection:text-black">
+    <main class="w-full max-w-3xl mx-auto px-4 pt-24 pb-16 text-center space-y-8">
+      <p class="text-xs font-mono tracking-widest text-[#00ffff] uppercase">// Error 404</p>
+      <h1 id="nf-title" class="text-3xl sm:text-5xl font-bold tracking-widest uppercase">
+        Página no encontrada
+      </h1>
+      <p id="nf-text" class="text-slate-400 text-sm sm:text-base leading-relaxed max-w-xl mx-auto">
+        La URL que buscas no existe o ha cambiado. Sigue comprobando la
+        compatibilidad física de tu PC desde una de estas herramientas:
+      </p>
+      <nav aria-label="Herramientas LIDUNAX" class="text-left max-w-xl mx-auto">
+        <ul class="space-y-3">
+          {tools.map((tool) => (
+            <li>
+              <a
+                href={tool.href}
+                data-href={tool.href}
+                data-es={tool.es}
+                data-en={tool.en}
+                class="block rounded-2xl border border-white/10 bg-white/[0.02] px-5 py-4 text-slate-200 hover:border-[#00ffff]/50 hover:text-[#00ffff] transition-colors"
+              >
+                {tool.es}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <p>
+        <a id="nf-home" href="/" class="text-sm font-mono text-[#00ffff] hover:underline">
+          ← Volver al inicio
+        </a>
+      </p>
+    </main>
+    <Footer />
+    <script is:inline>
+      // La 404 es un único HTML estático: si la URL caída era /en/...,
+      // mostramos la versión en inglés y prefijamos los enlaces.
+      (function () {
+        if (!window.location.pathname.startsWith('/en/')) return;
+        document.documentElement.lang = 'en';
+        document.title = '404 · Page not found | LIDUNAX';
+        document.getElementById('nf-title').textContent = 'Page not found';
+        document.getElementById('nf-text').textContent =
+          'The URL you are looking for does not exist or has moved. Keep checking your PC physical compatibility with one of these tools:';
+        document.querySelectorAll('a[data-href]').forEach(function (a) {
+          a.href = '/en' + a.dataset.href;
+          a.textContent = a.dataset.en;
+        });
+        var home = document.getElementById('nf-home');
+        home.href = '/en/';
+        home.textContent = '← Back to home';
+      })();
+    </script>
+  </body>
+</html>

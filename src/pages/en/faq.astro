@@ -1,0 +1,7 @@
+---
+// Ruta EN de /faq: reutiliza la página bilingüe de src/pages/faq.astro, que
+// detecta el idioma desde la URL (/en/...). Sin esto, los enlaces /en/faq
+// del nav/footer y la redirección automática de idioma caían en soft-404.
+import Page from '../faq.astro';
+---
+<Page />

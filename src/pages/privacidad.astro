@@ -15,8 +15,8 @@ const canonicalURL = new URL(Astro.url.pathname, 'https://www.lidunax.com');
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{lang === 'en' ? 'Privacy Policy & Cookies - Data Protection | LIDUNAX' : 'Política de Privacidad y Cookies - Protección de Datos | LIDUNAX'}</title>
-    <link rel="icon" type="image/png" href="/logo2.webp?v=5" />
-    <meta name="description" content="Política de privacidad de Lidunax: tratamiento de datos anónimos, política de cookies, publicidad de Google AdSense y programa de afiliados." />
+    <link rel="icon" type="image/png" href="/logo2.png" />
+    <meta name="description" content={lang === 'en' ? 'Lidunax privacy policy: anonymous data processing, cookie policy, Google AdSense advertising and affiliate programme.' : 'Política de privacidad de Lidunax: tratamiento de datos anónimos, política de cookies, publicidad de Google AdSense y programa de afiliados.'} />
     <link rel="canonical" href={canonicalURL} />
 
     <!-- Carga de Orbitron -->
