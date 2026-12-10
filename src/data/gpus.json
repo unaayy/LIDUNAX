@@ -6,7 +6,7 @@
     "model": "MSI GeForce RTX 3060 Ventus 2X 12G",
     "lengthMM": 235,
     "slots": null,
-    "tdp": null
+    "tdp": 170
   },
   {
     "type": "gpu",
@@ -24,7 +24,7 @@
     "model": "MSI SHADOW 3X OC",
     "lengthMM": 303,
     "slots": null,
-    "tdp": null
+    "tdp": 300
   },
   {
     "type": "gpu",
@@ -33,7 +33,7 @@
     "model": "Gigabyte WINDFORCE OC SFF",
     "lengthMM": 282,
     "slots": null,
-    "tdp": null
+    "tdp": 250
   },
   {
     "type": "gpu",
@@ -78,7 +78,7 @@
     "model": "Asus ROG Astral OC",
     "lengthMM": 358,
     "slots": null,
-    "tdp": null
+    "tdp": 600
   },
   {
     "type": "gpu",
@@ -141,7 +141,7 @@
     "model": "MSI VENTUS 3X OC",
     "lengthMM": 303,
     "slots": null,
-    "tdp": null
+    "tdp": 300
   },
   {
     "type": "gpu",
@@ -276,7 +276,7 @@
     "model": "NVIDIA Founders Edition",
     "lengthMM": 304,
     "slots": null,
-    "tdp": null
+    "tdp": 575
   },
   {
     "type": "gpu",
@@ -1761,7 +1761,7 @@
     "model": "Asus ROG Astral OC",
     "lengthMM": 358,
     "slots": null,
-    "tdp": null
+    "tdp": 600
   },
   {
     "type": "gpu",

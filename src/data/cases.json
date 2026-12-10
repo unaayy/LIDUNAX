@@ -20,8 +20,8 @@
     "slug": "nzxt-h5-flow-2024",
     "brand": "NZXT",
     "model": "NZXT H5 Flow (2024)",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 410,
+    "maxCoolerHeightMM": 170
   },
   {
     "type": "case",
@@ -44,8 +44,8 @@
     "slug": "corsair-4000d-airflow",
     "brand": "Corsair",
     "model": "Corsair 4000D Airflow",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 360,
+    "maxCoolerHeightMM": 170
   },
   {
     "type": "case",
@@ -108,8 +108,8 @@
     "slug": "fractal-design-north",
     "brand": "Fractal",
     "model": "Fractal Design North",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 355,
+    "maxCoolerHeightMM": 170
   },
   {
     "type": "case",
@@ -140,8 +140,8 @@
     "slug": "nzxt-h5-flow-2024",
     "brand": "NZXT",
     "model": "NZXT H5 Flow (2024)",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 410,
+    "maxCoolerHeightMM": 170
   },
   {
     "type": "case",
@@ -180,8 +180,8 @@
     "slug": "lian-li-o11d-evo-rgb",
     "brand": "Lian",
     "model": "Lian Li O11D EVO RGB",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 455,
+    "maxCoolerHeightMM": 167
   },
   {
     "type": "case",
@@ -308,16 +308,16 @@
     "slug": "lian-li-lancool-216-rgb",
     "brand": "Lian",
     "model": "Lian Li LANCOOL 216 RGB",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 392,
+    "maxCoolerHeightMM": 180
   },
   {
     "type": "case",
     "slug": "hyte-y70",
     "brand": "HYTE",
     "model": "HYTE Y70",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 422,
+    "maxCoolerHeightMM": 180
   },
   {
     "type": "case",
@@ -364,24 +364,24 @@
     "slug": "fractal-design-north",
     "brand": "Fractal",
     "model": "Fractal Design North",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 355,
+    "maxCoolerHeightMM": 170
   },
   {
     "type": "case",
     "slug": "hyte-y70",
     "brand": "HYTE",
     "model": "HYTE Y70",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 422,
+    "maxCoolerHeightMM": 180
   },
   {
     "type": "case",
     "slug": "lian-li-o11d-evo-rgb",
     "brand": "Lian",
     "model": "Lian Li O11D EVO RGB",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 455,
+    "maxCoolerHeightMM": 167
   },
   {
     "type": "case",
@@ -596,8 +596,8 @@
     "slug": "corsair-4000d-airflow",
     "brand": "Corsair",
     "model": "Corsair 4000D Airflow",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 360,
+    "maxCoolerHeightMM": 170
   },
   {
     "type": "case",
@@ -636,8 +636,8 @@
     "slug": "fractal-design-north",
     "brand": "Fractal",
     "model": "Fractal Design North",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 355,
+    "maxCoolerHeightMM": 170
   },
   {
     "type": "case",
@@ -1308,8 +1308,8 @@
     "slug": "fractal-design-north",
     "brand": "Fractal",
     "model": "Fractal Design North",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 355,
+    "maxCoolerHeightMM": 170
   },
   {
     "type": "case",
@@ -1484,8 +1484,8 @@
     "slug": "hyte-y70",
     "brand": "HYTE",
     "model": "HYTE Y70",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 422,
+    "maxCoolerHeightMM": 180
   },
   {
     "type": "case",
@@ -1700,8 +1700,8 @@
     "slug": "lian-li-lancool-216-rgb",
     "brand": "Lian",
     "model": "Lian Li LANCOOL 216 RGB",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 392,
+    "maxCoolerHeightMM": 180
   },
   {
     "type": "case",
@@ -2284,8 +2284,8 @@
     "slug": "hyte-y70",
     "brand": "HYTE",
     "model": "HYTE Y70",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 422,
+    "maxCoolerHeightMM": 180
   },
   {
     "type": "case",
@@ -2604,8 +2604,8 @@
     "slug": "hyte-y70",
     "brand": "HYTE",
     "model": "HYTE Y70",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 422,
+    "maxCoolerHeightMM": 180
   },
   {
     "type": "case",
@@ -3388,8 +3388,8 @@
     "slug": "corsair-4000d-airflow",
     "brand": "Corsair",
     "model": "Corsair 4000D Airflow",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 360,
+    "maxCoolerHeightMM": 170
   },
   {
     "type": "case",
@@ -3748,8 +3748,8 @@
     "slug": "hyte-y70",
     "brand": "HYTE",
     "model": "HYTE Y70",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 422,
+    "maxCoolerHeightMM": 180
   },
   {
     "type": "case",
@@ -4388,8 +4388,8 @@
     "slug": "hyte-y70",
     "brand": "HYTE",
     "model": "HYTE Y70",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 422,
+    "maxCoolerHeightMM": 180
   },
   {
     "type": "case",
@@ -4660,8 +4660,8 @@
     "slug": "corsair-4000d-airflow",
     "brand": "Corsair",
     "model": "Corsair 4000D Airflow",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 360,
+    "maxCoolerHeightMM": 170
   },
   {
     "type": "case",

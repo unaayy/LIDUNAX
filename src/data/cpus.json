@@ -4,7 +4,7 @@
     "slug": "amd-ryzen-7-9800x3d",
     "brand": "",
     "model": "AMD Ryzen 7 9800X3D",
-    "socket": null,
+    "socket": "AM5",
     "tdp": 120,
     "includesCooler": false
   },
@@ -13,7 +13,7 @@
     "slug": "amd-ryzen-7-7800x3d",
     "brand": "",
     "model": "AMD Ryzen 7 7800X3D",
-    "socket": null,
+    "socket": "AM5",
     "tdp": 120,
     "includesCooler": false
   },
@@ -391,7 +391,7 @@
     "slug": "amd-ryzen-7-5800x3d",
     "brand": "",
     "model": "AMD Ryzen 7 5800X3D",
-    "socket": null,
+    "socket": "AM4",
     "tdp": 105,
     "includesCooler": false
   },
@@ -823,7 +823,7 @@
     "slug": "amd-ryzen-7-7800x3d",
     "brand": "",
     "model": "AMD Ryzen 7 7800X3D",
-    "socket": null,
+    "socket": "AM5",
     "tdp": 120,
     "includesCooler": false
   },

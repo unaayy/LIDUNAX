@@ -55,8 +55,8 @@ const langPrefix = lang === 'en' ? '/en' : '';
 // Configuración dinámica de tiendas por idioma
 const currentLang = lang;
 
-const psuQuery = `${psu.brand} ${psu.model}`.trim();
-const gpuQuery = `${gpu.brand} ${gpu.model}`.trim();
+const psuQuery = hwName(psu, 'psu');
+const gpuQuery = hwName(gpu, 'gpu');
 
 // TDP reales del dataset; si falta alguno no se publica veredicto (sin fallbacks inventados)
 const gpuTdp = gpu.tdp ?? gpu.watts ?? null;

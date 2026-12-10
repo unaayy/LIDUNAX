@@ -45,8 +45,8 @@ const langPrefix = lang === 'en' ? '/en' : '';
 
 const currentLang = lang;
 
-const caseQuery = `${pcCase.brand} ${pcCase.model}`.trim();
-const gpuQuery = `${gpu.brand} ${gpu.model}`.trim();
+const caseQuery = hwName(pcCase, 'case');
+const gpuQuery = hwName(gpu, 'gpu');
 
 // 3. CÁLCULOS Y ESTADOS (sin inventar medidas: si falta el dato, no hay veredicto)
 const caseMaxLength = pcCase.maxGpuLengthMM ?? pcCase.maxGpuLength ?? null;

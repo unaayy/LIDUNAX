@@ -6,7 +6,7 @@
     "model": "Thermalright Peerless Assassin 120 SE",
     "isLiquid": false,
     "radiatorSizeMM": null,
-    "heightMM": null
+    "heightMM": 155
   },
   {
     "type": "cooler",
@@ -868,8 +868,8 @@
     "slug": "arctic-liquid-freezer-iii-360",
     "brand": "",
     "model": "ARCTIC Liquid Freezer III 360",
-    "isLiquid": false,
-    "radiatorSizeMM": null,
+    "isLiquid": true,
+    "radiatorSizeMM": 360,
     "heightMM": null
   },
   {
@@ -1005,7 +1005,7 @@
     "model": "Thermalright Peerless Assassin 120 SE",
     "isLiquid": false,
     "radiatorSizeMM": null,
-    "heightMM": null
+    "heightMM": 155
   },
   {
     "type": "cooler",

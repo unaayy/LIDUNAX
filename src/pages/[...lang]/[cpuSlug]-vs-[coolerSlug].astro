@@ -46,8 +46,8 @@ const langPrefix = lang === 'en' ? '/en' : '';
 // Configuración dinámica de tiendas por idioma
 const currentLang = lang;
 
-const cpuQuery = `${cpu.brand} ${cpu.model}`.trim();
-const coolerQuery = `${cooler.brand} ${cooler.model}`.trim();
+const cpuQuery = hwName(cpu, 'cpu');
+const coolerQuery = hwName(cooler, 'cooler');
 
 // 3. MOTOR DE CÁLCULO TÉRMICO (sin inventar capacidad: si falta la medida, no hay veredicto)
 const cpuTdp = cpu.tdp ?? cpu.watts ?? null;
