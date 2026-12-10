@@ -2,6 +2,7 @@
 // src/pages/[...lang]/build.astro
 import FullPcAnalyzer from '../../components/FullPcAnalyzer.jsx';
 import Footer from '../../components/Footer.astro';
+import SeoHead from '../../components/SeoHead.astro';
 import '../../styles/global.css';
 
 import cases from '../../data/cases.json';
@@ -42,15 +43,28 @@ const canonicalURL = new URL(Astro.url.pathname, 'https://www.lidunax.com');
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{lang === 'en' ? 'Full PC Audit Report - LIDUNAX' : 'Auditoría Final PC Completo - LIDUNAX'}</title>
+    <SeoHead
+      title={lang === 'en' ? 'Full PC Compatibility Audit Before You Buy | LIDUNAX' : 'Auditoría de compatibilidad de PC completo antes de comprar | LIDUNAX'}
+      description={lang === 'en' ? 'Audit your full PC build before buying: socket, cooler clearance, GPU fit and PSU headroom checked together in millimeters and watts.' : 'Audita tu PC completo antes de comprar: socket, holgura del disipador, espacio de la GPU y margen de la fuente comprobados juntos en milímetros y vatios.'}
+      lang={lang}
+      ogType="website"
+      schemas={[{
+        '@context': 'https://schema.org',
+        '@type': 'WebApplication',
+        name: lang === 'en' ? 'LIDUNAX Full PC Compatibility Audit' : 'Auditoría de compatibilidad de PC completo LIDUNAX',
+        url: canonicalURL.toString(),
+        applicationCategory: 'UtilitiesApplication',
+        operatingSystem: 'Web',
+        inLanguage: lang === 'en' ? 'en' : 'es',
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+      }]}
+    />
     <link rel="icon" type="image/png" href="/logo2.png" />
-    <meta name="description" content={lang === 'en' ? 'Millimeter compatibility audit: Socket, Thermodynamics, Clearances and PSU.' : 'Reporte de compatibilidad cruzada al milímetro: Socket, Termodinámica, Holguras y PSU.'} />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;800;900&display=swap" />
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
-    <link rel="canonical" href={canonicalURL} />
   </head>
 
   <body class="bg-[#050507] text-white min-h-screen font-sans selection:bg-[#00ffff] selection:text-black relative overflow-x-hidden">

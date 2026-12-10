@@ -3,6 +3,7 @@
 import SearchInterfaceFullPc from '../../components/SearchInterfaceFullPc.jsx';
 import Footer from '../../components/Footer.astro';
 import SeoHead from '../../components/SeoHead.astro';
+import PopularCombinations from '../../components/PopularCombinations.astro';
 import '../../styles/global.css';
 import { useTranslations } from '../../i18n/utils';
 
@@ -184,6 +185,9 @@ const statementWords = statement.split(' ');
           </div>
         </section>
 
+        <div class="mt-24">
+          <PopularCombinations lang={lang} />
+        </div>
       </main>
 
       <Footer />
