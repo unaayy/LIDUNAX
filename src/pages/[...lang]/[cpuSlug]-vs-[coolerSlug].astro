@@ -49,39 +49,46 @@ const currentLang = lang;
 const cpuQuery = `${cpu.brand} ${cpu.model}`.trim();
 const coolerQuery = `${cooler.brand} ${cooler.model}`.trim();
 
-// 3. MOTOR DE CÁLCULO TÉRMICO
-const cpuTdp = cpu.tdp || cpu.watts || 120;
+// 3. MOTOR DE CÁLCULO TÉRMICO (sin inventar capacidad: si falta la medida, no hay veredicto)
+const cpuTdp = cpu.tdp ?? cpu.watts ?? null;
+const coolerSizeMM = (cooler.type === 'AIO' || cooler.isLiquid) ? (cooler.radiatorSizeMM ?? null) : (cooler.heightMM ?? null);
+const unknownLabel = lang === 'en' ? 'No verified data' : 'Sin dato verificado';
 
 const getCoolerCapacity = (cooler) => {
   if (cooler.type === 'AIO' || cooler.isLiquid) {
+    if (cooler.radiatorSizeMM == null) return null;
     if (cooler.radiatorSizeMM >= 360) return 320;
     if (cooler.radiatorSizeMM >= 280) return 280;
     if (cooler.radiatorSizeMM >= 240) return 250;
     return 200;
   }
-  if (cooler.heightMM >= 162) return 250; 
-  if (cooler.heightMM >= 155) return 230; 
-  return 180; 
+  if (cooler.heightMM == null) return null;
+  if (cooler.heightMM >= 162) return 250;
+  if (cooler.heightMM >= 155) return 230;
+  return 180;
 };
 
 const coolerCapacity = getCoolerCapacity(cooler);
-const margin = coolerCapacity - cpuTdp;
+const hasData = cpuTdp != null && coolerCapacity != null;
+const margin = hasData ? coolerCapacity - cpuTdp : null;
 
-let status = 'verde';
-let colorHex = '#10b981';
-let statusText = lang === 'en' ? 'OPTIMAL THERMAL CLEARANCE' : 'DESPEJE TÉRMICO ÓPTIMO';
-let statusMessage = lang === 'en' ? 'STABLE TEMPS / NO THROTTLING' : 'TEMPERATURAS ESTABLES / SIN THROTTLING';
+let status = 'sin-datos';
+let colorHex = '#94a3b8';
+let statusText = lang === 'en' ? 'NO VERIFIED DATA' : 'SIN DATOS VERIFICADOS';
+let statusMessage = lang === 'en' ? 'COOLER SIZE NOT IN DATASET' : 'MEDIDA DEL DISIPADOR NO VERIFICADA';
 
-if (margin < -15) {
-  status = 'rojo';
-  colorHex = '#f43f5e';
+if (hasData && margin < -15) {
+  status = 'rojo'; colorHex = '#f43f5e';
   statusText = lang === 'en' ? 'CRITICAL / THERMAL THROTTLING' : 'CRÍTICO / THROTTLING TÉRMICO';
   statusMessage = lang === 'en' ? 'SEVERE DISSIPATION DEFICIT' : 'DÉFICIT DE DISIPACIÓN SEVERO';
-} else if (margin < 20) {
-  status = 'amarillo';
-  colorHex = '#fbbf24';
+} else if (hasData && margin < 20) {
+  status = 'amarillo'; colorHex = '#fbbf24';
   statusText = lang === 'en' ? 'TIGHT THERMAL MARGIN' : 'MARGEN TÉRMICO AJUSTADO';
   statusMessage = lang === 'en' ? 'WARNING UNDER MAXIMUM LOAD' : 'ADVERTENCIA BAJO CARGA MÁXIMA';
+} else if (hasData) {
+  status = 'verde'; colorHex = '#10b981';
+  statusText = lang === 'en' ? 'OPTIMAL THERMAL CLEARANCE' : 'DESPEJE TÉRMICO ÓPTIMO';
+  statusMessage = lang === 'en' ? 'STABLE TEMPS / NO THROTTLING' : 'TEMPERATURAS ESTABLES / SIN THROTTLING';
 }
 
 const isAIO = Boolean(
@@ -91,7 +98,11 @@ const isAIO = Boolean(
   /kraken|aio|liquid|water|360|240|280|420/i.test(`${cooler.brand || ''} ${cooler.model || ''}`)
 );
 
-const statement = lang === 'en'
+const statement = !hasData
+  ? (lang === 'en'
+    ? `Our dataset has no verified size for the ${cooler.brand} ${cooler.model}, so we do not publish a thermal verdict against the ${cpu.brand} ${cpu.model} (${cpuTdp ?? '—'}W TDP). Check the cooler manufacturer's rated TDP and socket support before buying.`
+    : `Nuestro dataset no tiene verificada la medida del ${cooler.brand} ${cooler.model}, así que no publicamos un veredicto térmico frente al ${cpu.brand} ${cpu.model} (TDP de ${cpuTdp ?? '—'}W). Revisa el TDP recomendado y los sockets soportados en la ficha del fabricante antes de comprar.`)
+  : lang === 'en'
   ? `Lidunax thermal analysis evaluates processor ${cpu.brand} ${cpu.model} TDP heat generation against ${cooler.brand} ${cooler.model} cooler dissipation capacity, checking socket compatibility and clearance.`
   : `El análisis de compatibilidad térmica de Lidunax evalúa la generación de calor TDP del procesador ${cpu.brand} ${cpu.model} frente a la capacidad de disipación del disipador ${cooler.brand} ${cooler.model}, comprobando la compatibilidad de socket y el despeje físico.`;
 const statementWords = statement.split(' ');
@@ -300,9 +311,9 @@ const schemas = [
                   
                   <rect x="5" y="5" width="85" height="15" rx="2" fill="#1a202c" stroke="white" stroke-opacity="0.3" stroke-width="1.5" />
                   <rect x="97" y="5" width="85" height="15" rx="2" fill="#1a202c" stroke="white" stroke-opacity="0.3" stroke-width="1.5" />
-                  {(cooler.radiatorSizeMM || 360) >= 360 && <rect x="189" y="5" width="85" height="15" rx="2" fill="#1a202c" stroke="white" stroke-opacity="0.3" stroke-width="1.5" />}
+                  {cooler.radiatorSizeMM != null && cooler.radiatorSizeMM >= 360 && <rect x="189" y="5" width="85" height="15" rx="2" fill="#1a202c" stroke="white" stroke-opacity="0.3" stroke-width="1.5" />}
                 </g>
-                <text x="250" y="20" fill="white" font-family="Orbitron" font-size="14" text-anchor="middle" filter="url(#softGlow)">{lang === 'en' ? `AIO RADIATOR ${cooler.radiatorSizeMM || 360}mm` : `RADIADOR AIO ${cooler.radiatorSizeMM || 360}mm`}</text>
+                <text x="250" y="20" fill="white" font-family="Orbitron" font-size="14" text-anchor="middle" filter="url(#softGlow)">{cooler.radiatorSizeMM != null ? (lang === 'en' ? `AIO RADIATOR ${cooler.radiatorSizeMM}mm` : `RADIADOR AIO ${cooler.radiatorSizeMM}mm`) : (lang === 'en' ? 'AIO RADIATOR —' : 'RADIADOR AIO —')}</text>
               </g>
             ) : (
               <g transform="translate(0, 0)">
@@ -325,7 +336,7 @@ const schemas = [
                   <path d="M 480 320 Q 250 325 80 320" fill="none" stroke="#00ffff" stroke-width="1.5" stroke-linecap="round" class="wind-line w3"/>
                 </g>
 
-                <text x="250" y="125" fill="white" font-family="Orbitron" font-size="14" text-anchor="middle" filter="url(#softGlow)">{lang === 'en' ? `AIR TOWER ${cooler.heightMM || 155}mm` : `TORRE AIRE ${cooler.heightMM || 155}mm`}</text>
+                <text x="250" y="125" fill="white" font-family="Orbitron" font-size="14" text-anchor="middle" filter="url(#softGlow)">{cooler.heightMM != null ? (lang === 'en' ? `AIR TOWER ${cooler.heightMM}mm` : `TORRE AIRE ${cooler.heightMM}mm`) : (lang === 'en' ? 'AIR TOWER —' : 'TORRE AIRE —')}</text>
               </g>
             )}
 
@@ -335,7 +346,7 @@ const schemas = [
               <path d="M 5 0 L 85 0 L 90 5 L 90 22 L 0 22 L 0 5 Z" fill="#090d13" stroke={colorHex} stroke-width="2" filter="url(#glow)"/>
               
               <rect x="15" y="-30" width="60" height="22" rx="11" fill="#050507" stroke={colorHex} stroke-opacity="0.3" stroke-width="1"/>
-              <text x="45" y="-14" fill={colorHex} font-family="Orbitron" font-size="14" font-weight="bold" text-anchor="middle" filter="url(#softGlow)">{cpuTdp}W</text>
+              <text x="45" y="-14" fill={colorHex} font-family="Orbitron" font-size="14" font-weight="bold" text-anchor="middle" filter="url(#softGlow)">{cpuTdp != null ? `${cpuTdp}W` : '?'}</text>
               
               <text x="45" y="16" fill="white" font-family="monospace" font-size="12" text-anchor="middle" font-weight="bold">CPU</text>
             </g>
@@ -343,7 +354,7 @@ const schemas = [
             {/* BADGE CENTRAL */}
             <g transform="translate(370, 260)">
               <rect x="0" y="0" width="90" height="30" rx="15" fill="#0d1117" stroke={colorHex} stroke-width="2" filter="url(#glow)"/>
-              <text x="45" y="20" fill={colorHex} font-family="monospace" font-size="12" font-weight="bold" text-anchor="middle">{margin > 0 ? `+${margin}W` : `${margin}W`}</text>
+              <text x="45" y="20" fill={colorHex} font-family="monospace" font-size="12" font-weight="bold" text-anchor="middle">{margin == null ? '?' : margin > 0 ? `+${margin}W` : `${margin}W`}</text>
             </g>
           </svg>
         </div>
@@ -370,13 +381,13 @@ const schemas = [
                 <span class="block text-[10px] text-slate-500 uppercase tracking-widest font-mono mb-1">
                   {lang === 'en' ? 'COOLER CAPACITY' : 'CAPACIDAD COOLER'}
                 </span>
-                <span class="font-orbitron font-bold text-2xl text-white">~{coolerCapacity} <small class="text-[0.5em] text-slate-400">W</small></span>
+                <span class="font-orbitron font-bold text-2xl text-white">{coolerCapacity != null ? `~${coolerCapacity}` : '—'} <small class="text-[0.5em] text-slate-400">W</small></span>
               </div>
               <div>
                 <span class="block text-[10px] text-slate-500 uppercase tracking-widest font-mono mb-1">
                   {lang === 'en' ? 'THERMAL MARGIN' : 'MARGEN TÉRMICO'}
                 </span>
-                <span class="font-orbitron font-bold text-2xl" style={`color: ${colorHex}`}>{margin > 0 ? `+${margin}` : margin} <small class="text-[0.5em]">W</small></span>
+                <span class="font-orbitron font-bold text-2xl" style={`color: ${colorHex}`}>{margin == null ? '—' : margin > 0 ? `+${margin}` : margin} <small class="text-[0.5em]">W</small></span>
               </div>
             </div>
           </div>
@@ -413,23 +424,23 @@ const schemas = [
 
         <div class="grid grid-cols-4 px-6 py-5 border-b border-white/5 items-center">
           <div class="font-bold">{lang === 'en' ? 'Motherboard Socket' : 'Socket Placa Base'}</div>
-          <div class="text-slate-300 font-mono">{cpu.socket}</div>
-          <div class="text-slate-300 font-mono">{lang === 'en' ? 'Supports' : 'Compatible'} {cpu.socket}</div>
-          <div class="font-orbitron font-bold text-emerald-400">MOUNT OK</div>
+          <div class="text-slate-300 font-mono">{cpu.socket ?? unknownLabel}</div>
+          <div class="text-slate-300 font-mono">{cpu.socket ? `${lang === 'en' ? 'Supports' : 'Compatible'} ${cpu.socket}` : unknownLabel}</div>
+          <div class="font-orbitron font-bold" style={`color: ${cpu.socket ? '#34d399' : '#94a3b8'}`}>{cpu.socket ? 'MOUNT OK' : unknownLabel}</div>
         </div>
 
         <div class="grid grid-cols-4 px-6 py-5 border-b border-white/5 items-center bg-white/[0.02]">
           <div class="font-bold">{lang === 'en' ? 'Heat Dissipation (TDP)' : 'Disipación de Calor (TDP)'}</div>
-          <div class="text-slate-300">{cpuTdp} W (Max Turbo)</div>
-          <div class="text-slate-300">~{coolerCapacity} W</div>
-          <div class="font-orbitron font-bold" style={`color: ${colorHex}`}>{status === 'rojo' ? (lang === 'en' ? 'INSUFFICIENT' : 'INSUFICIENTE') : 'OPTIMAL'}</div>
+          <div class="text-slate-300">{cpuTdp != null ? `${cpuTdp} W (Max Turbo)` : unknownLabel}</div>
+          <div class="text-slate-300">{coolerCapacity != null ? `~${coolerCapacity} W` : unknownLabel}</div>
+          <div class="font-orbitron font-bold" style={`color: ${colorHex}`}>{status === 'sin-datos' ? unknownLabel : status === 'rojo' ? (lang === 'en' ? 'INSUFFICIENT' : 'INSUFICIENTE') : 'OPTIMAL'}</div>
         </div>
 
         <div class="grid grid-cols-4 px-6 py-5 items-center">
           <div class="font-bold">{lang === 'en' ? 'Clearance & Form Factor' : 'Holgura y Factor de Forma'}</div>
           <div class="text-slate-300">{lang === 'en' ? 'Standard IHS' : 'IHS Estándar'}</div>
           <div class="text-slate-300">
-            {isAIO ? `${lang === 'en' ? 'Radiator' : 'Radiador'} ${cooler.radiatorSizeMM || 360}mm` : `${lang === 'en' ? 'Tower' : 'Torre'} ${cooler.heightMM || 155}mm`}
+            {coolerSizeMM != null ? `${isAIO ? (lang === 'en' ? 'Radiator' : 'Radiador') : (lang === 'en' ? 'Tower' : 'Torre')} ${coolerSizeMM}mm` : unknownLabel}
           </div>
           <div class="font-orbitron font-bold text-slate-300">{lang === 'en' ? 'Check with Chassis' : 'Validar con Chasis'}</div>
         </div>
@@ -447,7 +458,11 @@ const schemas = [
 
         <div class="bg-[#0a0a0c] border border-white/5 rounded-[20px] p-6 sm:p-8 text-slate-300 leading-relaxed">
           <p class="mb-6">
-            {lang === 'en' 
+            {!hasData
+              ? (lang === 'en'
+                ? `Without a verified size for the ${cooler.brand} ${cooler.model} we cannot estimate its dissipation capacity against the ${cpu.brand} ${cpu.model} (${cpuTdp ?? '—'}W), so there is no thermal verdict for this combination.`
+                : `Sin una medida verificada del ${cooler.brand} ${cooler.model} no podemos estimar su capacidad de disipación frente al ${cpu.brand} ${cpu.model} (${cpuTdp ?? '—'}W), así que no hay veredicto térmico para esta combinación.`)
+              : lang === 'en'
               ? `Combining the ${cpu.brand} ${cpu.model} processor (${cpuTdp}W peak heat) with the ${cooler.brand} ${cooler.model} thermal solution provides a net dissipation balance.`
               : `Al combinar el procesador ${cpu.brand} ${cpu.model} (${cpuTdp}W de calor bajo carga) con la solución térmica ${cooler.brand} ${cooler.model}, obtenemos un balance neto de disipación térmica.`}
           </p>
@@ -476,7 +491,7 @@ const schemas = [
             )}
             {status === 'rojo' && (
               <li class="flex items-start gap-2 text-rose-500">
-                <span>↳</span> <span class="text-slate-300"><strong class="text-rose-500 font-normal">{lang === 'en' ? 'Insufficient cooling:' : 'Refrigeración insuficiente:'}</strong> {lang === 'en' ? `Cooler cannot handle ${cpuTdp}W continuously. You will experience thermal throttling.` : `El disipador no puede evacuar los ${cpuTdp}W de forma continuada. Experimentarás caídas severas de FPS (Throttling).`}</span>
+                <span>↳</span> <span class="text-slate-300"><strong class="text-rose-500 font-normal">{lang === 'en' ? 'Insufficient cooling:' : 'Refrigeración insuficiente:'}</strong> {lang === 'en' ? `Cooler cannot handle ${cpuTdp != null ? `${cpuTdp}W` : '?'} continuously. You will experience thermal throttling.` : `El disipador no puede evacuar los ${cpuTdp != null ? `${cpuTdp}W` : '?'} de forma continuada. Experimentarás caídas severas de FPS (Throttling).`}</span>
               </li>
             )}
           </ul>

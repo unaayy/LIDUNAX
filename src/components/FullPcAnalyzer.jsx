@@ -71,7 +71,7 @@ export function formatName(comp) {
 export function getBuildSeoMeta(build, isEn = false) {
   if (!build || (!build.cpu && !build.gpu && !build.case)) {
     return {
-      title: isEn ? 'PC Compatibility Analyzer | LIDUNAX' : 'Analizador de Compatibilidad de PC | LIDUNAX',
+      title: isEn ? 'Full PC Compatibility Audit Before You Buy | LIDUNAX' : 'Auditoría de compatibilidad de PC completo antes de comprar | LIDUNAX',
       description: isEn 
         ? 'Check if your CPU, GPU, motherboard, RAM, PSU, cooling and case are compatible, and buy each part at the best price.'
         : 'Comprueba si tu CPU, GPU, placa base, RAM, PSU, refrigeración y chasis son compatibles entre sí, y compra cada pieza al mejor precio.',

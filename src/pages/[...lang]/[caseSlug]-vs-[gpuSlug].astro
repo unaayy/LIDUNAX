@@ -48,27 +48,30 @@ const currentLang = lang;
 const caseQuery = `${pcCase.brand} ${pcCase.model}`.trim();
 const gpuQuery = `${gpu.brand} ${gpu.model}`.trim();
 
-// 3. CÁLCULOS Y ESTADOS
-const caseMaxLength = pcCase.maxGpuLengthMM || pcCase.maxGpuLength || 350;
-const gpuLength = gpu.dimensions?.lengthMM || gpu.length || gpu.lengthMM || 300;
+// 3. CÁLCULOS Y ESTADOS (sin inventar medidas: si falta el dato, no hay veredicto)
+const caseMaxLength = pcCase.maxGpuLengthMM ?? pcCase.maxGpuLength ?? null;
+const gpuLength = gpu.dimensions?.lengthMM ?? gpu.length ?? gpu.lengthMM ?? null;
+const hasData = caseMaxLength != null && gpuLength != null;
+const margin = hasData ? caseMaxLength - gpuLength : null;
+const unknownLabel = lang === 'en' ? 'No verified data' : 'Sin dato verificado';
 
-const margin = caseMaxLength - gpuLength;
+let status = 'sin-datos';
+let colorHex = '#94a3b8';
+let statusText = lang === 'en' ? 'NO VERIFIED DATA' : 'SIN DATOS VERIFICADOS';
+let statusMessage = lang === 'en' ? 'CHECK MANUFACTURER SPECS' : 'REVISA LA FICHA DEL FABRICANTE';
 
-let status = 'verde';
-let colorHex = '#10b981';
-let statusText = lang === 'en' ? 'OPTIMAL CLEARANCE' : 'COMPATIBILIDAD ÓPTIMA';
-let statusMessage = lang === 'en' ? 'CLEARANCE CONFIRMED' : 'HOLGURA CONFIRMADA';
-
-if (margin < 0) {
-  status = 'rojo';
-  colorHex = '#f43f5e';
+if (hasData && margin < 0) {
+  status = 'rojo'; colorHex = '#f43f5e';
   statusText = lang === 'en' ? 'PHYSICAL INCOMPATIBILITY' : 'INCOMPATIBILIDAD FÍSICA';
   statusMessage = lang === 'en' ? 'IMMINENT FRONT COLLISION' : 'COLISIÓN FRONTAL INMINENTE';
-} else if (margin <= 15) {
-  status = 'amarillo';
-  colorHex = '#fbbf24';
+} else if (hasData && margin <= 15) {
+  status = 'amarillo'; colorHex = '#fbbf24';
   statusText = lang === 'en' ? 'TIGHT FIT' : 'COMPATIBILIDAD AJUSTADA';
   statusMessage = lang === 'en' ? 'EXTREMELY TIGHT CLEARANCE' : 'ESPACIO EXTREMADAMENTE REDUCIDO';
+} else if (hasData) {
+  status = 'verde'; colorHex = '#10b981';
+  statusText = lang === 'en' ? 'OPTIMAL CLEARANCE' : 'COMPATIBILIDAD ÓPTIMA';
+  statusMessage = lang === 'en' ? 'CLEARANCE CONFIRMED' : 'HOLGURA CONFIRMADA';
 }
 
 const canonicalURL = new URL(Astro.url.pathname, 'https://www.lidunax.com');
@@ -76,9 +79,13 @@ const canonicalURL = new URL(Astro.url.pathname, 'https://www.lidunax.com');
 // 4. SEO: nombres normalizados y respuestas dinámicas
 const gpuFullName = hwName(gpu, 'gpu');
 const caseFullName = hwName(pcCase, 'case');
-const marginLabel = margin > 0 ? `+${margin}mm` : `${margin}mm`;
+const marginLabel = margin == null ? unknownLabel : margin > 0 ? `+${margin}mm` : `${margin}mm`;
 
-const faqAnswerFit = lang === 'en'
+const faqAnswerFit = !hasData
+  ? (lang === 'en'
+    ? `We cannot confirm it yet: our dataset has no verified ${caseMaxLength == null ? `maximum GPU length for the ${caseFullName}` : `length for the ${gpuFullName}`}${gpuLength != null ? ` (the GPU measures ${gpuLength}mm)` : ''}. Check the manufacturer's spec sheet for the case's maximum GPU length before buying; we do not publish a verdict without real measurements.`
+    : `Aún no podemos confirmarlo: nuestro dataset no tiene verificada ${caseMaxLength == null ? `la longitud máxima de GPU de la ${caseFullName}` : `la longitud de la ${gpuFullName}`}${gpuLength != null ? ` (la gráfica mide ${gpuLength}mm)` : ''}. Revisa la ficha del fabricante con la longitud máxima de GPU de la caja antes de comprar; no publicamos un veredicto sin medidas reales.`)
+  : lang === 'en'
   ? (status === 'verde'
     ? `Yes. The ${gpuFullName} (${gpuLength}mm) fits without issue in the ${caseFullName}, which supports up to ${caseMaxLength}mm. There is ${margin}mm of clearance remaining, plenty for comfortable installation and good front airflow.`
     : status === 'amarillo'
@@ -90,8 +97,10 @@ const faqAnswerFit = lang === 'en'
     ? `Entra, pero muy justa. La ${gpuFullName} mide ${gpuLength}mm y la ${caseFullName} admite hasta ${caseMaxLength}mm, dejando solo ${margin}mm de margen. Recomendamos medir dos veces antes de comprar y revisar la gestión de cables.`
     : `No. La ${gpuFullName} (${gpuLength}mm) supera en ${Math.abs(margin)}mm la longitud máxima admitida por la ${caseFullName} (${caseMaxLength}mm). Necesitarás una caja de mayor formato o una gráfica más corta.`);
 
-const radiatorMargin = margin - 25;
-const faqAnswerRadiator = lang === 'en'
+const radiatorMargin = margin == null ? null : margin - 25;
+const faqAnswerRadiator = radiatorMargin == null
+  ? (lang === 'en' ? 'It cannot be confirmed without the verified case clearance. Check the manufacturer specs for maximum GPU length and front radiator support before buying.' : 'No se puede confirmar sin el despeje verificado de la caja. Revisa en la ficha del fabricante la longitud máxima de GPU y el soporte de radiador frontal antes de comprar.')
+  : lang === 'en'
   ? (radiatorMargin > 0
     ? `Yes, approximately ${radiatorMargin}mm of clearance remains after accounting for front fans (25mm), which is enough for an AIO radiator in most cases.`
     : `Not recommended. After deducting space for front fans (25mm), the actual clearance is insufficient (${radiatorMargin}mm), so a front AIO radiator will likely collide with this GPU.`)
@@ -115,7 +124,7 @@ const faqSchema = {
       name: lang === 'en' ? `How much clearance remains between the ${gpuFullName} and front panel?` : `¿Cuánto margen queda entre la ${gpuFullName} y el frontal del chasis?`,
       acceptedAnswer: {
         '@type': 'Answer',
-        text: lang === 'en' ? `Total clearance is ${marginLabel}.` : `El margen total es de ${marginLabel}.`,
+        text: margin == null ? (lang === 'en' ? 'Clearance cannot be calculated without verified measurements for this combination.' : 'El margen no se puede calcular sin medidas verificadas de esta combinación.') : (lang === 'en' ? `Total clearance is ${marginLabel}.` : `El margen total es de ${marginLabel}.`),
       },
     },
     {
@@ -310,7 +319,7 @@ const schemas = [techArticleSchema, breadcrumbSchema, faqSchema];
 
               {(() => {
                 const maxGpuWidthSvg = 325; 
-                const gpuWidthSvg = Math.min((gpuLength / caseMaxLength) * maxGpuWidthSvg, maxGpuWidthSvg);
+                const gpuWidthSvg = hasData ? Math.min((gpuLength / caseMaxLength) * maxGpuWidthSvg, maxGpuWidthSvg) : maxGpuWidthSvg * 0.7;
                 const whirlwinds = Array.from({ length: Math.floor(gpuWidthSvg / 50) });
 
                 const gpuLabelPadding = 20;
@@ -369,7 +378,7 @@ const schemas = [techArticleSchema, breadcrumbSchema, faqSchema];
                     <g transform={`translate(${gpuWidthSvg + 15}, 0)`}>
                       <line x1="0" y1="20" x2="35" y2="20" stroke={colorHex} stroke-width="1.5" stroke-dasharray="4 4" class="animate-glow"/>
                       <rect x="15" y="5" width="60" height="26" rx="13" fill="#0d1117" stroke={colorHex} stroke-width="1.5" filter="url(#glow)"/>
-                      <text x="45" y="22" fill={colorHex} font-family="Orbitron" font-size="11" font-weight="bold" text-anchor="middle">{margin > 0 ? `+${margin}mm` : `${margin}mm`}</text>
+                      <text x="45" y="22" fill={colorHex} font-family="Orbitron" font-size="11" font-weight="bold" text-anchor="middle">{margin == null ? '?' : margin > 0 ? `+${margin}mm` : `${margin}mm`}</text>
                     </g>
                   </g>
                 );
@@ -397,13 +406,13 @@ const schemas = [techArticleSchema, breadcrumbSchema, faqSchema];
                 <span class="block text-[10px] text-slate-500 uppercase tracking-widest font-mono mb-1">
                   {lang === 'en' ? 'MAX LENGTH' : 'LONGITUD MÁXIMA'}
                 </span>
-                <span class="font-orbitron font-bold text-2xl text-white">{caseMaxLength} <small class="text-[0.5em] text-slate-400">mm</small></span>
+                <span class="font-orbitron font-bold text-2xl text-white">{caseMaxLength ?? '—'} <small class="text-[0.5em] text-slate-400">mm</small></span>
               </div>
               <div>
                 <span class="block text-[10px] text-slate-500 uppercase tracking-widest font-mono mb-1">
                   {lang === 'en' ? 'TOTAL MARGIN' : 'MARGEN TOTAL'}
                 </span>
-                <span class="font-orbitron font-bold text-2xl" style={`color: ${colorHex}`}>{margin > 0 ? `+${margin}` : margin} <small class="text-[0.5em]">mm</small></span>
+                <span class="font-orbitron font-bold text-2xl" style={`color: ${colorHex}`}>{margin == null ? '—' : margin > 0 ? `+${margin}` : margin} <small class="text-[0.5em]">mm</small></span>
               </div>
             </div>
           </div>
@@ -437,9 +446,9 @@ const schemas = [techArticleSchema, breadcrumbSchema, faqSchema];
 
         <div class="grid grid-cols-4 px-6 py-5 border-b border-white/5 items-center">
           <div class="font-bold">{lang === 'en' ? 'Max Length' : 'Longitud Máxima'}</div>
-          <div class="text-slate-300">{caseMaxLength} mm</div>
-          <div class="text-slate-300">{gpuLength} mm</div>
-          <div class="font-orbitron font-bold" style={`color: ${colorHex}`}>{margin > 0 ? `+${margin} mm` : `${margin} mm`}</div>
+          <div class="text-slate-300">{caseMaxLength != null ? `${caseMaxLength} mm` : unknownLabel}</div>
+          <div class="text-slate-300">{gpuLength != null ? `${gpuLength} mm` : unknownLabel}</div>
+          <div class="font-orbitron font-bold" style={`color: ${colorHex}`}>{margin == null ? '—' : margin > 0 ? `+${margin} mm` : `${margin} mm`}</div>
         </div>
 
         <div class="grid grid-cols-4 px-6 py-5 items-center bg-white/[0.02]">
@@ -447,7 +456,7 @@ const schemas = [techArticleSchema, breadcrumbSchema, faqSchema];
           <div class="text-slate-300">- 25 mm ({lang === 'en' ? 'Fans' : 'Ventiladores'})</div>
           <div class="text-slate-300">-</div>
           <div class="font-orbitron font-bold" style={`color: ${colorHex}`}>
-            {margin - 25 > 0 ? `+${margin - 25} mm ${lang === 'en' ? 'Free' : 'Libres'}` : (lang === 'en' ? 'Tight / Collision' : 'Ajustado / Colisión')}
+            {margin == null ? unknownLabel : margin - 25 > 0 ? `+${margin - 25} mm ${lang === 'en' ? 'Free' : 'Libres'}` : (lang === 'en' ? 'Tight / Collision' : 'Ajustado / Colisión')}
           </div>
         </div>
       </div>
@@ -455,7 +464,11 @@ const schemas = [techArticleSchema, breadcrumbSchema, faqSchema];
       <h2 class="text-2xl font-bold font-orbitron mb-6">{lang === 'en' ? 'Assembly Analysis' : 'Análisis de Ensamblaje'}</h2>
       <div class="bg-[#0a0a0c] border border-white/5 rounded-[20px] p-6 sm:p-8 mb-16 text-slate-300 leading-relaxed">
         <p class="mb-6">
-          {lang === 'en' 
+          {!hasData
+            ? (lang === 'en'
+              ? `We do not have verified measurements for this combination${gpuLength != null ? ` beyond the GPU length (${gpuLength} mm)` : ''}, so we do not publish a fit verdict. Check the ${pcCase.brand} ${pcCase.model} spec sheet for its maximum GPU length and compare it with the card before buying.`
+              : `No tenemos medidas verificadas de esta combinación${gpuLength != null ? ` más allá de la longitud de la gráfica (${gpuLength} mm)` : ''}, así que no publicamos un veredicto de encaje. Revisa la ficha de la ${pcCase.brand} ${pcCase.model} con su longitud máxima de GPU y compárala con la tarjeta antes de comprar.`)
+            : lang === 'en'
             ? `When installing the ${gpu.brand} ${gpu.model} (${gpuLength} mm length) inside the ${pcCase.brand} ${pcCase.model} chassis, the remaining front space is ${margin > 0 ? `+${margin}` : margin} mm.`
             : `Al instalar la ${gpu.brand} ${gpu.model} (longitud de ${gpuLength} mm) dentro del chasis ${pcCase.brand} ${pcCase.model}, el espacio frontal restante es de ${margin > 0 ? `+${margin}` : margin} mm.`}
         </p>
