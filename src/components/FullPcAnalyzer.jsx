@@ -531,14 +531,14 @@ const AnalyzerView = memo(function AnalyzerView({ build, isEn }) {
                       <span className="shrink-0 bg-zinc-200 text-zinc-900 font-bold font-mono text-[11px] px-2 py-1 rounded">
                         {ICONS[comp.label] || '•'}
                       </span>
-                      <span className="font-bold text-xs md:text-sm text-zinc-900 truncate max-w-[200px] md:max-w-[320px]" title={query}>
+                      <span className="font-bold text-xs md:text-sm text-zinc-900 leading-snug" title={query}>
                         {query}
                       </span>
                     </div>
                     <StockText isEn={isEn} />
                   </div>
                   <div className="ml-auto shrink-0">
-                    <SmartAffiliateCTA variant="light" isEn={isEn} query={query} />
+                    <SmartAffiliateCTA variant="light" isEn={isEn} query={query} placement="build" />
                   </div>
                 </div>
               );
@@ -547,8 +547,8 @@ const AnalyzerView = memo(function AnalyzerView({ build, isEn }) {
 
           <p className="text-[11px] text-zinc-500 font-mono text-center pt-3 border-t border-zinc-200 leading-snug">
             {isEn
-              ? 'Prices and availability are subject to change at the originating store. We earn a commission under the affiliate program terms.'
-              : 'Precios y disponibilidad sujetos a cambios en la tienda de origen. Ganamos comisión según las condiciones del programa de afiliados.'}
+              ? 'Prices and availability are subject to change at the originating store. Affiliate links: if you buy through them, Lidunax may earn a commission at no extra cost to you.'
+              : 'Precios y disponibilidad sujetos a cambios en la tienda de origen. Enlaces de afiliado: si compras a través de ellos, Lidunax puede ganar una comisión sin coste extra para ti.'}
           </p>
         </section>
       )}

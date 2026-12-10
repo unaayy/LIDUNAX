@@ -30,7 +30,13 @@ export const STORES = Object.freeze({
 export function sanitizeQuery(rawQuery) {
   if (!rawQuery) return '';
   const words = String(rawQuery).trim().split(/\s+/).filter(Boolean);
-  const uniqueWords = [...new Set(words)];
+  const seen = new Set();
+  const uniqueWords = words.filter((w) => {
+    const key = w.toLowerCase();
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
   // 8 palabras: suficiente para "ASUS ROG Strix GeForce RTX 4090 OC Edition" sin cortar el modelo
   return uniqueWords.slice(0, 8).join(' ');
 }
@@ -56,6 +62,34 @@ const builders = {
  * @param {string} searchQuery
  * @returns {string} URL o '#' si la tienda/query no son válidas.
  */
+/**
+ * Medición de clics de afiliación sin credenciales nuevas: emite un evento DOM
+ * y, si la página ya carga gtag/dataLayer, lo reenvía. Sin analítica, no-op.
+ */
+export function trackAffiliateClick({ placement = 'unknown', store = 'unknown', query = '' } = {}) {
+  if (typeof window === 'undefined') return;
+  const detail = {
+    event: 'affiliate_click',
+    affiliate_placement: placement,
+    affiliate_store: store,
+    affiliate_query: sanitizeQuery(query),
+    page_path: window.location.pathname,
+  };
+  try {
+    window.dispatchEvent(new CustomEvent('lidunax:affiliate-click', { detail }));
+    if (Array.isArray(window.dataLayer)) window.dataLayer.push(detail);
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', 'affiliate_click', {
+        affiliate_placement: placement,
+        affiliate_store: store,
+        affiliate_query: detail.affiliate_query,
+      });
+    }
+  } catch {
+    // La medición nunca debe bloquear el clic de compra.
+  }
+}
+
 export function getAffiliateUrl(store, searchQuery) {
   const build = builders[store];
   const query = sanitizeQuery(searchQuery);

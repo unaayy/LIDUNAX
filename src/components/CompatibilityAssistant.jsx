@@ -2,7 +2,7 @@
 // Asistente de solución de errores: tarjeta HUD con enlaces de búsqueda para resolver una
 // incompatibilidad, y banner de "matriz aprobada" cuando todo es compatible.
 import React, { memo } from 'react';
-import { getAffiliateUrl, STORES } from '../config/stores.js';
+import { getAffiliateUrl, STORES, trackAffiliateClick } from '../config/stores.js';
 import { useRegion } from './SmartAffiliateCTA';
 
 const REL = 'nofollow sponsored noopener noreferrer';
@@ -49,6 +49,9 @@ export const SolutionCard = memo(function SolutionCard({ rec, isEn }) {
                 href={getAffiliateUrl(amazonStore, action.query)}
                 target="_blank"
                 rel={REL}
+                onClick={() => trackAffiliateClick({ placement: 'build-solution', query: action.query, store: amazonStore })}
+                data-affiliate-placement="build-solution"
+                data-affiliate-query={action.query}
                 className={`${linkBase} flex-1 min-w-0`}
               >
                 <span>{action.label} {storeName} ↗</span>
@@ -58,6 +61,9 @@ export const SolutionCard = memo(function SolutionCard({ rec, isEn }) {
                   href={getAffiliateUrl(STORES.NEWEGG, action.query)}
                   target="_blank"
                   rel={REL}
+                  onClick={() => trackAffiliateClick({ placement: 'build-solution', query: action.query, store: STORES.NEWEGG })}
+                  data-affiliate-placement="build-solution"
+                  data-affiliate-query={action.query}
                   aria-label={`${action.label} Newegg`}
                   className={`${linkBase} shrink-0 px-3`}
                 >

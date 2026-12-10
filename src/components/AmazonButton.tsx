@@ -1,6 +1,7 @@
 // src/components/AmazonButton.tsx
 // Primitivos visuales de los botones de compra. La lógica de región/URLs vive en SmartAffiliateCTA.tsx.
 import React from 'react';
+import { trackAffiliateClick } from '../config/stores.js';
 
 export type Market = 'ES' | 'US';
 
@@ -14,6 +15,9 @@ interface StoreButtonProps {
    */
   variant?: 'full' | 'compact' | 'chip';
   ariaLabel?: string;
+  trackingPlacement?: string;
+  trackingQuery?: string;
+  trackingStore?: string;
 }
 
 interface AmazonButtonProps extends StoreButtonProps {
@@ -94,14 +98,15 @@ export const ChipIcon = ({ className = 'w-6 h-6' }: { className?: string }) => (
   </svg>
 );
 
-export const AmazonButton: React.FC<AmazonButtonProps> = ({ href, isEn = false, variant = 'full', ariaLabel, market = 'ES', showTrust = true }) => {
+export const AmazonButton: React.FC<AmazonButtonProps> = ({ href, isEn = false, variant = 'full', ariaLabel, market = 'ES', showTrust = true, trackingPlacement, trackingQuery, trackingStore }) => {
+  const track = () => trackAffiliateClick({ placement: trackingPlacement, query: trackingQuery, store: trackingStore || (market === 'US' ? 'amazon_us' : 'amazon_es') });
   const disabled = !href || href === '#';
   // En EE.UU. la píldora compacta se llama solo "AMAZON" (junto a NEWEGG)
   const name = variant !== 'full' && market === 'US' ? 'AMAZON' : `AMAZON ${market}`;
 
   if (variant === 'chip') {
     return (
-      <a href={href} target="_blank" rel={REL} aria-label={ariaLabel} aria-disabled={disabled} className={CHIP}>
+      <a href={href} target="_blank" rel={REL} aria-label={ariaLabel} aria-disabled={disabled} onClick={track} data-affiliate-placement={trackingPlacement} data-affiliate-query={trackingQuery} className={CHIP}>
         <AmazonLogo className="h-4 w-4 shrink-0" />
         <span>{name}</span>
         <ArrowUpRight className="h-3.5 w-3.5 shrink-0 opacity-80" />
@@ -117,6 +122,9 @@ export const AmazonButton: React.FC<AmazonButtonProps> = ({ href, isEn = false, 
         rel={REL}
         aria-label={ariaLabel}
         aria-disabled={disabled}
+        onClick={track}
+        data-affiliate-placement={trackingPlacement}
+        data-affiliate-query={trackingQuery}
         className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-xl border border-amber-500/30 bg-zinc-900/80 text-amber-400 font-bold font-orbitron text-[11px] tracking-wide uppercase transition-all duration-200 hover:bg-amber-500/20 hover:border-amber-400 active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400/60"
       >
         <span className="inline-flex items-center">
@@ -138,6 +146,9 @@ export const AmazonButton: React.FC<AmazonButtonProps> = ({ href, isEn = false, 
         rel={REL}
         aria-label={ariaLabel}
         aria-disabled={disabled}
+        onClick={track}
+        data-affiliate-placement={trackingPlacement}
+        data-affiliate-query={trackingQuery}
         className={CTA_FULL}
       >
         <AmazonLogo className="h-7 w-7 shrink-0" />
@@ -208,12 +219,13 @@ export const ScrollToBuyButton: React.FC<ScrollToBuyButtonProps> = ({ targetId =
 };
 
 /** Botón Newegg (solo tráfico US): estilo HUD oscuro con borde/texto dorado. */
-export const NeweggButton: React.FC<StoreButtonProps> = ({ href, isEn = false, variant = 'full', ariaLabel }) => {
+export const NeweggButton: React.FC<StoreButtonProps> = ({ href, isEn = false, variant = 'full', ariaLabel, trackingPlacement, trackingQuery }) => {
+  const track = () => trackAffiliateClick({ placement: trackingPlacement, query: trackingQuery, store: 'newegg' });
   const disabled = !href || href === '#';
 
   if (variant === 'chip') {
     return (
-      <a href={href} target="_blank" rel={REL} aria-label={ariaLabel} aria-disabled={disabled} className={CHIP}>
+      <a href={href} target="_blank" rel={REL} aria-label={ariaLabel} aria-disabled={disabled} onClick={track} data-affiliate-placement={trackingPlacement} data-affiliate-query={trackingQuery} className={CHIP}>
         <ChipIcon className="h-4 w-4 shrink-0" />
         <span>NEWEGG</span>
         <ArrowUpRight className="h-3.5 w-3.5 shrink-0 opacity-80" />
@@ -229,6 +241,9 @@ export const NeweggButton: React.FC<StoreButtonProps> = ({ href, isEn = false, v
         rel={REL}
         aria-label={ariaLabel}
         aria-disabled={disabled}
+        onClick={track}
+        data-affiliate-placement={trackingPlacement}
+        data-affiliate-query={trackingQuery}
         className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 rounded-xl border border-[#CC9900] bg-zinc-900/80 text-amber-400 font-bold font-orbitron text-[11px] tracking-wide uppercase transition-all duration-200 hover:shadow-[0_0_20px_rgba(204,153,0,0.35)] hover:bg-zinc-900 hover:scale-[1.02] active:scale-[0.98]"
       >
         <ChipIcon className="w-4 h-4" />
@@ -245,6 +260,9 @@ export const NeweggButton: React.FC<StoreButtonProps> = ({ href, isEn = false, v
       rel={REL}
       aria-label={ariaLabel}
       aria-disabled={disabled}
+      onClick={track}
+      data-affiliate-placement={trackingPlacement}
+      data-affiliate-query={trackingQuery}
       className="group w-full min-h-[64px] py-4 px-5 flex items-center gap-4 rounded-2xl border border-[#CC9900] bg-zinc-900/80 text-amber-400 font-bold transition-all duration-200 ease-out hover:shadow-[0_0_20px_rgba(204,153,0,0.35)] hover:bg-zinc-900 hover:scale-[1.01] active:scale-[0.99] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#CC9900] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0a0a0c]"
     >
       <ChipIcon className="w-6 h-6 shrink-0" />

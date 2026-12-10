@@ -6,7 +6,7 @@
 import React, { useEffect, useState } from 'react';
 import { AmazonButton, NeweggButton, TrustNote } from './AmazonButton';
 import { PriceAlert, DEFAULT_ALERT_ENDPOINT, type AlertPayload } from './PriceAlert';
-import { getAffiliateUrl, sanitizeQuery, STORES } from '../config/stores.js';
+import { getAffiliateUrl, sanitizeQuery, STORES, trackAffiliateClick } from '../config/stores.js';
 import { detectRegion } from '../utils/region.js';
 
 export type Region = 'ES' | 'US';
@@ -65,6 +65,10 @@ interface SmartAffiliateCTAProps {
   variant?: 'full' | 'compact' | 'box' | 'light';
   /** Título del contenedor (solo variant 'box'). */
   title?: string;
+  /** Subtítulo orientado a la decisión de compra (solo variant 'box'). */
+  subtitle?: string;
+  /** Ubicación del CTA para medir clics (p. ej. 'pseo-verdict', 'pseo-final', 'build'). */
+  placement?: string;
   /** Fecha/hora de los precios mostrados (solo si pasas `price` reales). */
   priceUpdatedAt?: string;
   /** Endpoint POST de alertas de precio (o PUBLIC_PRICE_ALERT_ENDPOINT). Sin backend no se muestra la alerta. */
@@ -79,11 +83,13 @@ function StoreLinks({
   isUS,
   isEn,
   variant,
+  placement,
 }: {
   query: string;
   isUS: boolean;
   isEn: boolean;
   variant: 'full' | 'compact' | 'chip';
+  placement?: string;
 }) {
   if (isUS) {
     return (
@@ -95,12 +101,16 @@ function StoreLinks({
           showTrust={false}
           href={getAffiliateUrl(STORES.AMAZON_US, query)}
           ariaLabel={`${query} Amazon US`}
+          trackingPlacement={placement}
+          trackingQuery={query}
         />
         <NeweggButton
           variant={variant}
           isEn={isEn}
           href={getAffiliateUrl(STORES.NEWEGG, query)}
           ariaLabel={`${query} Newegg`}
+          trackingPlacement={placement}
+          trackingQuery={query}
         />
       </>
     );
@@ -112,6 +122,8 @@ function StoreLinks({
       isEn={isEn}
       href={getAffiliateUrl(STORES.AMAZON_ES, query)}
       ariaLabel={`${query} Amazon ES`}
+      trackingPlacement={placement}
+      trackingQuery={query}
     />
   );
 }
@@ -129,8 +141,8 @@ const LIGHT_BTN =
   'bg-[#FF9900] hover:bg-[#FF8A00] text-zinc-950 font-bold text-xs px-3.5 py-2 min-h-[36px] rounded-lg flex items-center gap-1 shrink-0 shadow-sm transition-all hover:scale-[1.02] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-1 motion-reduce:transition-none motion-reduce:hover:scale-100';
 
 /** Botones de compra para el bloque claro: "Ver en Amazon ↗" (ES) o Amazon US + "Newegg ↗" (US). */
-function LightStoreButtons({ query, isUS, isEn }: { query: string; isUS: boolean; isEn: boolean }) {
-  const view = isEn ? 'View on' : 'Ver en';
+function LightStoreButtons({ query, isUS, isEn, placement }: { query: string; isUS: boolean; isEn: boolean; placement?: string }) {
+  const view = isEn ? 'Check price on' : 'Ver precio en';
   return (
     <>
       <a
@@ -138,6 +150,9 @@ function LightStoreButtons({ query, isUS, isEn }: { query: string; isUS: boolean
         target="_blank"
         rel={REL}
         aria-label={`${query} Amazon${isUS ? ' US' : ''}`}
+        onClick={() => trackAffiliateClick({ placement, query, store: isUS ? STORES.AMAZON_US : STORES.AMAZON_ES })}
+        data-affiliate-placement={placement}
+        data-affiliate-query={query}
         className={LIGHT_BTN}
       >
         {view} Amazon{isUS ? ' US' : ''} <ArrowUpRight />
@@ -148,6 +163,9 @@ function LightStoreButtons({ query, isUS, isEn }: { query: string; isUS: boolean
           target="_blank"
           rel={REL}
           aria-label={`${query} Newegg`}
+          onClick={() => trackAffiliateClick({ placement, query, store: STORES.NEWEGG })}
+          data-affiliate-placement={placement}
+          data-affiliate-query={query}
           className={LIGHT_BTN}
         >
           Newegg <ArrowUpRight />
@@ -197,9 +215,7 @@ function PriceLabel({ offer, isUS, isEn }: { offer: OfferInfo; isUS: boolean; is
   }
   return (
     <span className="max-w-[9.5rem] text-right text-[11px] leading-tight font-semibold text-zinc-600">
-      {isEn
-        ? `Check current offer on ${isUS ? 'Amazon / Newegg' : 'Amazon'}`
-        : 'Consultar oferta actual en Amazon'}
+      {isEn ? 'Price & stock at store' : 'Precio y stock en tienda'}
     </span>
   );
 }
@@ -220,7 +236,7 @@ const LIGHT_BTN_LG =
   'bg-[#FF9900] hover:bg-[#FF8A00] text-zinc-950 font-extrabold text-xs px-4 py-2.5 min-h-[40px] rounded-lg flex items-center gap-1 shrink-0 shadow-sm transition-all hover:scale-[1.02] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-1 motion-reduce:transition-none motion-reduce:hover:scale-100';
 
 /** Botones de la fila de compra del desglose: "AMAZON ES ↗" / "AMAZON US ↗" + "NEWEGG ↗" (US). */
-function LightRowButtons({ query, isUS }: { query: string; isUS: boolean }) {
+function LightRowButtons({ query, isUS, isEn, placement }: { query: string; isUS: boolean; isEn?: boolean; placement?: string }) {
   return (
     <>
       <a
@@ -228,12 +244,15 @@ function LightRowButtons({ query, isUS }: { query: string; isUS: boolean }) {
         target="_blank"
         rel={REL}
         aria-label={`${query} Amazon ${isUS ? 'US' : 'ES'}`}
+        onClick={() => trackAffiliateClick({ placement, query, store: isUS ? STORES.AMAZON_US : STORES.AMAZON_ES })}
+        data-affiliate-placement={placement}
+        data-affiliate-query={query}
         className={LIGHT_BTN_LG}
       >
-        {isUS ? 'AMAZON US' : 'AMAZON ES'} <ArrowUpRight />
+        {isEn ? 'CHECK PRICE' : 'VER PRECIO'} <ArrowUpRight />
       </a>
       {isUS && (
-        <a href={getAffiliateUrl(STORES.NEWEGG, query)} target="_blank" rel={REL} aria-label={`${query} Newegg`} className={LIGHT_BTN_LG}>
+        <a href={getAffiliateUrl(STORES.NEWEGG, query)} target="_blank" rel={REL} aria-label={`${query} Newegg`} onClick={() => trackAffiliateClick({ placement, query, store: STORES.NEWEGG })} data-affiliate-placement={placement} data-affiliate-query={query} className={LIGHT_BTN_LG}>
           NEWEGG <ArrowUpRight />
         </a>
       )}
@@ -242,7 +261,7 @@ function LightRowButtons({ query, isUS }: { query: string; isUS: boolean }) {
 }
 
 /** Variante alternativa: sub-fila justo bajo el componente principal. */
-function VariantRow({ v, isUS, isEn }: { v: AffiliateVariant; isUS: boolean; isEn: boolean }) {
+function VariantRow({ v, isUS, isEn, placement }: { v: AffiliateVariant; isUS: boolean; isEn: boolean; placement?: string }) {
   return (
     <div className="mt-2 ml-1 pl-3 border-l-2 border-zinc-200 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
       <div className="flex flex-col gap-1 min-w-0 flex-1 basis-[10rem]">
@@ -258,14 +277,14 @@ function VariantRow({ v, isUS, isEn }: { v: AffiliateVariant; isUS: boolean; isE
       </div>
       <div className="ml-auto flex items-center gap-3">
         <PriceLabel offer={v} isUS={isUS} isEn={isEn} />
-        <LightStoreButtons query={v.query ?? v.name} isUS={isUS} isEn={isEn} />
+        <LightStoreButtons query={v.query ?? v.name} isUS={isUS} isEn={isEn} placement={placement} />
       </div>
     </div>
   );
 }
 
 /** Fila limpia: badge técnico + nombre + stock + precio + botones; variantes justo debajo. */
-function ItemRow({ item, isUS, isEn }: { item: AffiliateItem; isUS: boolean; isEn: boolean }) {
+function ItemRow({ item, isUS, isEn, placement }: { item: AffiliateItem; isUS: boolean; isEn: boolean; placement?: string }) {
   const cleanName = sanitizeQuery(item.name);
   return (
     <div className="border-b border-zinc-100 py-3 first:pt-0 last:border-0">
@@ -275,7 +294,7 @@ function ItemRow({ item, isUS, isEn }: { item: AffiliateItem; isUS: boolean; isE
             <span className="shrink-0 bg-zinc-100 text-zinc-800 text-[11px] font-bold font-mono px-2 py-0.5 rounded border border-zinc-200 uppercase">
               {item.type}
             </span>
-            <span className="text-xs md:text-sm text-zinc-800 font-semibold truncate max-w-[180px] md:max-w-[220px]" title={cleanName}>
+            <span className="text-xs md:text-sm text-zinc-800 font-semibold leading-snug" title={cleanName}>
               {cleanName}
             </span>
           </div>
@@ -283,11 +302,11 @@ function ItemRow({ item, isUS, isEn }: { item: AffiliateItem; isUS: boolean; isE
         </div>
         <div className="ml-auto flex items-center gap-3">
           <PriceLabel offer={item} isUS={isUS} isEn={isEn} />
-          <LightStoreButtons query={item.name} isUS={isUS} isEn={isEn} />
+          <LightStoreButtons query={item.name} isUS={isUS} isEn={isEn} placement={placement} />
         </div>
       </div>
       {item.variants?.slice(0, 3).map((v) => (
-        <VariantRow key={`${v.badge}-${v.name}`} v={v} isUS={isUS} isEn={isEn} />
+        <VariantRow key={`${v.badge}-${v.name}`} v={v} isUS={isUS} isEn={isEn} placement={placement} />
       ))}
     </div>
   );
@@ -316,8 +335,8 @@ function AffiliateFooter({ isEn, priceUpdatedAt, hasPrices }: { isEn: boolean; p
           ? 'Direct store links. '
           : 'Enlaces directos a tienda. '}
       {isEn
-        ? 'We earn a commission under the affiliate program terms.'
-        : 'Ganamos comisión según las condiciones del programa de afiliados.'}
+        ? 'Affiliate links: if you buy through them, Lidunax may earn a commission at no extra cost to you.'
+        : 'Enlaces de afiliado: si compras a través de ellos, Lidunax puede ganar una comisión sin coste extra para ti.'}
     </p>
   );
 }
@@ -328,6 +347,8 @@ export const SmartAffiliateCTA: React.FC<SmartAffiliateCTAProps> = ({
   isEn = false,
   variant = 'full',
   title,
+  subtitle,
+  placement,
   priceUpdatedAt,
   alertEndpoint,
   onSubscribe,
@@ -340,7 +361,7 @@ export const SmartAffiliateCTA: React.FC<SmartAffiliateCTAProps> = ({
   if (variant === 'light') {
     return (
       <div className={`flex flex-wrap items-center gap-2 ${className}`}>
-        <LightRowButtons query={query} isUS={isUS} />
+        <LightRowButtons query={query} isUS={isUS} isEn={isEn} placement={placement} />
       </div>
     );
   }
@@ -348,35 +369,38 @@ export const SmartAffiliateCTA: React.FC<SmartAffiliateCTAProps> = ({
   if (compact) {
     return (
       <div className={`flex flex-wrap items-center gap-2 ${className}`}>
-        <StoreLinks query={query} isUS={isUS} isEn={isEn} variant="compact" />
+        <StoreLinks query={query} isUS={isUS} isEn={isEn} variant="compact" placement={placement} />
       </div>
     );
   }
 
   const buttons = (
     <>
-      <StoreLinks query={query} isUS={isUS} isEn={isEn} variant="full" />
+      <StoreLinks query={query} isUS={isUS} isEn={isEn} variant="full" placement={placement} />
       {isUS && <TrustNote isEn={isEn} />}
     </>
   );
 
   if (variant === 'box') {
-    const heading = title ?? (isEn ? 'BEST PRICE & AVAILABILITY' : 'MEJOR PRECIO Y DISPONIBILIDAD');
+    const heading = title ?? (isEn ? 'CHECK PRICE & AVAILABILITY' : 'CONSULTA PRECIO Y DISPONIBILIDAD');
     const hasItems = Boolean(items && items.length);
     const hasPrices = Boolean(items?.some((i) => i.price || i.priceFrom || i.variants?.some((v) => v.price || v.priceFrom)));
     const alertProduct = hasItems ? items!.map((i) => sanitizeQuery(i.name)).join(' + ') : sanitizeQuery(query);
     return (
-      <div className={`relative overflow-hidden bg-white text-zinc-900 rounded-2xl p-4 md:p-5 shadow-[0_10px_30px_rgba(0,0,0,0.5)] border border-zinc-200 flex flex-col gap-3 ${className}`}>
-        <h3 className="text-zinc-900 font-extrabold text-sm uppercase tracking-wider">{heading}</h3>
+      <div data-affiliate-placement={placement} className={`relative overflow-hidden bg-white text-zinc-900 rounded-2xl p-4 md:p-5 shadow-[0_10px_30px_rgba(0,0,0,0.5)] border border-zinc-200 flex flex-col gap-3 ${className}`}>
+        <div>
+          <h3 className="text-zinc-900 font-extrabold text-sm uppercase tracking-wider">{heading}</h3>
+          {subtitle && <p className="text-xs text-zinc-600 leading-snug mt-1">{subtitle}</p>}
+        </div>
         {hasItems ? (
           <div className="flex-1 flex flex-col justify-center">
             {items!.map((item) => (
-              <ItemRow key={`${item.type}-${item.name}`} item={item} isUS={isUS} isEn={isEn} />
+              <ItemRow key={`${item.type}-${item.name}`} item={item} isUS={isUS} isEn={isEn} placement={placement} />
             ))}
           </div>
         ) : (
           <div className="flex flex-wrap items-center justify-end gap-2">
-            <LightStoreButtons query={query} isUS={isUS} isEn={isEn} />
+            <LightStoreButtons query={query} isUS={isUS} isEn={isEn} placement={placement} />
           </div>
         )}
         <PriceAlert

@@ -423,6 +423,21 @@ const schemas = [techArticleSchema, breadcrumbSchema, faqSchema];
               client:visible
               variant="box"
               isEn={lang === 'en'}
+              placement="pseo-verdict"
+              title={status === 'verde'
+                ? (lang === 'en' ? 'IT FITS: CHECK PRICE & AVAILABILITY' : 'ENCAJA: CONSULTA PRECIO Y DISPONIBILIDAD')
+                : status === 'amarillo'
+                ? (lang === 'en' ? 'TIGHT FIT: CHECK PRICE, CONFIRM MEASUREMENTS' : 'ENCAJA JUSTO: CONSULTA PRECIO Y CONFIRMA MEDIDAS')
+                : status === 'rojo'
+                ? (lang === 'en' ? 'DO NOT BUY THIS COMBINATION AS-IS' : 'NO COMPRES ESTA COMBINACIÓN TAL CUAL')
+                : (lang === 'en' ? 'CHECK PRICE, BUT VERIFY SPECS FIRST' : 'CONSULTA PRECIO, PERO VERIFICA ANTES LA FICHA')}
+              subtitle={status === 'verde'
+                ? (lang === 'en' ? 'Compatibility checked with the data above. See current price and stock for each part on Amazon.' : 'Compatibilidad comprobada con los datos de arriba. Mira precio y stock actuales de cada pieza en Amazon.')
+                : status === 'amarillo'
+                ? (lang === 'en' ? 'Margin is tight: double-check measurements and cable clearance before ordering.' : 'El margen es justo: revisa medidas y espacio para cables antes de pedir.')
+                : status === 'rojo'
+                ? (lang === 'en' ? 'This pairing is incompatible. Only use these links if you are changing one of the parts.' : 'Esta combinación es incompatible. Usa estos enlaces solo si vas a cambiar una de las piezas.')
+                : (lang === 'en' ? 'We have no verified verdict yet: confirm the manufacturer specs before buying.' : 'Aún no hay veredicto verificado: confirma la ficha del fabricante antes de comprar.')}
               items={[
                 { type: lang === 'en' ? 'CASE' : 'CAJA', name: caseQuery },
                 { type: 'GPU', name: gpuQuery },
@@ -504,6 +519,30 @@ const schemas = [techArticleSchema, breadcrumbSchema, faqSchema];
           </p>
         </details>
       </div>
+
+      <!-- CTA final de afiliación: segunda oportunidad tras leer el análisis -->
+      <section class="max-w-3xl mx-auto mb-16" aria-label={lang === 'en' ? 'Check price and availability' : 'Consultar precio y disponibilidad'}>
+        <SmartAffiliateCTA
+          client:visible
+          variant="box"
+          isEn={lang === 'en'}
+          placement="pseo-final"
+          title={status === 'rojo'
+            ? (lang === 'en' ? 'CHANGING A PART? CHECK PRICE & AVAILABILITY' : '¿CAMBIAS UNA PIEZA? CONSULTA PRECIO Y DISPONIBILIDAD')
+            : (lang === 'en' ? 'READY? CHECK PRICE & AVAILABILITY' : '¿LO TIENES CLARO? CONSULTA PRECIO Y DISPONIBILIDAD')}
+          subtitle={status === 'verde'
+            ? (lang === 'en' ? 'See current price and stock for each part on Amazon before you order.' : 'Mira precio y stock actuales de cada pieza en Amazon antes de pedir.')
+            : status === 'amarillo'
+            ? (lang === 'en' ? 'Tight margin: confirm measurements before ordering.' : 'Margen justo: confirma las medidas antes de pedir.')
+            : status === 'rojo'
+            ? (lang === 'en' ? 'This pairing is incompatible as-is; check alternatives before buying.' : 'Esta combinación es incompatible tal cual; revisa alternativas antes de comprar.')
+            : (lang === 'en' ? 'No verified verdict yet: confirm manufacturer specs before buying.' : 'Sin veredicto verificado todavía: confirma la ficha del fabricante antes de comprar.')}
+          items={[
+                { type: lang === 'en' ? 'CASE' : 'CAJA', name: caseQuery },
+                { type: 'GPU', name: gpuQuery },
+              ]}
+        />
+      </section>
 
       <!-- Enlazado interno estratégico -->
       <PopularCombinations lang={lang} focus="case-gpu" />
