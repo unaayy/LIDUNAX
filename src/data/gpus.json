@@ -15,7 +15,7 @@
     "model": "Sapphire PULSE",
     "lengthMM": 240,
     "slots": null,
-    "tdp": null
+    "tdp": 170
   },
   {
     "type": "gpu",
@@ -42,7 +42,7 @@
     "model": "Sapphire PULSE",
     "lengthMM": 320,
     "slots": null,
-    "tdp": null
+    "tdp": 304
   },
   {
     "type": "gpu",
@@ -87,7 +87,7 @@
     "model": "ASRock Challenger D",
     "lengthMM": 269,
     "slots": null,
-    "tdp": null
+    "tdp": 132
   },
   {
     "type": "gpu",
@@ -105,7 +105,7 @@
     "model": "Asus PRIME",
     "lengthMM": 304,
     "slots": null,
-    "tdp": null
+    "tdp": 180
   },
   {
     "type": "gpu",
@@ -114,7 +114,7 @@
     "model": "MSI VENTUS 2X BLACK OC",
     "lengthMM": 199,
     "slots": null,
-    "tdp": null
+    "tdp": 120
   },
   {
     "type": "gpu",
@@ -132,7 +132,7 @@
     "model": "MSI VENTUS 2X PLUS OC",
     "lengthMM": 227,
     "slots": null,
-    "tdp": null
+    "tdp": 180
   },
   {
     "type": "gpu",
@@ -843,7 +843,7 @@
     "model": "Sapphire PULSE",
     "lengthMM": 240,
     "slots": null,
-    "tdp": null
+    "tdp": 170
   },
   {
     "type": "gpu",
@@ -2823,7 +2823,7 @@
     "model": "MSI VENTUS 2X PLUS OC",
     "lengthMM": 227,
     "slots": null,
-    "tdp": null
+    "tdp": 180
   },
   {
     "type": "gpu",
@@ -4245,7 +4245,7 @@
     "model": "Asus PRIME",
     "lengthMM": 304,
     "slots": null,
-    "tdp": null
+    "tdp": 180
   },
   {
     "type": "gpu",

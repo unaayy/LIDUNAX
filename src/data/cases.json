@@ -4,16 +4,16 @@
     "slug": "montech-xr",
     "brand": "Montech",
     "model": "Montech XR",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 420,
+    "maxCoolerHeightMM": 175
   },
   {
     "type": "case",
     "slug": "phanteks-xt-pro",
     "brand": "Phanteks",
     "model": "Phanteks XT PRO",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 415,
+    "maxCoolerHeightMM": 184
   },
   {
     "type": "case",
@@ -28,16 +28,16 @@
     "slug": "corsair-3500x-argb",
     "brand": "Corsair",
     "model": "Corsair 3500X ARGB",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 410,
+    "maxCoolerHeightMM": 170
   },
   {
     "type": "case",
     "slug": "cooler-master-masterbox-q300l",
     "brand": "Cooler",
     "model": "Cooler Master MasterBox Q300L",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 360,
+    "maxCoolerHeightMM": 159
   },
   {
     "type": "case",
@@ -52,48 +52,48 @@
     "slug": "lian-li-lancool-207",
     "brand": "Lian",
     "model": "Lian Li Lancool 207",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 375,
+    "maxCoolerHeightMM": 167
   },
   {
     "type": "case",
     "slug": "nzxt-h9-flow-2023",
     "brand": "NZXT",
     "model": "NZXT H9 Flow (2023)",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 435,
+    "maxCoolerHeightMM": 165
   },
   {
     "type": "case",
     "slug": "lian-li-o11-vision-compact",
     "brand": "Lian",
     "model": "Lian Li O11 VISION COMPACT",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 408,
+    "maxCoolerHeightMM": 164
   },
   {
     "type": "case",
     "slug": "corsair-3500x-argb",
     "brand": "Corsair",
     "model": "Corsair 3500X ARGB",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 410,
+    "maxCoolerHeightMM": 170
   },
   {
     "type": "case",
     "slug": "montech-air-100-argb",
     "brand": "Montech",
     "model": "Montech AIR 100 ARGB",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 330,
+    "maxCoolerHeightMM": 161
   },
   {
     "type": "case",
     "slug": "montech-air-903-max",
     "brand": "Montech",
     "model": "Montech AIR 903 MAX",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 400,
+    "maxCoolerHeightMM": 180
   },
   {
     "type": "case",
@@ -124,16 +124,16 @@
     "slug": "fractal-design-north-xl",
     "brand": "Fractal",
     "model": "Fractal Design North XL",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 413,
+    "maxCoolerHeightMM": 185
   },
   {
     "type": "case",
     "slug": "lian-li-o11-vision-compact",
     "brand": "Lian",
     "model": "Lian Li O11 VISION COMPACT",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 408,
+    "maxCoolerHeightMM": 164
   },
   {
     "type": "case",
@@ -164,16 +164,16 @@
     "slug": "nzxt-h9-flow-2023",
     "brand": "NZXT",
     "model": "NZXT H9 Flow (2023)",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 435,
+    "maxCoolerHeightMM": 165
   },
   {
     "type": "case",
     "slug": "montech-xr",
     "brand": "Montech",
     "model": "Montech XR",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 420,
+    "maxCoolerHeightMM": 175
   },
   {
     "type": "case",
@@ -188,8 +188,8 @@
     "slug": "nzxt-h6-flow",
     "brand": "NZXT",
     "model": "NZXT H6 Flow",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 365,
+    "maxCoolerHeightMM": 163
   },
   {
     "type": "case",
@@ -212,8 +212,8 @@
     "slug": "nzxt-h6-flow",
     "brand": "NZXT",
     "model": "NZXT H6 Flow",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 365,
+    "maxCoolerHeightMM": 163
   },
   {
     "type": "case",
@@ -588,8 +588,8 @@
     "slug": "fractal-design-north-xl",
     "brand": "Fractal",
     "model": "Fractal Design North XL",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 413,
+    "maxCoolerHeightMM": 185
   },
   {
     "type": "case",
@@ -700,8 +700,8 @@
     "slug": "lian-li-lancool-207",
     "brand": "Lian",
     "model": "Lian Li Lancool 207",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 375,
+    "maxCoolerHeightMM": 167
   },
   {
     "type": "case",
@@ -908,8 +908,8 @@
     "slug": "cooler-master-masterbox-q300l",
     "brand": "Cooler",
     "model": "Cooler Master MasterBox Q300L",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 360,
+    "maxCoolerHeightMM": 159
   },
   {
     "type": "case",
@@ -948,8 +948,8 @@
     "slug": "montech-air-100-argb",
     "brand": "Montech",
     "model": "Montech AIR 100 ARGB",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 330,
+    "maxCoolerHeightMM": 161
   },
   {
     "type": "case",
@@ -996,8 +996,8 @@
     "slug": "fractal-design-north-xl",
     "brand": "Fractal",
     "model": "Fractal Design North XL",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 413,
+    "maxCoolerHeightMM": 185
   },
   {
     "type": "case",
@@ -1508,8 +1508,8 @@
     "slug": "montech-air-903-max",
     "brand": "Montech",
     "model": "Montech AIR 903 MAX",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 400,
+    "maxCoolerHeightMM": 180
   },
   {
     "type": "case",
@@ -2164,8 +2164,8 @@
     "slug": "fractal-design-north-xl",
     "brand": "Fractal",
     "model": "Fractal Design North XL",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 413,
+    "maxCoolerHeightMM": 185
   },
   {
     "type": "case",
@@ -6932,8 +6932,8 @@
     "slug": "phanteks-xt-pro",
     "brand": "Phanteks",
     "model": "Phanteks XT PRO",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 415,
+    "maxCoolerHeightMM": 184
   },
   {
     "type": "case",

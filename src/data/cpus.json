@@ -22,7 +22,7 @@
     "slug": "amd-ryzen-5-7600x",
     "brand": "",
     "model": "AMD Ryzen 5 7600X",
-    "socket": null,
+    "socket": "AM5",
     "tdp": 105,
     "includesCooler": false
   },
@@ -31,7 +31,7 @@
     "slug": "amd-ryzen-5-9600x",
     "brand": "",
     "model": "AMD Ryzen 5 9600X",
-    "socket": null,
+    "socket": "AM5",
     "tdp": 65,
     "includesCooler": false
   },
@@ -40,7 +40,7 @@
     "slug": "amd-ryzen-7-7700x",
     "brand": "",
     "model": "AMD Ryzen 7 7700X",
-    "socket": null,
+    "socket": "AM5",
     "tdp": 105,
     "includesCooler": false
   },
@@ -49,7 +49,7 @@
     "slug": "amd-ryzen-9-9950x3d",
     "brand": "",
     "model": "AMD Ryzen 9 9950X3D",
-    "socket": null,
+    "socket": "AM5",
     "tdp": 170,
     "includesCooler": false
   },
@@ -58,7 +58,7 @@
     "slug": "amd-ryzen-5-5500",
     "brand": "",
     "model": "AMD Ryzen 5 5500",
-    "socket": null,
+    "socket": "AM4",
     "tdp": 65,
     "includesCooler": false
   },
@@ -67,7 +67,7 @@
     "slug": "amd-ryzen-7-9700x",
     "brand": "",
     "model": "AMD Ryzen 7 9700X",
-    "socket": null,
+    "socket": "AM5",
     "tdp": 65,
     "includesCooler": false
   },
@@ -76,7 +76,7 @@
     "slug": "amd-ryzen-5-5600x",
     "brand": "",
     "model": "AMD Ryzen 5 5600X",
-    "socket": null,
+    "socket": "AM4",
     "tdp": 65,
     "includesCooler": false
   },
@@ -85,7 +85,7 @@
     "slug": "amd-ryzen-5-5600",
     "brand": "",
     "model": "AMD Ryzen 5 5600",
-    "socket": null,
+    "socket": "AM4",
     "tdp": 65,
     "includesCooler": false
   },
@@ -94,7 +94,7 @@
     "slug": "amd-ryzen-7-5800x",
     "brand": "",
     "model": "AMD Ryzen 7 5800X",
-    "socket": null,
+    "socket": "AM4",
     "tdp": 105,
     "includesCooler": false
   },
@@ -103,7 +103,7 @@
     "slug": "intel-core-i7-14700k",
     "brand": "",
     "model": "Intel Core i7-14700K",
-    "socket": null,
+    "socket": "LGA1700",
     "tdp": 125,
     "includesCooler": false
   },
@@ -112,7 +112,7 @@
     "slug": "intel-core-i9-14900k",
     "brand": "",
     "model": "Intel Core i9-14900K",
-    "socket": null,
+    "socket": "LGA1700",
     "tdp": 125,
     "includesCooler": false
   },
@@ -121,7 +121,7 @@
     "slug": "intel-core-i5-12400f",
     "brand": "",
     "model": "Intel Core i5-12400F",
-    "socket": null,
+    "socket": "LGA1700",
     "tdp": 65,
     "includesCooler": false
   },
@@ -130,7 +130,7 @@
     "slug": "amd-ryzen-5-3600",
     "brand": "",
     "model": "AMD Ryzen 5 3600",
-    "socket": null,
+    "socket": "AM4",
     "tdp": 65,
     "includesCooler": false
   },
@@ -1183,7 +1183,7 @@
     "slug": "amd-ryzen-5-3600",
     "brand": "",
     "model": "AMD Ryzen 5 3600",
-    "socket": null,
+    "socket": "AM4",
     "tdp": 65,
     "includesCooler": false
   },
@@ -1921,7 +1921,7 @@
     "slug": "amd-ryzen-5-3600",
     "brand": "",
     "model": "AMD Ryzen 5 3600",
-    "socket": null,
+    "socket": "AM4",
     "tdp": 65,
     "includesCooler": false
   },
@@ -3073,7 +3073,7 @@
     "slug": "amd-ryzen-5-3600",
     "brand": "",
     "model": "AMD Ryzen 5 3600",
-    "socket": null,
+    "socket": "AM4",
     "tdp": 65,
     "includesCooler": false
   },

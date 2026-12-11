@@ -89,19 +89,20 @@ if (hasData && margin < 0) {
   statusMessage = lang === 'en' ? 'STABLE POWER FLOW' : 'FLUJO ENERGÉTICO ESTABLE';
 }
 
-const statement = !hasData
-  ? (lang === 'en'
-    ? `Our dataset has no verified TDP for the ${gpu.brand} ${gpu.model}, so we do not publish a power verdict for this combination. Known data: ${cpu.brand} ${cpu.model} CPU TDP ${cpuTdp ?? '—'}W and ${psu.brand} ${psu.model} power supply rated at ${psuPower ?? '—'}W. Check the GPU manufacturer's recommended PSU wattage before buying.`
-    : `Nuestro dataset no tiene verificado el TDP de la ${gpu.brand} ${gpu.model}, así que no publicamos un veredicto de potencia para esta combinación. Datos conocidos: TDP de la CPU ${cpu.brand} ${cpu.model} de ${cpuTdp ?? '—'}W y fuente ${psu.brand} ${psu.model} de ${psuPower ?? '—'}W. Revisa la potencia de fuente recomendada por el fabricante de la gráfica antes de comprar.`)
-  : lang === 'en'
-  ? `Lidunax telemetry engine analyzes peak consumption curves of graphics card ${gpu.brand} ${gpu.model} with processor ${cpu.brand} ${cpu.model}, verifying if power supply ${psu.brand} ${psu.model} (${psuPower != null ? `${psuPower}W` : '?'}) provides required current.`
-  : `El motor de telemetría de Lidunax analiza la curva de consumo en pico de la tarjeta gráfica ${gpu.brand} ${gpu.model} junto al procesador ${cpu.brand} ${cpu.model}, verificando si la fuente ${psu.brand} ${psu.model} de ${psuPower != null ? `${psuPower}W` : '?'} ofrece la entrega de corriente estable requerida.`;
-const statementWords = statement.split(' ');
-
-// SEO: title/description por intención de búsqueda + JSON-LD
 const psuName = hwName(psu, 'psu');
 const gpuName = hwName(gpu, 'gpu');
 const cpuName = hwName(cpu, 'cpu');
+
+const statement = !hasData
+  ? (lang === 'en'
+    ? `Our dataset has no verified TDP for the ${gpuName}, so we do not publish a power verdict for this combination. Known data: ${cpuName} CPU TDP ${cpuTdp ?? '—'}W and ${psuName} power supply rated at ${psuPower ?? '—'}W. Check the GPU manufacturer's recommended PSU wattage before buying.`
+    : `Nuestro dataset no tiene verificado el TDP de la ${gpuName}, así que no publicamos un veredicto de potencia para esta combinación. Datos conocidos: TDP de la CPU ${cpuName} de ${cpuTdp ?? '—'}W y fuente ${psuName} de ${psuPower ?? '—'}W. Revisa la potencia de fuente recomendada por el fabricante de la gráfica antes de comprar.`)
+  : lang === 'en'
+  ? `Lidunax telemetry engine analyzes peak consumption curves of graphics card ${gpuName} with processor ${cpuName}, verifying if power supply ${psuName} (${psuPower != null ? `${psuPower}W` : '?'}) provides required current.`
+  : `El motor de telemetría de Lidunax analiza la curva de consumo en pico de la tarjeta gráfica ${gpuName} junto al procesador ${cpuName}, verificando si la fuente ${psuName} de ${psuPower != null ? `${psuPower}W` : '?'} ofrece la entrega de corriente estable requerida.`;
+const statementWords = statement.split(' ');
+
+// SEO: title/description por intención de búsqueda + JSON-LD
 const { title: seoTitle, description: seoDescription } = buildMeta('psuGpuCpu', lang, { psu: psuName, gpu: gpuName, cpu: cpuName });
 const canonicalURL = new URL(Astro.url.pathname, 'https://www.lidunax.com');
 
@@ -165,10 +166,10 @@ const schemas = [
           <span class="text-slate-400 block text-lg mb-1">
             {lang === 'en' ? 'Energy Telemetry Report' : 'Informe de Telemetría Energética'}
           </span>
-          {psu.brand} {psu.model}
+          {psuName}
         </h1>
         <p class="text-slate-400 max-w-2xl text-sm sm:text-base">
-          {lang === 'en' ? 'Combined draw with GPU' : 'Consumo combinado con la gráfica'} <strong class="text-white">{gpu.brand} {gpu.model}</strong> {lang === 'en' ? 'and CPU' : 'y el procesador'} <strong class="text-white">{cpu.brand} {cpu.model}</strong>.
+          {lang === 'en' ? 'Combined draw with GPU' : 'Consumo combinado con la gráfica'} <strong class="text-white">{gpuName}</strong> {lang === 'en' ? 'and CPU' : 'y el procesador'} <strong class="text-white">{cpuName}</strong>.
         </p>
       </div>
 
@@ -323,7 +324,7 @@ const schemas = [
               items={[
                 { type: 'PSU', name: psuQuery },
                 { type: 'GPU', name: gpuQuery },
-                { type: 'CPU', name: `${cpu.brand} ${cpu.model}`.trim() },
+                { type: 'CPU', name: cpuName },
               ]}
               className="h-full justify-between"
             />
@@ -383,11 +384,11 @@ const schemas = [
           <p class="mb-6">
             {!hasData
               ? (lang === 'en'
-                ? `Without a verified TDP for the ${gpu.brand} ${gpu.model} we cannot calculate peak demand, so there is no power verdict for the ${psu.brand} ${psu.model} (${psuPower ?? '—'}W) in this combination. Use the GPU manufacturer's recommended PSU wattage as reference.`
-                : `Sin un TDP verificado de la ${gpu.brand} ${gpu.model} no podemos calcular la demanda de pico, así que no hay veredicto de potencia para la ${psu.brand} ${psu.model} (${psuPower ?? '—'}W) en esta combinación. Usa como referencia la potencia de fuente recomendada por el fabricante de la gráfica.`)
+                ? `Without a verified TDP for the ${gpuName} we cannot calculate peak demand, so there is no power verdict for the ${psuName} (${psuPower ?? '—'}W) in this combination. Use the GPU manufacturer's recommended PSU wattage as reference.`
+                : `Sin un TDP verificado de la ${gpuName} no podemos calcular la demanda de pico, así que no hay veredicto de potencia para la ${psuName} (${psuPower ?? '—'}W) en esta combinación. Usa como referencia la potencia de fuente recomendada por el fabricante de la gráfica.`)
               : lang === 'en'
-              ? `When pairing the ${psu.brand} ${psu.model} power supply (${psuPower}W) with processor ${cpu.brand} ${cpu.model} and graphics card ${gpu.brand} ${gpu.model}, peak power draw reaches ${recommendedDemand}W.`
-              : `Al emparejar la fuente de alimentación ${psu.brand} ${psu.model} de ${psuPower}W con el procesador ${cpu.brand} ${cpu.model} y la tarjeta gráfica ${gpu.brand} ${gpu.model}, la demanda eléctrica de pico alcanza los ${recommendedDemand}W.`}
+              ? `When pairing the ${psuName} power supply (${psuPower}W) with processor ${cpuName} and graphics card ${gpuName}, peak power draw reaches ${recommendedDemand}W.`
+              : `Al emparejar la fuente de alimentación ${psuName} de ${psuPower}W con el procesador ${cpuName} y la tarjeta gráfica ${gpuName}, la demanda eléctrica de pico alcanza los ${recommendedDemand}W.`}
           </p>
 
           <div class="bg-[#111] border border-white/10 rounded-xl p-5 mb-6">
@@ -441,7 +442,7 @@ const schemas = [
           items={[
                 { type: 'PSU', name: psuQuery },
                 { type: 'GPU', name: gpuQuery },
-                { type: 'CPU', name: `${cpu.brand} ${cpu.model}`.trim() },
+                { type: 'CPU', name: cpuName },
               ]}
         />
       </section>

@@ -219,10 +219,10 @@ const schemas = [techArticleSchema, breadcrumbSchema, faqSchema];
           <span class="text-slate-400 block text-lg mb-1">
             {lang === 'en' ? 'Dimensional Clearance Report' : 'Informe de Compatibilidad Dimensional'}
           </span>
-          {pcCase.brand} {pcCase.model}
+          {caseFullName}
         </h1>
         <p class="text-slate-400 max-w-2xl text-sm sm:text-base">
-          {lang === 'en' ? 'Analyzing volumetric clearance when installing the' : 'Analizando el despeje volumétrico al instalar la tarjeta gráfica'} <strong class="text-white">{gpu.brand} {gpu.model}</strong>.
+          {lang === 'en' ? 'Analyzing volumetric clearance when installing the' : 'Analizando el despeje volumétrico al instalar la tarjeta gráfica'} <strong class="text-white">{gpuFullName}</strong>.
         </p>
       </div>
 
@@ -481,11 +481,11 @@ const schemas = [techArticleSchema, breadcrumbSchema, faqSchema];
         <p class="mb-6">
           {!hasData
             ? (lang === 'en'
-              ? `We do not have verified measurements for this combination${gpuLength != null ? ` beyond the GPU length (${gpuLength} mm)` : ''}, so we do not publish a fit verdict. Check the ${pcCase.brand} ${pcCase.model} spec sheet for its maximum GPU length and compare it with the card before buying.`
-              : `No tenemos medidas verificadas de esta combinación${gpuLength != null ? ` más allá de la longitud de la gráfica (${gpuLength} mm)` : ''}, así que no publicamos un veredicto de encaje. Revisa la ficha de la ${pcCase.brand} ${pcCase.model} con su longitud máxima de GPU y compárala con la tarjeta antes de comprar.`)
+              ? `We do not have verified measurements for this combination${gpuLength != null ? ` beyond the GPU length (${gpuLength} mm)` : ''}, so we do not publish a fit verdict. Check the ${caseFullName} spec sheet for its maximum GPU length and compare it with the card before buying.`
+              : `No tenemos medidas verificadas de esta combinación${gpuLength != null ? ` más allá de la longitud de la gráfica (${gpuLength} mm)` : ''}, así que no publicamos un veredicto de encaje. Revisa la ficha de la ${caseFullName} con su longitud máxima de GPU y compárala con la tarjeta antes de comprar.`)
             : lang === 'en'
-            ? `When installing the ${gpu.brand} ${gpu.model} (${gpuLength} mm length) inside the ${pcCase.brand} ${pcCase.model} chassis, the remaining front space is ${margin > 0 ? `+${margin}` : margin} mm.`
-            : `Al instalar la ${gpu.brand} ${gpu.model} (longitud de ${gpuLength} mm) dentro del chasis ${pcCase.brand} ${pcCase.model}, el espacio frontal restante es de ${margin > 0 ? `+${margin}` : margin} mm.`}
+            ? `When installing the ${gpuFullName} (${gpuLength} mm length) inside the ${caseFullName} chassis, the remaining front space is ${margin > 0 ? `+${margin}` : margin} mm.`
+            : `Al instalar la ${gpuFullName} (longitud de ${gpuLength} mm) dentro del chasis ${caseFullName}, el espacio frontal restante es de ${margin > 0 ? `+${margin}` : margin} mm.`}
         </p>
 
         <div class="bg-[#111] border border-white/10 rounded-xl p-5 mb-6">
@@ -504,7 +504,7 @@ const schemas = [techArticleSchema, breadcrumbSchema, faqSchema];
       <div class="bg-[#0a0a0c] border border-white/5 rounded-[20px] mb-16 divide-y divide-white/5">
         <details class="group p-6 sm:p-8">
           <summary class="cursor-pointer font-orbitron text-sm sm:text-base text-white list-none flex justify-between items-center gap-4">
-            {lang === 'en' ? `Does the ${gpu.brand} ${gpu.model} fit in the ${pcCase.brand} ${pcCase.model}?` : `¿Cabe la ${gpu.brand} ${gpu.model} en la ${pcCase.brand} ${pcCase.model}?`}
+            {lang === 'en' ? `Does the ${gpuFullName} fit in the ${caseFullName}?` : `¿Cabe la ${gpuFullName} en la ${caseFullName}?`}
             <span class="text-slate-500 group-open:rotate-45 transition-transform text-xl leading-none shrink-0">+</span>
           </summary>
           <p class="text-slate-300 text-sm leading-relaxed mt-4">{faqAnswerFit}</p>

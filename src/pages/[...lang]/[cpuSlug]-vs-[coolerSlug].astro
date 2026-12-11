@@ -98,18 +98,19 @@ const isAIO = Boolean(
   /kraken|aio|liquid|water|360|240|280|420/i.test(`${cooler.brand || ''} ${cooler.model || ''}`)
 );
 
+const cpuName = hwName(cpu, 'cpu');
+const coolerName = hwName(cooler, 'cooler');
+
 const statement = !hasData
   ? (lang === 'en'
-    ? `Our dataset has no verified size for the ${cooler.brand} ${cooler.model}, so we do not publish a thermal verdict against the ${cpu.brand} ${cpu.model} (${cpuTdp ?? '—'}W TDP). Check the cooler manufacturer's rated TDP and socket support before buying.`
-    : `Nuestro dataset no tiene verificada la medida del ${cooler.brand} ${cooler.model}, así que no publicamos un veredicto térmico frente al ${cpu.brand} ${cpu.model} (TDP de ${cpuTdp ?? '—'}W). Revisa el TDP recomendado y los sockets soportados en la ficha del fabricante antes de comprar.`)
+    ? `Our dataset has no verified size for the ${coolerName}, so we do not publish a thermal verdict against the ${cpuName} (${cpuTdp ?? '—'}W TDP). Check the cooler manufacturer's rated TDP and socket support before buying.`
+    : `Nuestro dataset no tiene verificada la medida del ${coolerName}, así que no publicamos un veredicto térmico frente al ${cpuName} (TDP de ${cpuTdp ?? '—'}W). Revisa el TDP recomendado y los sockets soportados en la ficha del fabricante antes de comprar.`)
   : lang === 'en'
-  ? `Lidunax thermal analysis evaluates processor ${cpu.brand} ${cpu.model} TDP heat generation against ${cooler.brand} ${cooler.model} cooler dissipation capacity, checking socket compatibility and clearance.`
-  : `El análisis de compatibilidad térmica de Lidunax evalúa la generación de calor TDP del procesador ${cpu.brand} ${cpu.model} frente a la capacidad de disipación del disipador ${cooler.brand} ${cooler.model}, comprobando la compatibilidad de socket y el despeje físico.`;
+  ? `Lidunax thermal analysis evaluates processor ${cpuName} TDP heat generation against ${coolerName} cooler dissipation capacity, checking socket compatibility and clearance.`
+  : `El análisis de compatibilidad térmica de Lidunax evalúa la generación de calor TDP del procesador ${cpuName} frente a la capacidad de disipación del disipador ${coolerName}, comprobando la compatibilidad de socket y el despeje físico.`;
 const statementWords = statement.split(' ');
 
 // 4. SEO: title/description por intención de búsqueda + JSON-LD
-const cpuName = hwName(cpu, 'cpu');
-const coolerName = hwName(cooler, 'cooler');
 const { title: seoTitle, description: seoDescription } = buildMeta('cpuCooler', lang, { cpu: cpuName, cooler: coolerName });
 const canonicalURL = new URL(Astro.url.pathname, 'https://www.lidunax.com');
 
@@ -237,10 +238,10 @@ const schemas = [
           <span class="text-slate-400 block text-lg mb-1">
             {lang === 'en' ? 'Thermodynamics Report' : 'Informe de Termodinámica'}
           </span>
-          {cpu.brand} {cpu.model}
+          {cpuName}
         </h1>
         <p class="text-slate-400 max-w-2xl text-sm sm:text-base mx-auto sm:mx-0">
-          {lang === 'en' ? 'Thermal transfer and socket mounting evaluation for' : 'Evaluación de transferencia térmica y compatibilidad de montaje'} (Socket {cpu.socket}) {lang === 'en' ? 'using' : 'usando'} <strong class="text-white">{cooler.brand} {cooler.model}</strong>.
+          {lang === 'en' ? 'Thermal transfer and socket mounting evaluation for' : 'Evaluación de transferencia térmica y compatibilidad de montaje'} (Socket {cpu.socket}) {lang === 'en' ? 'using' : 'usando'} <strong class="text-white">{coolerName}</strong>.
         </p>
       </div>
 
@@ -475,11 +476,11 @@ const schemas = [
           <p class="mb-6">
             {!hasData
               ? (lang === 'en'
-                ? `Without a verified size for the ${cooler.brand} ${cooler.model} we cannot estimate its dissipation capacity against the ${cpu.brand} ${cpu.model} (${cpuTdp ?? '—'}W), so there is no thermal verdict for this combination.`
-                : `Sin una medida verificada del ${cooler.brand} ${cooler.model} no podemos estimar su capacidad de disipación frente al ${cpu.brand} ${cpu.model} (${cpuTdp ?? '—'}W), así que no hay veredicto térmico para esta combinación.`)
+                ? `Without a verified size for the ${coolerName} we cannot estimate its dissipation capacity against the ${cpuName} (${cpuTdp ?? '—'}W), so there is no thermal verdict for this combination.`
+                : `Sin una medida verificada del ${coolerName} no podemos estimar su capacidad de disipación frente al ${cpuName} (${cpuTdp ?? '—'}W), así que no hay veredicto térmico para esta combinación.`)
               : lang === 'en'
-              ? `Combining the ${cpu.brand} ${cpu.model} processor (${cpuTdp}W peak heat) with the ${cooler.brand} ${cooler.model} thermal solution provides a net dissipation balance.`
-              : `Al combinar el procesador ${cpu.brand} ${cpu.model} (${cpuTdp}W de calor bajo carga) con la solución térmica ${cooler.brand} ${cooler.model}, obtenemos un balance neto de disipación térmica.`}
+              ? `Combining the ${cpuName} processor (${cpuTdp}W peak heat) with the ${coolerName} thermal solution provides a net dissipation balance.`
+              : `Al combinar el procesador ${cpuName} (${cpuTdp}W de calor bajo carga) con la solución térmica ${coolerName}, obtenemos un balance neto de disipación térmica.`}
           </p>
 
           <div class="bg-[#111] border border-white/10 rounded-xl p-5 mb-6">
