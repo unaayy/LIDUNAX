@@ -103,8 +103,8 @@
     "slug": "arctic-liquid-freezer-iii-pro-a-rgb-360",
     "brand": "",
     "model": "ARCTIC Liquid Freezer III Pro A-RGB 360",
-    "isLiquid": false,
-    "radiatorSizeMM": null,
+    "isLiquid": true,
+    "radiatorSizeMM": 360,
     "heightMM": null
   },
   {
@@ -150,7 +150,7 @@
     "model": "Thermalright Peerless Assassin 120 SE ARGB",
     "isLiquid": false,
     "radiatorSizeMM": null,
-    "heightMM": null
+    "heightMM": 155
   },
   {
     "type": "cooler",
@@ -177,7 +177,7 @@
     "model": "ARCTIC Freezer 36",
     "isLiquid": false,
     "radiatorSizeMM": null,
-    "heightMM": null
+    "heightMM": 159
   },
   {
     "type": "cooler",
@@ -193,8 +193,8 @@
     "slug": "arctic-liquid-freezer-iii-pro-a-rgb-360",
     "brand": "",
     "model": "ARCTIC Liquid Freezer III Pro A-RGB 360",
-    "isLiquid": false,
-    "radiatorSizeMM": null,
+    "isLiquid": true,
+    "radiatorSizeMM": 360,
     "heightMM": null
   },
   {
@@ -204,7 +204,7 @@
     "model": "Thermalright Phantom Spirit EVO",
     "isLiquid": false,
     "radiatorSizeMM": null,
-    "heightMM": null
+    "heightMM": 157
   },
   {
     "type": "cooler",
@@ -213,7 +213,7 @@
     "model": "Noctua NH-D15",
     "isLiquid": false,
     "radiatorSizeMM": null,
-    "heightMM": null
+    "heightMM": 168
   },
   {
     "type": "cooler",
@@ -222,15 +222,15 @@
     "model": "be quiet! Dark Rock Pro 5",
     "isLiquid": false,
     "radiatorSizeMM": null,
-    "heightMM": null
+    "heightMM": 168
   },
   {
     "type": "cooler",
     "slug": "nzxt-kraken-elite-360-rgb",
     "brand": "",
     "model": "NZXT Kraken Elite 360 RGB",
-    "isLiquid": false,
-    "radiatorSizeMM": null,
+    "isLiquid": true,
+    "radiatorSizeMM": 360,
     "heightMM": null
   },
   {
@@ -238,8 +238,8 @@
     "slug": "nzxt-kraken-360-rgb",
     "brand": "",
     "model": "NZXT Kraken 360 RGB",
-    "isLiquid": false,
-    "radiatorSizeMM": null,
+    "isLiquid": true,
+    "radiatorSizeMM": 360,
     "heightMM": null
   },
   {
@@ -247,8 +247,8 @@
     "slug": "asus-rog-strix-lc-360-rgb-gundam",
     "brand": "",
     "model": "Asus ROG STRIX LC 360 RGB GUNDAM",
-    "isLiquid": false,
-    "radiatorSizeMM": null,
+    "isLiquid": true,
+    "radiatorSizeMM": 360,
     "heightMM": null
   },
   {
@@ -267,7 +267,7 @@
     "model": "Thermalright Peerless Assassin 120 SE WHITE ARGB",
     "isLiquid": false,
     "radiatorSizeMM": null,
-    "heightMM": null
+    "heightMM": 155
   },
   {
     "type": "cooler",
@@ -283,8 +283,8 @@
     "slug": "corsair-icue-link-titan-360-rx-lcd",
     "brand": "",
     "model": "Corsair iCUE LINK TITAN 360 RX LCD",
-    "isLiquid": false,
-    "radiatorSizeMM": null,
+    "isLiquid": true,
+    "radiatorSizeMM": 360,
     "heightMM": null
   },
   {
@@ -294,7 +294,7 @@
     "model": "ID-COOLING FROZN A620 PRO SE",
     "isLiquid": false,
     "radiatorSizeMM": null,
-    "heightMM": null
+    "heightMM": 157
   },
   {
     "type": "cooler",
@@ -303,7 +303,7 @@
     "model": "Noctua NH-L9x65 chromax.black",
     "isLiquid": false,
     "radiatorSizeMM": null,
-    "heightMM": null
+    "heightMM": 65
   },
   {
     "type": "cooler",
@@ -312,15 +312,15 @@
     "model": "Thermalright Assassin King SE ARGB",
     "isLiquid": false,
     "radiatorSizeMM": null,
-    "heightMM": null
+    "heightMM": 148
   },
   {
     "type": "cooler",
     "slug": "corsair-icue-h150i-elite-lcd-xt",
     "brand": "",
     "model": "Corsair iCUE H150i ELITE LCD XT",
-    "isLiquid": false,
-    "radiatorSizeMM": null,
+    "isLiquid": true,
+    "radiatorSizeMM": 360,
     "heightMM": null
   },
   {
@@ -337,8 +337,8 @@
     "slug": "nzxt-kraken-360-rgb",
     "brand": "",
     "model": "NZXT Kraken 360 RGB",
-    "isLiquid": false,
-    "radiatorSizeMM": null,
+    "isLiquid": true,
+    "radiatorSizeMM": 360,
     "heightMM": null
   },
   {
@@ -348,7 +348,7 @@
     "model": "Noctua NH-L9A-AM5",
     "isLiquid": false,
     "radiatorSizeMM": null,
-    "heightMM": null
+    "heightMM": 37
   },
   {
     "type": "cooler",
@@ -364,8 +364,8 @@
     "slug": "asus-rog-ryujin-iii-360-argb-extreme",
     "brand": "",
     "model": "Asus ROG Ryujin III 360 ARGB Extreme",
-    "isLiquid": false,
-    "radiatorSizeMM": null,
+    "isLiquid": true,
+    "radiatorSizeMM": 360,
     "heightMM": null
   },
   {
@@ -382,8 +382,8 @@
     "slug": "cooler-master-masterliquid-240l-core-argb",
     "brand": "",
     "model": "Cooler Master MasterLiquid 240L Core ARGB",
-    "isLiquid": false,
-    "radiatorSizeMM": null,
+    "isLiquid": true,
+    "radiatorSizeMM": 240,
     "heightMM": null
   },
   {
@@ -400,8 +400,8 @@
     "slug": "lian-li-hydroshift-lcd-360s",
     "brand": "",
     "model": "Lian Li Hydroshift LCD 360S",
-    "isLiquid": false,
-    "radiatorSizeMM": null,
+    "isLiquid": true,
+    "radiatorSizeMM": 360,
     "heightMM": null
   },
   {
@@ -411,7 +411,7 @@
     "model": "ID-COOLING SE-903-XT",
     "isLiquid": false,
     "radiatorSizeMM": null,
-    "heightMM": null
+    "heightMM": 123
   },
   {
     "type": "cooler",
@@ -427,8 +427,8 @@
     "slug": "lian-li-hydroshift-lcd-360s",
     "brand": "",
     "model": "Lian Li Hydroshift LCD 360S",
-    "isLiquid": false,
-    "radiatorSizeMM": null,
+    "isLiquid": true,
+    "radiatorSizeMM": 360,
     "heightMM": null
   },
   {
@@ -438,7 +438,7 @@
     "model": "Cooler Master Hyper 212 Spectrum V3",
     "isLiquid": false,
     "radiatorSizeMM": null,
-    "heightMM": null
+    "heightMM": 152
   },
   {
     "type": "cooler",
@@ -454,8 +454,8 @@
     "slug": "nzxt-kraken-240-rgb",
     "brand": "",
     "model": "NZXT Kraken 240 RGB",
-    "isLiquid": false,
-    "radiatorSizeMM": null,
+    "isLiquid": true,
+    "radiatorSizeMM": 240,
     "heightMM": null
   },
   {
@@ -463,8 +463,8 @@
     "slug": "corsair-nautilus-240-rs-argb",
     "brand": "",
     "model": "Corsair NAUTILUS 240 RS ARGB",
-    "isLiquid": false,
-    "radiatorSizeMM": null,
+    "isLiquid": true,
+    "radiatorSizeMM": 240,
     "heightMM": null
   },
   {
@@ -474,15 +474,15 @@
     "model": "Deepcool AK620 ZERO DARK",
     "isLiquid": false,
     "radiatorSizeMM": null,
-    "heightMM": null
+    "heightMM": 160
   },
   {
     "type": "cooler",
     "slug": "arctic-liquid-freezer-iii-240",
     "brand": "",
     "model": "ARCTIC Liquid Freezer III 240",
-    "isLiquid": false,
-    "radiatorSizeMM": null,
+    "isLiquid": true,
+    "radiatorSizeMM": 240,
     "heightMM": null
   },
   {
@@ -490,8 +490,8 @@
     "slug": "nzxt-kraken-elite-360-rgb-2024",
     "brand": "",
     "model": "NZXT Kraken Elite 360 RGB (2024)",
-    "isLiquid": false,
-    "radiatorSizeMM": null,
+    "isLiquid": true,
+    "radiatorSizeMM": 360,
     "heightMM": null
   },
   {
@@ -501,7 +501,7 @@
     "model": "Thermalright AXP90-X47",
     "isLiquid": false,
     "radiatorSizeMM": null,
-    "heightMM": null
+    "heightMM": 47
   },
   {
     "type": "cooler",
@@ -517,8 +517,8 @@
     "slug": "corsair-icue-link-titan-360-rx-rgb",
     "brand": "",
     "model": "Corsair iCUE LINK TITAN 360 RX RGB",
-    "isLiquid": false,
-    "radiatorSizeMM": null,
+    "isLiquid": true,
+    "radiatorSizeMM": 360,
     "heightMM": null
   },
   {
@@ -528,7 +528,7 @@
     "model": "Thermalright Assassin Spirit 120 EVO",
     "isLiquid": false,
     "radiatorSizeMM": null,
-    "heightMM": null
+    "heightMM": 156
   },
   {
     "type": "cooler",
@@ -537,7 +537,7 @@
     "model": "Noctua NH-U12A chromax.black",
     "isLiquid": false,
     "radiatorSizeMM": null,
-    "heightMM": null
+    "heightMM": 158
   },
   {
     "type": "cooler",
@@ -555,15 +555,15 @@
     "model": "Thermalright Assassin Spirit 120 EVO DARK",
     "isLiquid": false,
     "radiatorSizeMM": null,
-    "heightMM": null
+    "heightMM": 156
   },
   {
     "type": "cooler",
     "slug": "nzxt-kraken-elite-360-rgb",
     "brand": "",
     "model": "NZXT Kraken Elite 360 RGB",
-    "isLiquid": false,
-    "radiatorSizeMM": null,
+    "isLiquid": true,
+    "radiatorSizeMM": 360,
     "heightMM": null
   },
   {
@@ -580,8 +580,8 @@
     "slug": "corsair-icue-link-titan-360-rx-lcd",
     "brand": "",
     "model": "Corsair iCUE LINK TITAN 360 RX LCD",
-    "isLiquid": false,
-    "radiatorSizeMM": null,
+    "isLiquid": true,
+    "radiatorSizeMM": 360,
     "heightMM": null
   },
   {
@@ -600,7 +600,7 @@
     "model": "Noctua NH-U12S chromax.black",
     "isLiquid": false,
     "radiatorSizeMM": null,
-    "heightMM": null
+    "heightMM": 158
   },
   {
     "type": "cooler",
@@ -645,7 +645,7 @@
     "model": "Deepcool AK400",
     "isLiquid": false,
     "radiatorSizeMM": null,
-    "heightMM": null
+    "heightMM": 155
   },
   {
     "type": "cooler",
@@ -654,15 +654,15 @@
     "model": "Noctua NH-D15 G2",
     "isLiquid": false,
     "radiatorSizeMM": null,
-    "heightMM": null
+    "heightMM": 168
   },
   {
     "type": "cooler",
     "slug": "corsair-nautilus-360-rs",
     "brand": "",
     "model": "Corsair NAUTILUS 360 RS",
-    "isLiquid": false,
-    "radiatorSizeMM": null,
+    "isLiquid": true,
+    "radiatorSizeMM": 360,
     "heightMM": null
   },
   {
@@ -681,15 +681,15 @@
     "model": "be quiet! Dark Rock 5",
     "isLiquid": false,
     "radiatorSizeMM": null,
-    "heightMM": null
+    "heightMM": 161
   },
   {
     "type": "cooler",
     "slug": "nzxt-kraken-elite-360-2024",
     "brand": "",
     "model": "NZXT Kraken Elite 360 (2024)",
-    "isLiquid": false,
-    "radiatorSizeMM": null,
+    "isLiquid": true,
+    "radiatorSizeMM": 360,
     "heightMM": null
   },
   {
@@ -699,15 +699,15 @@
     "model": "be quiet! Pure Rock 3",
     "isLiquid": false,
     "radiatorSizeMM": null,
-    "heightMM": null
+    "heightMM": 154
   },
   {
     "type": "cooler",
     "slug": "arctic-liquid-freezer-iii-280",
     "brand": "",
     "model": "ARCTIC Liquid Freezer III 280",
-    "isLiquid": false,
-    "radiatorSizeMM": null,
+    "isLiquid": true,
+    "radiatorSizeMM": 280,
     "heightMM": null
   },
   {
@@ -726,15 +726,15 @@
     "model": "Noctua NH-D9L",
     "isLiquid": false,
     "radiatorSizeMM": null,
-    "heightMM": null
+    "heightMM": 110
   },
   {
     "type": "cooler",
     "slug": "arctic-liquid-freezer-iii-240-a-rgb",
     "brand": "",
     "model": "ARCTIC Liquid Freezer III 240 A-RGB",
-    "isLiquid": false,
-    "radiatorSizeMM": null,
+    "isLiquid": true,
+    "radiatorSizeMM": 240,
     "heightMM": null
   },
   {
@@ -744,7 +744,7 @@
     "model": "Noctua NH-L12S",
     "isLiquid": false,
     "radiatorSizeMM": null,
-    "heightMM": null
+    "heightMM": 70
   },
   {
     "type": "cooler",
@@ -769,8 +769,8 @@
     "slug": "arctic-liquid-freezer-iii-420-a-rgb",
     "brand": "",
     "model": "ARCTIC Liquid Freezer III 420 A-RGB",
-    "isLiquid": false,
-    "radiatorSizeMM": null,
+    "isLiquid": true,
+    "radiatorSizeMM": 420,
     "heightMM": null
   },
   {
@@ -778,8 +778,8 @@
     "slug": "nzxt-kraken-240-rgb",
     "brand": "",
     "model": "NZXT Kraken 240 RGB",
-    "isLiquid": false,
-    "radiatorSizeMM": null,
+    "isLiquid": true,
+    "radiatorSizeMM": 240,
     "heightMM": null
   },
   {
@@ -787,8 +787,8 @@
     "slug": "montech-hyperflow-argb-360",
     "brand": "",
     "model": "Montech HyperFlow ARGB 360",
-    "isLiquid": false,
-    "radiatorSizeMM": null,
+    "isLiquid": true,
+    "radiatorSizeMM": 360,
     "heightMM": null
   },
   {
@@ -807,7 +807,7 @@
     "model": "Noctua NH-D15S chromax.black",
     "isLiquid": false,
     "radiatorSizeMM": null,
-    "heightMM": null
+    "heightMM": 160
   },
   {
     "type": "cooler",
@@ -825,7 +825,7 @@
     "model": "Thermalright Peerless Assassin 120 SE V3",
     "isLiquid": false,
     "radiatorSizeMM": null,
-    "heightMM": null
+    "heightMM": 155
   },
   {
     "type": "cooler",
@@ -879,7 +879,7 @@
     "model": "Thermalright AXP90-X47",
     "isLiquid": false,
     "radiatorSizeMM": null,
-    "heightMM": null
+    "heightMM": 47
   },
   {
     "type": "cooler",
@@ -1012,8 +1012,8 @@
     "slug": "nzxt-kraken-elite-360-rgb-2024",
     "brand": "",
     "model": "NZXT Kraken Elite 360 RGB (2024)",
-    "isLiquid": false,
-    "radiatorSizeMM": null,
+    "isLiquid": true,
+    "radiatorSizeMM": 360,
     "heightMM": null
   },
   {
@@ -1176,7 +1176,7 @@
     "model": "Thermalright AXP90-X47",
     "isLiquid": false,
     "radiatorSizeMM": null,
-    "heightMM": null
+    "heightMM": 47
   },
   {
     "type": "cooler",
@@ -1410,7 +1410,7 @@
     "model": "ARCTIC Freezer 36",
     "isLiquid": false,
     "radiatorSizeMM": null,
-    "heightMM": null
+    "heightMM": 159
   },
   {
     "type": "cooler",
@@ -1462,8 +1462,8 @@
     "slug": "corsair-icue-link-titan-360-rx-rgb",
     "brand": "",
     "model": "Corsair iCUE LINK TITAN 360 RX RGB",
-    "isLiquid": false,
-    "radiatorSizeMM": null,
+    "isLiquid": true,
+    "radiatorSizeMM": 360,
     "heightMM": null
   },
   {
@@ -1750,8 +1750,8 @@
     "slug": "arctic-liquid-freezer-iii-240-a-rgb",
     "brand": "",
     "model": "ARCTIC Liquid Freezer III 240 A-RGB",
-    "isLiquid": false,
-    "radiatorSizeMM": null,
+    "isLiquid": true,
+    "radiatorSizeMM": 240,
     "heightMM": null
   },
   {
@@ -1957,8 +1957,8 @@
     "slug": "corsair-nautilus-240-rs-argb",
     "brand": "",
     "model": "Corsair NAUTILUS 240 RS ARGB",
-    "isLiquid": false,
-    "radiatorSizeMM": null,
+    "isLiquid": true,
+    "radiatorSizeMM": 240,
     "heightMM": null
   },
   {
@@ -2056,8 +2056,8 @@
     "slug": "montech-hyperflow-argb-360",
     "brand": "",
     "model": "Montech HyperFlow ARGB 360",
-    "isLiquid": false,
-    "radiatorSizeMM": null,
+    "isLiquid": true,
+    "radiatorSizeMM": 360,
     "heightMM": null
   },
   {
@@ -2290,8 +2290,8 @@
     "slug": "arctic-liquid-freezer-iii-420-a-rgb",
     "brand": "",
     "model": "ARCTIC Liquid Freezer III 420 A-RGB",
-    "isLiquid": false,
-    "radiatorSizeMM": null,
+    "isLiquid": true,
+    "radiatorSizeMM": 420,
     "heightMM": null
   },
   {
@@ -2445,7 +2445,7 @@
     "model": "Thermalright AXP90-X47",
     "isLiquid": false,
     "radiatorSizeMM": null,
-    "heightMM": null
+    "heightMM": 47
   },
   {
     "type": "cooler",
@@ -2848,8 +2848,8 @@
     "slug": "cooler-master-masterliquid-240l-core-argb",
     "brand": "",
     "model": "Cooler Master MasterLiquid 240L Core ARGB",
-    "isLiquid": false,
-    "radiatorSizeMM": null,
+    "isLiquid": true,
+    "radiatorSizeMM": 240,
     "heightMM": null
   },
   {
@@ -2974,8 +2974,8 @@
     "slug": "corsair-icue-h150i-elite-lcd-xt",
     "brand": "",
     "model": "Corsair iCUE H150i ELITE LCD XT",
-    "isLiquid": false,
-    "radiatorSizeMM": null,
+    "isLiquid": true,
+    "radiatorSizeMM": 360,
     "heightMM": null
   },
   {
@@ -3219,7 +3219,7 @@
     "model": "Deepcool AK400",
     "isLiquid": false,
     "radiatorSizeMM": null,
-    "heightMM": null
+    "heightMM": 155
   },
   {
     "type": "cooler",
@@ -3309,7 +3309,7 @@
     "model": "Thermalright Assassin King SE ARGB",
     "isLiquid": false,
     "radiatorSizeMM": null,
-    "heightMM": null
+    "heightMM": 148
   },
   {
     "type": "cooler",
@@ -6036,7 +6036,7 @@
     "model": "Deepcool AK400",
     "isLiquid": false,
     "radiatorSizeMM": null,
-    "heightMM": null
+    "heightMM": 155
   },
   {
     "type": "cooler",
@@ -11787,7 +11787,7 @@
     "model": "ID-COOLING SE-903-XT",
     "isLiquid": false,
     "radiatorSizeMM": null,
-    "heightMM": null
+    "heightMM": 123
   },
   {
     "type": "cooler",
@@ -15396,7 +15396,7 @@
     "model": "ID-COOLING SE-903-XT",
     "isLiquid": false,
     "radiatorSizeMM": null,
-    "heightMM": null
+    "heightMM": 123
   },
   {
     "type": "cooler",

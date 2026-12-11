@@ -116,8 +116,8 @@
     "slug": "hyte-y70-touch-infinite",
     "brand": "HYTE",
     "model": "HYTE Y70 Touch Infinite",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 390,
+    "maxCoolerHeightMM": 180
   },
   {
     "type": "case",
@@ -156,8 +156,8 @@
     "slug": "phanteks-xt-pro-ultra",
     "brand": "Phanteks",
     "model": "Phanteks XT PRO ULTRA",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 415,
+    "maxCoolerHeightMM": 184
   },
   {
     "type": "case",
@@ -196,16 +196,16 @@
     "slug": "montech-air-903-base",
     "brand": "Montech",
     "model": "Montech AIR 903 BASE",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 400,
+    "maxCoolerHeightMM": 180
   },
   {
     "type": "case",
     "slug": "hyte-y70-touch-infinite",
     "brand": "HYTE",
     "model": "HYTE Y70 Touch Infinite",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 390,
+    "maxCoolerHeightMM": 180
   },
   {
     "type": "case",
@@ -220,88 +220,88 @@
     "slug": "corsair-frame-4000d-rs-argb",
     "brand": "Corsair",
     "model": "Corsair FRAME 4000D RS ARGB",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 405,
+    "maxCoolerHeightMM": 170
   },
   {
     "type": "case",
     "slug": "nzxt-h3-flow",
     "brand": "NZXT",
     "model": "NZXT H3 Flow",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 352,
+    "maxCoolerHeightMM": 170
   },
   {
     "type": "case",
     "slug": "fractal-design-terra",
     "brand": "Fractal",
     "model": "Fractal Design Terra",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 322,
+    "maxCoolerHeightMM": 48
   },
   {
     "type": "case",
     "slug": "antec-c5-argb",
     "brand": "Antec",
     "model": "Antec C5 ARGB",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 410,
+    "maxCoolerHeightMM": 160
   },
   {
     "type": "case",
     "slug": "fractal-design-pop-xl-air",
     "brand": "Fractal",
     "model": "Fractal Design Pop XL Air",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 455,
+    "maxCoolerHeightMM": 185
   },
   {
     "type": "case",
     "slug": "lian-li-lancool-217",
     "brand": "Lian",
     "model": "Lian Li LANCOOL 217",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 380,
+    "maxCoolerHeightMM": 180
   },
   {
     "type": "case",
     "slug": "lian-li-o11-dynamic-evo-xl",
     "brand": "Lian",
     "model": "Lian Li O11 Dynamic EVO XL",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 460,
+    "maxCoolerHeightMM": 167
   },
   {
     "type": "case",
     "slug": "montech-king-95-pro",
     "brand": "Montech",
     "model": "Montech KING 95 PRO",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 420,
+    "maxCoolerHeightMM": 175
   },
   {
     "type": "case",
     "slug": "fractal-design-meshify-c",
     "brand": "Fractal",
     "model": "Fractal Design Meshify C",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 315,
+    "maxCoolerHeightMM": 170
   },
   {
     "type": "case",
     "slug": "cooler-master-masterbox-nr200",
     "brand": "Cooler",
     "model": "Cooler Master MasterBox NR200",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 330,
+    "maxCoolerHeightMM": 155
   },
   {
     "type": "case",
     "slug": "okinos-aqua-3",
     "brand": "Okinos",
     "model": "Okinos Aqua 3",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 320,
+    "maxCoolerHeightMM": 164
   },
   {
     "type": "case",
@@ -404,8 +404,8 @@
     "slug": "fractal-design-terra",
     "brand": "Fractal",
     "model": "Fractal Design Terra",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 322,
+    "maxCoolerHeightMM": 48
   },
   {
     "type": "case",
@@ -556,8 +556,8 @@
     "slug": "lian-li-o11-dynamic-evo-xl",
     "brand": "Lian",
     "model": "Lian Li O11 Dynamic EVO XL",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 460,
+    "maxCoolerHeightMM": 167
   },
   {
     "type": "case",
@@ -644,8 +644,8 @@
     "slug": "antec-c5-argb",
     "brand": "Antec",
     "model": "Antec C5 ARGB",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 410,
+    "maxCoolerHeightMM": 160
   },
   {
     "type": "case",
@@ -684,8 +684,8 @@
     "slug": "fractal-design-terra",
     "brand": "Fractal",
     "model": "Fractal Design Terra",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 322,
+    "maxCoolerHeightMM": 48
   },
   {
     "type": "case",
@@ -772,8 +772,8 @@
     "slug": "montech-king-95-pro",
     "brand": "Montech",
     "model": "Montech KING 95 PRO",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 420,
+    "maxCoolerHeightMM": 175
   },
   {
     "type": "case",
@@ -980,8 +980,8 @@
     "slug": "hyte-y70-touch-infinite",
     "brand": "HYTE",
     "model": "HYTE Y70 Touch Infinite",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 390,
+    "maxCoolerHeightMM": 180
   },
   {
     "type": "case",
@@ -1084,8 +1084,8 @@
     "slug": "nzxt-h3-flow",
     "brand": "NZXT",
     "model": "NZXT H3 Flow",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 352,
+    "maxCoolerHeightMM": 170
   },
   {
     "type": "case",
@@ -1172,8 +1172,8 @@
     "slug": "montech-air-903-base",
     "brand": "Montech",
     "model": "Montech AIR 903 BASE",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 400,
+    "maxCoolerHeightMM": 180
   },
   {
     "type": "case",
@@ -1252,8 +1252,8 @@
     "slug": "cooler-master-masterbox-nr200",
     "brand": "Cooler",
     "model": "Cooler Master MasterBox NR200",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 330,
+    "maxCoolerHeightMM": 155
   },
   {
     "type": "case",
@@ -1572,8 +1572,8 @@
     "slug": "corsair-frame-4000d-rs-argb",
     "brand": "Corsair",
     "model": "Corsair FRAME 4000D RS ARGB",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 405,
+    "maxCoolerHeightMM": 170
   },
   {
     "type": "case",
@@ -1820,8 +1820,8 @@
     "slug": "phanteks-xt-pro-ultra",
     "brand": "Phanteks",
     "model": "Phanteks XT PRO ULTRA",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 415,
+    "maxCoolerHeightMM": 184
   },
   {
     "type": "case",
@@ -1860,8 +1860,8 @@
     "slug": "hyte-y70-touch-infinite",
     "brand": "HYTE",
     "model": "HYTE Y70 Touch Infinite",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 390,
+    "maxCoolerHeightMM": 180
   },
   {
     "type": "case",
@@ -1908,8 +1908,8 @@
     "slug": "lian-li-lancool-217",
     "brand": "Lian",
     "model": "Lian Li LANCOOL 217",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 380,
+    "maxCoolerHeightMM": 180
   },
   {
     "type": "case",
@@ -2228,8 +2228,8 @@
     "slug": "okinos-aqua-3",
     "brand": "Okinos",
     "model": "Okinos Aqua 3",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 320,
+    "maxCoolerHeightMM": 164
   },
   {
     "type": "case",
@@ -2700,8 +2700,8 @@
     "slug": "fractal-design-pop-xl-air",
     "brand": "Fractal",
     "model": "Fractal Design Pop XL Air",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 455,
+    "maxCoolerHeightMM": 185
   },
   {
     "type": "case",
@@ -3172,8 +3172,8 @@
     "slug": "fractal-design-meshify-c",
     "brand": "Fractal",
     "model": "Fractal Design Meshify C",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 315,
+    "maxCoolerHeightMM": 170
   },
   {
     "type": "case",
@@ -4396,8 +4396,8 @@
     "slug": "fractal-design-meshify-c",
     "brand": "Fractal",
     "model": "Fractal Design Meshify C",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 315,
+    "maxCoolerHeightMM": 170
   },
   {
     "type": "case",
@@ -5308,8 +5308,8 @@
     "slug": "fractal-design-meshify-c",
     "brand": "Fractal",
     "model": "Fractal Design Meshify C",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 315,
+    "maxCoolerHeightMM": 170
   },
   {
     "type": "case",
@@ -6404,8 +6404,8 @@
     "slug": "montech-king-95-pro",
     "brand": "Montech",
     "model": "Montech KING 95 PRO",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 420,
+    "maxCoolerHeightMM": 175
   },
   {
     "type": "case",
@@ -7196,8 +7196,8 @@
     "slug": "montech-king-95-pro",
     "brand": "Montech",
     "model": "Montech KING 95 PRO",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 420,
+    "maxCoolerHeightMM": 175
   },
   {
     "type": "case",
@@ -15364,8 +15364,8 @@
     "slug": "montech-king-95-pro",
     "brand": "Montech",
     "model": "Montech KING 95 PRO",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 420,
+    "maxCoolerHeightMM": 175
   },
   {
     "type": "case",

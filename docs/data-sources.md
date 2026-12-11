@@ -98,3 +98,60 @@ Sin poblar (el fabricante no publica TBP/TGP del modelo OC y no se asume el de r
 AM5: 7600X, 9600X, 7700X, 9950X3D, 9700X (fichas oficiales AMD, p. ej. https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-5-7600x.html).
 AM4: 5500, 5600X, 5600, 5800X, 3600 (fichas oficiales AMD, p. ej. https://www.amd.com/en/products/processors/desktops/ryzen/5000-series/amd-ryzen-7-5800x.html).
 LGA1700: i7-14700K, i9-14900K, i5-12400F (Intel, FCLGA1700: https://www.intel.com/content/www/us/en/products/compare.html?productIds=236799,236783,236773).
+
+## Tramo 2026-12-11 (tarde)
+
+### Cajas (`maxGpuLengthMM` / `maxCoolerHeightMM`)
+
+| Slug | GPU máx. | Disipador máx. | Fuente |
+| --- | ---: | ---: | --- |
+| hyte-y70-touch-infinite | 390 | 180 | https://hyte.com/y70touch (conflicto con la tienda HYTE, 422; se usa el menor valor oficial) |
+| phanteks-xt-pro-ultra | 415 | 184 | https://www.overclockers.co.uk/phanteks-xt-pro-ultra-atx-case-tempered-glass-window-white/CAS-PHK-01444.html |
+| montech-air-903-base | 400 | 180 | https://www.scan.co.uk/products/montech-air-903-base-black-mid-tower-chassis-w-tempered-glass-3x-140mm-haf-fans-usb-c-e-atx-atx-matx |
+| corsair-frame-4000d-rs-argb | 405 | 170 | https://www.corsair.com/us/en/explorer/diy-builder/cases/frame-4000d-series-everything-you-need-to-know/ (430 sin ventilador frontal, 405 con él) |
+| nzxt-h3-flow | 352 | 170 | https://nzxt.com/en-intl/products/h3-flow (377 sin ventiladores frontales, 352 con ellos, 317 con radiador frontal) |
+| fractal-design-terra | 322 | 48 | https://fractaldesign.freshdesk.com/support/solutions/articles/4000194849-terra-cpu-cooler-gpu-support (disipador 48–77 según posición del panel central; se usa el conservador 48) |
+| antec-c5-argb | 410 | 160 | https://www.pccasegear.com/products/65660/antec-c5-argb-tg-case-white |
+| fractal-design-pop-xl-air | 455 | 185 | https://www.pccasegear.com/products/57874/fractal-design-pop-xl-air-rgb-tg-clear-tint-black (455 con ventilador frontal) |
+| lian-li-lancool-217 | 380 | 180 | https://lian-li.com/product/lancool-217/ |
+| lian-li-o11-dynamic-evo-xl | 460 | 167 | https://lian-li.com/product/o11-dynamic-evo-xl/ |
+| montech-king-95-pro | 420 | 175 | https://www.overclockers.co.uk/montech-king-95-pro-midi-tower-tempered-glass-argb-red/CAS-MON-01485.html (420 en configuración estándar) |
+| fractal-design-meshify-c | 315 | 170 | https://assets.brack.ch/documents2/1/9/5/214998591/214998591.pdf (315 con ventilador frontal; disipador 170 en product sheet, 172 en algún listado) |
+| cooler-master-masterbox-nr200 | 330 | 155 | http://grunexb2b.com/files/NR200_ProductSheet.pdf (NR200 original, no NR200P; 330 incl. conector) |
+| okinos-aqua-3 | 320 | 164 | https://www.okinos.com/product/aqua-3-black-argb/ |
+
+### GPU (`tdp`, por chipset + slug)
+
+| Chipset + slug | TDP/TGP (W) | Fuente |
+| --- | ---: | --- |
+| Radeon RX 9070 XT / asrock-steel-legend | 304 | https://www.amd.com/en/products/graphics/desktops/radeon/9000-series/amd-radeon-rx-9070xt.html (relojes de referencia en ficha ASRock) |
+| Arc B580 / intel-limited-edition | 190 | Guía oficial Intel Arc B-Series Quick Reference Guide V1.1 (cdrdv2-public.intel.com/839907) |
+| GeForce RTX 5060 / msi-shadow-2x-oc | 145 | https://www.msi.com/Graphics-Card/GeForce-RTX-5060-8G-SHADOW-2X-OC/Specification |
+| GeForce RTX 3050 6GB / msi-ventus-2x-oc | 70 | https://us.msi.com/Graphics-Card/GeForce-RTX-3050-VENTUS-2X-6G-OC/Specification |
+| Radeon RX 9070 / asrock-challenger | 220 | https://www.amd.com/en/products/graphics/desktops/radeon/9000-series/amd-radeon-rx-9070.html (relojes de referencia) |
+| Radeon RX 9070 XT / sapphire-nitro | 330 | https://www.sapphiretech.com/en/consumer/nitro-radeon-rx-9070-xt-16g-gddr6 |
+| GeForce RTX 5070 Ti / gigabyte-windforce-sff | 300 | https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5070-family/ (modelo no-OC a boost de referencia) |
+| Radeon RX 6600 / xfx-speedster-swft-210 | 132 | https://www.amd.com/en/support/downloads/drivers.html/graphics/radeon-rx/radeon-rx-6000-series/amd-radeon-rx-6600.html (relojes de referencia) |
+| Radeon RX 7800 XT / powercolor-rx7800xt-16g-p | 263 | https://www.amd.com/en/products/graphics/desktops/radeon/7000-series/amd-radeon-rx-7800-xt.html (relojes de referencia) |
+| Radeon RX 9070 XT / xfx-swift | 304 | https://www.amd.com/en/products/graphics/desktops/radeon/9000-series/amd-radeon-rx-9070xt.html (Swift no-OC, relojes de referencia) |
+
+Sin poblar (OC sin TBP/TGP publicado): RX 9060 XT Gigabyte GAMING OC y XFX Swift OC, RTX 5060 Gigabyte WINDFORCE OC, RTX 5080 ASUS TUF OC, RTX 5090 AORUS MASTER, RX 9060 XT PowerColor Reaper, RTX 5070 Ti ASUS TUF OC. RTX 5070 PNY OC omitida por variante ambigua en el slug.
+
+### Disipadores
+
+Alturas oficiales: Peerless Assassin 120 SE ARGB/WHITE ARGB 155 (thermalright.com), ARCTIC Freezer 36 159 (arctic.de), Phantom Spirit 120 EVO 157, NH-D15 168 y NH-D15 G2 168 (noctua.at, config. por defecto), Dark Rock Pro 5 168 y Dark Rock 5 161 (bequiet.com), FROZN A620 PRO SE 157 y SE-903-XT 123 (idcooling.com), NH-L9x65 65, NH-L9a-AM5 37, NH-U12A chromax.black 158, NH-L12S 70 (modo low-profile de envío), Assassin King 120 SE ARGB 148, AXP90-X47 47, AK400 155 (deepcool.com).
+Líquidas (isLiquid + radiador nominal): Liquid Freezer III Pro A-RGB 360, Kraken Elite 360 RGB, Kraken 360 RGB, TITAN 360 RX LCD, H150i ELITE LCD XT (360), MasterLiquid 240L Core ARGB, Hydroshift LCD 360S, Liquid Freezer III 240, Liquid Freezer III 280, NAUTILUS 360 RS (fichas oficiales de ARCTIC/NZXT/Corsair/Cooler Master/Lian Li).
+Sin poblar: Wraith Prism y AK620 ZERO DARK (sin altura oficial localizada), Assassin X SE (tamaño ambiguo).
+
+### CPU (`socket`, resto del top-100 pSEO)
+
+AM5: Ryzen 7000/8000/9000 de escritorio (7600, 7500F, 7600X3D, 7700, 7900, 7900X, 7900X3D, 7950X, 7950X3D, 8400F, 8500G, 8600G, 8700F, 8700G, 9900X, 9900X3D, 9950X; p. ej. https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-5-7600.html).
+AM4: Ryzen 2000–5000 (2600, 2600X, 2700X, 3100, 3200G, 3400G, 3600X, 3700X, 3800X, 3900X, 4100, 4500, 5600G, 5600GT, 5600XT, 5700, 5700G, 5700X, 5700X3D, 5800XT, 5900X, 5900XT, 5950X).
+LGA1700: Intel Core 12ª–14ª gen del top-100 (p. ej. https://www.intel.com/content/www/us/en/products/sku/236799/intel-core-i5-processor-14600k-24m-cache-up-to-5-30-ghz/specifications.html, FCLGA1700).
+LGA1851: Core Ultra 200S (225F, 245K, 265K, 265KF, 285K). LGA1200: 10400F, 10700K, 11400F. LGA1151: 6700K, 7700K, 8700K, 9400F, 9600K, 9700K, 9900K. sTRX4: Threadripper 3970X, 3990X.
+
+## Tramo 4 — 2026-12-11 (pasada de final del día, disipadores)
+
+Alturas con fuente: NH-U12S chromax.black 158 (https://www.overclockers.co.uk/noctua-nh-u12s-chromax-pure-black-cpu-cooler/HS-03N-NC.html), Peerless Assassin 120 SE V3 155 (https://www.newegg.com/thermalright-peerless-assassin-120-se-v3-peerless-assassin-120mm-am5-am4-lga-1851-1700-115x-1200/p/1YF-0038-000Z2), AK620 ZERO DARK 160 (https://www.pccasegear.com/products/59018/deepcool-ak620-dual-tower-cpu-cooler-zero-dark-edition), Pure Rock 3 154 (https://www.scan.co.uk/products/be-quiet!-pure-rock-3-black-single-tower-4-heatpipes-120mm-pure-wings-3-fan-aluminium-copper), NH-D15S chromax.black 160 (https://www.ldlc.com/en/product/PB00396301.html), NH-D9L 110 (https://www.galaxus.de/en/s1/producttype/toplist/brand/cpu-coolers-29/noctua-346), Hyper 212 Spectrum V3 152 (https://manuals.plus/asin/B0BRBW94VL.pdf), Assassin Spirit 120 EVO y EVO Dark 156 (https://www.ldlc.com/en/product/PB00627289.html y https://www.overclockers.co.uk/thermalright-assassin-spirit-120-evo-dark-cpu-cooler-120-mm/COO-TLR-02667.html).
+Líquidas con tamaño nominal en el propio nombre del modelo (isLiquid + radiador): ROG STRIX LC 360 RGB GUNDAM, ROG Ryujin III 360 ARGB Extreme, Kraken 240 RGB, NAUTILUS 240 RS ARGB, Kraken Elite 360 RGB (2024), Kraken Elite 360 (2024), iCUE LINK TITAN 360 RX RGB, Liquid Freezer III 240 A-RGB, Liquid Freezer III 420 A-RGB, HyperFlow ARGB 360. Sin poblar los AIO cuyo nombre no fija tamaño (Aqua Elite V3, Frozen Notte, Liquid Freezer III Pro sin sufijo, Galahad II, MAG CORELIQUID A13, TRYX Panorama) por ambigüedad de variante.
+Cobertura disipadores top-100 pSEO: 70/100 con tamaño (antes 50/100).

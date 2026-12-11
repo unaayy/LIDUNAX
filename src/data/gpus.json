@@ -150,7 +150,7 @@
     "model": "ASRock Steel Legend",
     "lengthMM": 298,
     "slots": null,
-    "tdp": null
+    "tdp": 304
   },
   {
     "type": "gpu",
@@ -168,7 +168,7 @@
     "model": "Intel Limited Edition",
     "lengthMM": 272,
     "slots": null,
-    "tdp": null
+    "tdp": 190
   },
   {
     "type": "gpu",
@@ -177,7 +177,7 @@
     "model": "MSI SHADOW 2X OC",
     "lengthMM": 197,
     "slots": null,
-    "tdp": null
+    "tdp": 145
   },
   {
     "type": "gpu",
@@ -204,7 +204,7 @@
     "model": "MSI VENTUS 2X OC",
     "lengthMM": 189,
     "slots": null,
-    "tdp": null
+    "tdp": 70
   },
   {
     "type": "gpu",
@@ -240,7 +240,7 @@
     "model": "ASRock Challenger",
     "lengthMM": 290,
     "slots": null,
-    "tdp": null
+    "tdp": 220
   },
   {
     "type": "gpu",
@@ -249,7 +249,7 @@
     "model": "Sapphire NITRO+",
     "lengthMM": 331,
     "slots": null,
-    "tdp": null
+    "tdp": 330
   },
   {
     "type": "gpu",
@@ -285,7 +285,7 @@
     "model": "Gigabyte WINDFORCE SFF",
     "lengthMM": 304,
     "slots": null,
-    "tdp": null
+    "tdp": 300
   },
   {
     "type": "gpu",
@@ -294,7 +294,7 @@
     "model": "XFX Speedster SWFT 210",
     "lengthMM": 241,
     "slots": null,
-    "tdp": null
+    "tdp": 132
   },
   {
     "type": "gpu",
@@ -303,7 +303,7 @@
     "model": "PowerColor RX7800XT 16G-P",
     "lengthMM": 260,
     "slots": null,
-    "tdp": null
+    "tdp": 263
   },
   {
     "type": "gpu",
@@ -321,7 +321,7 @@
     "model": "XFX Swift",
     "lengthMM": 325,
     "slots": null,
-    "tdp": null
+    "tdp": 304
   },
   {
     "type": "gpu",
@@ -654,7 +654,7 @@
     "model": "XFX Swift",
     "lengthMM": 325,
     "slots": null,
-    "tdp": null
+    "tdp": 304
   },
   {
     "type": "gpu",
@@ -5568,7 +5568,7 @@
     "model": "XFX Swift",
     "lengthMM": 325,
     "slots": null,
-    "tdp": null
+    "tdp": 304
   },
   {
     "type": "gpu",
