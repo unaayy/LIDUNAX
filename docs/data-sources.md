@@ -155,3 +155,38 @@ LGA1851: Core Ultra 200S (225F, 245K, 265K, 265KF, 285K). LGA1200: 10400F, 10700
 Alturas con fuente: NH-U12S chromax.black 158 (https://www.overclockers.co.uk/noctua-nh-u12s-chromax-pure-black-cpu-cooler/HS-03N-NC.html), Peerless Assassin 120 SE V3 155 (https://www.newegg.com/thermalright-peerless-assassin-120-se-v3-peerless-assassin-120mm-am5-am4-lga-1851-1700-115x-1200/p/1YF-0038-000Z2), AK620 ZERO DARK 160 (https://www.pccasegear.com/products/59018/deepcool-ak620-dual-tower-cpu-cooler-zero-dark-edition), Pure Rock 3 154 (https://www.scan.co.uk/products/be-quiet!-pure-rock-3-black-single-tower-4-heatpipes-120mm-pure-wings-3-fan-aluminium-copper), NH-D15S chromax.black 160 (https://www.ldlc.com/en/product/PB00396301.html), NH-D9L 110 (https://www.galaxus.de/en/s1/producttype/toplist/brand/cpu-coolers-29/noctua-346), Hyper 212 Spectrum V3 152 (https://manuals.plus/asin/B0BRBW94VL.pdf), Assassin Spirit 120 EVO y EVO Dark 156 (https://www.ldlc.com/en/product/PB00627289.html y https://www.overclockers.co.uk/thermalright-assassin-spirit-120-evo-dark-cpu-cooler-120-mm/COO-TLR-02667.html).
 Líquidas con tamaño nominal en el propio nombre del modelo (isLiquid + radiador): ROG STRIX LC 360 RGB GUNDAM, ROG Ryujin III 360 ARGB Extreme, Kraken 240 RGB, NAUTILUS 240 RS ARGB, Kraken Elite 360 RGB (2024), Kraken Elite 360 (2024), iCUE LINK TITAN 360 RX RGB, Liquid Freezer III 240 A-RGB, Liquid Freezer III 420 A-RGB, HyperFlow ARGB 360. Sin poblar los AIO cuyo nombre no fija tamaño (Aqua Elite V3, Frozen Notte, Liquid Freezer III Pro sin sufijo, Galahad II, MAG CORELIQUID A13, TRYX Panorama) por ambigüedad de variante.
 Cobertura disipadores top-100 pSEO: 70/100 con tamaño (antes 50/100).
+
+## Tramo 5 — 2026-12-12 (pasada de mañana)
+
+### GPU (`tdp`, resto del top-40 pSEO: 22/40 → 40/40)
+
+| Chipset + modelo | TDP/TGP (W) | Fuente |
+| --- | ---: | --- |
+| Radeon RX 9060 XT / ASRock Challenger OC | 180 | https://www.digitalcitizen.life/asrock-amd-radeon-rx-9060-xt-challenger-16gb-oc-review/ (TBP máximo del modelo OC; la referencia AMD es 160) |
+| Radeon RX 9070 XT / Gigabyte GAMING OC | 330 | https://www.techpowerup.com/gpu-specs/gigabyte-rx-9070-xt-gaming-oc.b11947 |
+| Radeon RX 7600 XT / Gigabyte GAMING OC | 190 | https://www.wepc.com/gpu/review/gigabyte-gaming-oc-rx-7600-xt/ |
+| Radeon RX 9070 XT / Asus PRIME OC | 317 | https://pokde.net/review/asus-prime-radeon-rx-9070-xt-oc-edition-review |
+| GeForce RTX 5070 / Asus PRIME OC | 250 | https://www.hwcooling.net/en/test-asus-prime-geforce-rtx-5070-12gb-oc-ed-great-value/9/ (límite 250 W medido) |
+| Radeon RX 9060 XT / Gigabyte GAMING OC | 182 | https://www.hwcooling.net/en/gigabyte-rx-9060-xt-gaming-oc-review-right-on-target/ (16 GB; la de 8 GB lista 10 W menos, se usa el mayor) |
+| GeForce RTX 5070 / PNY OC | 250 | https://www.jbhifi.com.au/products/pny-geforce-rtx-5070-triple-fan-oc-12g-graphics-card-vcg507012tfxpb1-o |
+| Radeon RX 9060 XT / XFX Swift OC | 182 | https://www.techpowerup.com/gpu-specs/xfx-swift-rx-9060-xt-white-triple-fan-oc-8-gb.b12678 (triple ventilador, 290 mm como en el dataset) |
+| GeForce RTX 5060 / Gigabyte WINDFORCE OC | 145 | https://www.newegg.com/gigabyte-windforce-gv-n5060wf2oc-8gd-geforce-rtx-5060-8gb-graphics-card-double-fans/p/N82E16814932804 |
+| GeForce RTX 5080 / Asus TUF GAMING OC | 360 | TGP de referencia RTX 5080 (https://gpu101.com/nvidia-geforce-rtx-5080-the-blackwell-flagship-killer/) |
+| GeForce RTX 5090 / Gigabyte AORUS MASTER | 575 | https://www.techpowerup.com/gpu-specs/gigabyte-aorus-rtx-5090-d-master-ice.b12326 (misma placa, 360 mm) |
+| Radeon RX 9060 XT / PowerColor Reaper | 160 | https://www.tomshardware.com/pc-components/gpus/amd-radeon-rx-9060-xt-16gb-review/7 (TBP oficial 160 W de la 16 GB) |
+| GeForce RTX 5070 Ti / Asus TUF GAMING OC | 300 | https://www.techpowerup.com/gpu-specs/asus-tuf-gaming-rtx-5070-ti-oc-edition.b12079 |
+| Radeon RX 7900 XTX / ASRock Phantom Gaming OC | 355 | https://videocardz.net/asrock-radeon-rx-7900-xtx-24gb-phantom-gaming-oc |
+| Radeon RX 580 / XFX GTS XXX | 185 | https://www.techpowerup.com/gpu-specs/xfx-gts-rx-580-xxx-4-gb.b4481 (270 mm como en el dataset) |
+| RTX 6000 Ada Generation / PNY VCNRTX6000ADA-PB | 300 | https://www.pny.com/en-eu/nvidia-rtx-6000-ada |
+| GeForce RTX 4070 SUPER / Gigabyte WINDFORCE OC | 220 | https://versus.com/en/gigabyte-geforce-rtx-4070-super-windforce-oc-vs-gigabyte-geforce-rtx-4080-super-windforce |
+
+Con esto, las páginas fuente+GPU+CPU (top-10 GPU) y caja+GPU del rango generado ya tienen TDP en todas las GPU.
+
+### Disipadores (`heightMM`, top-100: 70/100 → 78/100)
+
+Peerless Assassin 120 Black y White 157 (https://www.overclockers.co.uk/thermalright-peerless-assassin-120-black-dual-tower-cpu-air-cooler/COO-TLR-03280.html y modelo base blanco, misma altura: https://gamersnexus.net/coolers/champ-41-thermalright-peerless-assassin-cpu-cooler-review-benchmarks), NH-L9a-AM5 chromax.black 37 (https://www.kitguru.net/components/cooling/joao-silva/noctua-releases-two-nh-l9a-low-profile-coolers-for-am5-based-cpus/), Pure Rock Pro 3 155 (https://www.tweaktown.com/reviews/11035/be-quiet-pure-rock-pro-3-cpu-cooler/index.html), FROZN A410 BLACK 152 (https://cpucoolerpicks.net/best-single-tower-cpu-coolers/), Assassin X 120 R Digital ARGB 151 (https://cpucoolerpicks.net/best-thermalrlght-cpu-coolers/), Assassin X Refined SE ARGB 148 (https://triedbyte.com/best-cpu-coolers-for-pc-building/). Sin poblar los AIO sin tamaño en el nombre ni variantes ambiguas (Aqua Elite V3, Frozen Notte, Galahad II, TRYX Panorama, MAG CORELIQUID A13, Wraith Prism, Hyper 212 (2023)).
+
+## Tramo 6 — 2026-12-12 (pasada de tarde, disipadores)
+
+Alturas con fuente (top-100: 78/100 → 83/100): AMD Wraith Prism 93 (dimensiones 119×105×93 de la ficha oficial de AMD, citadas en https://pcnmobile.com/amd-wraith-cpu-cooler-review-stealth-vs-spire-vs-prism/), Thermalright Assassin X SE 148 (https://basic-tutorials.com/reviews/hardware-reviews/thermalright-assassin-x-120-se/, dimensiones 125×148×71), Thermalright Assassin X Refined SE RGB V2 148 (https://manuals.plus/asin/B0C53K3CCN, AX120R SE V2 120×71×148), Cooler Master Hyper 212 (2023) 152 (Hyper 212 Black RR-S4KK-25SN-R1, 125×74×152: https://toptek.com.au/product/cm-hyper-212-black-cpu-cooler-rr-s4kk-25sn-r1/), Cooler Master Hyper 212 RGB Black Edition 159 (158,8 oficiales, redondeo conservador al alza: https://www.tomshardware.com/reviews/cooler-master-hyper-212-black-edition-rgb-silencio,5967.html).
+Sin poblar: AIO sin tamaño en el nombre (Aqua Elite V3/V4, Frozen Notte, Liquid Freezer III Pro sin sufijo, Galahad II Trinity/LCD, MAG CORELIQUID A13, TRYX Panorama SE/ARGB, Kraken Elite RGB 2025) e Intel E97379-001, por variante ambigua. Caja Lian Li A3-mATX sigue sin poblar: su GPU máx. oficial (415) depende de la posición/longitud de la fuente (258–415 según configuración), así que un único veredicto sería engañoso.

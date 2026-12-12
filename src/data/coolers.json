@@ -168,7 +168,7 @@
     "model": "AMD Wraith Prism",
     "isLiquid": false,
     "radiatorSizeMM": null,
-    "heightMM": null
+    "heightMM": 93
   },
   {
     "type": "cooler",
@@ -357,7 +357,7 @@
     "model": "Thermalright Assassin X SE",
     "isLiquid": false,
     "radiatorSizeMM": null,
-    "heightMM": null
+    "heightMM": 148
   },
   {
     "type": "cooler",
@@ -420,7 +420,7 @@
     "model": "Cooler Master Hyper 212 (2023)",
     "isLiquid": false,
     "radiatorSizeMM": null,
-    "heightMM": null
+    "heightMM": 152
   },
   {
     "type": "cooler",
@@ -447,7 +447,7 @@
     "model": "Noctua NH-L9A-AM5 CHROMAX.BLACK",
     "isLiquid": false,
     "radiatorSizeMM": null,
-    "heightMM": null
+    "heightMM": 37
   },
   {
     "type": "cooler",
@@ -573,7 +573,7 @@
     "model": "Thermalright Peerless Assassin 120 Black",
     "isLiquid": false,
     "radiatorSizeMM": null,
-    "heightMM": null
+    "heightMM": 157
   },
   {
     "type": "cooler",
@@ -591,7 +591,7 @@
     "model": "Thermalright Assassin X Refined SE ARGB",
     "isLiquid": false,
     "radiatorSizeMM": null,
-    "heightMM": null
+    "heightMM": 148
   },
   {
     "type": "cooler",
@@ -609,7 +609,7 @@
     "model": "Thermalright Assassin X 120 R Digital ARGB",
     "isLiquid": false,
     "radiatorSizeMM": null,
-    "heightMM": null
+    "heightMM": 151
   },
   {
     "type": "cooler",
@@ -618,7 +618,7 @@
     "model": "Thermalright Peerless Assassin 120 White",
     "isLiquid": false,
     "radiatorSizeMM": null,
-    "heightMM": null
+    "heightMM": 157
   },
   {
     "type": "cooler",
@@ -672,7 +672,7 @@
     "model": "ID-COOLING FROZN A410 BLACK",
     "isLiquid": false,
     "radiatorSizeMM": null,
-    "heightMM": null
+    "heightMM": 152
   },
   {
     "type": "cooler",
@@ -753,7 +753,7 @@
     "model": "Thermalright Assassin X Refined SE RGB V2",
     "isLiquid": false,
     "radiatorSizeMM": null,
-    "heightMM": null
+    "heightMM": 148
   },
   {
     "type": "cooler",
@@ -843,7 +843,7 @@
     "model": "Cooler Master Hyper 212 RGB Black Edition",
     "isLiquid": false,
     "radiatorSizeMM": null,
-    "heightMM": null
+    "heightMM": 159
   },
   {
     "type": "cooler",
@@ -861,7 +861,7 @@
     "model": "Thermalright Assassin X 120 R Digital ARGB",
     "isLiquid": false,
     "radiatorSizeMM": null,
-    "heightMM": null
+    "heightMM": 151
   },
   {
     "type": "cooler",
@@ -888,7 +888,7 @@
     "model": "be quiet! Pure Rock Pro 3",
     "isLiquid": false,
     "radiatorSizeMM": null,
-    "heightMM": null
+    "heightMM": 155
   },
   {
     "type": "cooler",
@@ -5073,7 +5073,7 @@
     "model": "Cooler Master Hyper 212 RGB Black Edition",
     "isLiquid": false,
     "radiatorSizeMM": null,
-    "heightMM": null
+    "heightMM": 159
   },
   {
     "type": "cooler",

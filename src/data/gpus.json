@@ -51,7 +51,7 @@
     "model": "ASRock Challenger OC",
     "lengthMM": 249,
     "slots": null,
-    "tdp": null
+    "tdp": 180
   },
   {
     "type": "gpu",
@@ -60,7 +60,7 @@
     "model": "Gigabyte GAMING OC",
     "lengthMM": 288,
     "slots": null,
-    "tdp": null
+    "tdp": 330
   },
   {
     "type": "gpu",
@@ -69,7 +69,7 @@
     "model": "Gigabyte GAMING OC",
     "lengthMM": 281,
     "slots": null,
-    "tdp": null
+    "tdp": 190
   },
   {
     "type": "gpu",
@@ -96,7 +96,7 @@
     "model": "Asus PRIME OC",
     "lengthMM": 312,
     "slots": null,
-    "tdp": null
+    "tdp": 317
   },
   {
     "type": "gpu",
@@ -123,7 +123,7 @@
     "model": "Asus PRIME OC",
     "lengthMM": 306,
     "slots": null,
-    "tdp": null
+    "tdp": 250
   },
   {
     "type": "gpu",
@@ -159,7 +159,7 @@
     "model": "Gigabyte GAMING OC",
     "lengthMM": 281,
     "slots": null,
-    "tdp": null
+    "tdp": 182
   },
   {
     "type": "gpu",
@@ -186,7 +186,7 @@
     "model": "PNY OC",
     "lengthMM": 300,
     "slots": null,
-    "tdp": null
+    "tdp": 250
   },
   {
     "type": "gpu",
@@ -195,7 +195,7 @@
     "model": "XFX Swift OC",
     "lengthMM": 290,
     "slots": null,
-    "tdp": null
+    "tdp": 182
   },
   {
     "type": "gpu",
@@ -213,7 +213,7 @@
     "model": "Gigabyte WINDFORCE OC",
     "lengthMM": 199,
     "slots": null,
-    "tdp": null
+    "tdp": 145
   },
   {
     "type": "gpu",
@@ -222,7 +222,7 @@
     "model": "Asus TUF GAMING OC",
     "lengthMM": 348,
     "slots": null,
-    "tdp": null
+    "tdp": 360
   },
   {
     "type": "gpu",
@@ -231,7 +231,7 @@
     "model": "XFX Swift OC",
     "lengthMM": 290,
     "slots": null,
-    "tdp": null
+    "tdp": 182
   },
   {
     "type": "gpu",
@@ -258,7 +258,7 @@
     "model": "Gigabyte AORUS MASTER",
     "lengthMM": 360,
     "slots": null,
-    "tdp": null
+    "tdp": 575
   },
   {
     "type": "gpu",
@@ -267,7 +267,7 @@
     "model": "PowerColor Reaper",
     "lengthMM": 200,
     "slots": null,
-    "tdp": null
+    "tdp": 160
   },
   {
     "type": "gpu",
@@ -312,7 +312,7 @@
     "model": "Asus TUF GAMING OC",
     "lengthMM": 329,
     "slots": null,
-    "tdp": null
+    "tdp": 300
   },
   {
     "type": "gpu",
@@ -330,7 +330,7 @@
     "model": "ASRock Phantom Gaming OC",
     "lengthMM": 330,
     "slots": null,
-    "tdp": null
+    "tdp": 355
   },
   {
     "type": "gpu",
@@ -339,7 +339,7 @@
     "model": "XFX GTS XXX",
     "lengthMM": 270,
     "slots": null,
-    "tdp": null
+    "tdp": 185
   },
   {
     "type": "gpu",
@@ -348,7 +348,7 @@
     "model": "PNY VCNRTX6000ADA-PB",
     "lengthMM": 267,
     "slots": null,
-    "tdp": null
+    "tdp": 300
   },
   {
     "type": "gpu",
@@ -357,7 +357,7 @@
     "model": "Gigabyte WINDFORCE OC",
     "lengthMM": 261,
     "slots": null,
-    "tdp": null
+    "tdp": 220
   },
   {
     "type": "gpu",
