@@ -13,9 +13,11 @@ interface Props {
   schemas?: Record<string, unknown>[];
   ogImage?: string;
   ogType?: 'article' | 'website';
+  /** true en páginas sin veredicto verificado: fuera del índice hasta tener datos. */
+  noindex?: boolean;
 }
 
-const { title, description, lang, schemas = [], ogImage = DEFAULT_OG_IMAGE, ogType = 'article' } = Astro.props;
+const { title, description, lang, schemas = [], ogImage = DEFAULT_OG_IMAGE, ogType = 'article', noindex = false } = Astro.props;
 
 const pathname = Astro.url.pathname;
 const canonical = new URL(pathname, SITE_URL).toString();
@@ -28,7 +30,7 @@ const urlEn = new URL(`/en${barePath === '/' ? '/' : barePath}`, SITE_URL).toStr
 
 <title>{title}</title>
 <meta name="description" content={description} />
-<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
 <meta name="author" content={SITE_NAME} />
 <link rel="canonical" href={canonical} />
 

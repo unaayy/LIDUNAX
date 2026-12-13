@@ -13,7 +13,7 @@ import coolersData from '../data/coolers.json';
 import gpusData from '../data/gpus.json';
 import casesData from '../data/cases.json';
 import psusData from '../data/psus.json';
-import { PSEO_LIMITS } from './pseo';
+import { PSEO_LIMITS, uniqueBySlug } from './pseo';
 import { getPopularGroups } from '../utils/popularCombos';
 
 type Changefreq = 'always' | 'hourly' | 'daily' | 'weekly' | 'monthly' | 'yearly' | 'never';
@@ -26,24 +26,47 @@ interface SitemapItem {
   [key: string]: unknown;
 }
 
-type Slugged = { slug: string };
-
 const L = PSEO_LIMITS;
-const slugs = (list: Slugged[], limit: number) => list.slice(0, limit).map((i) => i.slug);
 
-// Conjuntos de rutas (sin prefijo de idioma ni barras) generadas por cada plantilla
+// Mismos rangos (con uniqueBySlug) que getStaticPaths de cada plantilla
+const cpus = uniqueBySlug(cpusData as any[], L.cpuCooler.cpus);
+const coolers = uniqueBySlug(coolersData as any[], L.cpuCooler.coolers);
+const cases = uniqueBySlug(casesData as any[], L.caseGpu.cases);
+const gpus = uniqueBySlug(gpusData as any[], L.caseGpu.gpus);
+const psus = uniqueBySlug(psusData as any[], L.psuGpuCpu.psus);
+const psuGpus = uniqueBySlug(gpusData as any[], L.psuGpuCpu.gpus);
+const psuCpus = uniqueBySlug(cpusData as any[], L.psuGpuCpu.cpus);
+
+// Conjuntos de rutas (sin prefijo de idioma ni barras) generadas por cada plantilla,
+// y subconjunto SIN veredicto verificado (mismos criterios hasData de las plantillas):
+// esas páginas llevan noindex,follow y quedan fuera del sitemap hasta poblar su dato,
+// para concentrar el rastreo en combinaciones con veredicto real.
 const cpuCoolerPaths = new Set<string>();
-for (const cpu of slugs(cpusData, L.cpuCooler.cpus))
-  for (const cooler of slugs(coolersData, L.cpuCooler.coolers)) cpuCoolerPaths.add(`${cpu}-vs-${cooler}`);
+const noDataPaths = new Set<string>();
+for (const cpu of cpus)
+  for (const cooler of coolers) {
+    const path = `${cpu.slug}-vs-${cooler.slug}`;
+    cpuCoolerPaths.add(path);
+    const size = cooler.type === 'AIO' || cooler.isLiquid ? cooler.radiatorSizeMM : cooler.heightMM;
+    if (cpu.tdp == null || size == null) noDataPaths.add(path);
+  }
 
 const caseGpuPaths = new Set<string>();
-for (const c of slugs(casesData, L.caseGpu.cases))
-  for (const g of slugs(gpusData, L.caseGpu.gpus)) caseGpuPaths.add(`${c}-vs-${g}`);
+for (const c of cases)
+  for (const g of gpus) {
+    const path = `${c.slug}-vs-${g.slug}`;
+    caseGpuPaths.add(path);
+    if ((c.maxGpuLengthMM ?? c.maxGpuLength) == null || g.lengthMM == null) noDataPaths.add(path);
+  }
 
 const psuGpuCpuPaths = new Set<string>();
-for (const p of slugs(psusData, L.psuGpuCpu.psus))
-  for (const g of slugs(gpusData, L.psuGpuCpu.gpus))
-    for (const c of slugs(cpusData, L.psuGpuCpu.cpus)) psuGpuCpuPaths.add(`${p}-vs-${g}-vs-${c}`);
+for (const p of psus)
+  for (const g of psuGpus)
+    for (const c of psuCpus) {
+      const path = `${p.slug}-vs-${g.slug}-vs-${c.slug}`;
+      psuGpuCpuPaths.add(path);
+      if (g.tdp == null || c.tdp == null || p.wattage == null) noDataPaths.add(path);
+    }
 
 // Combinaciones populares (las mismas que el módulo de enlazado interno) -> más prioridad
 const barePath = (href: string) => href.replace(/^\/en(?=\/)/, '').replace(/^\/+|\/+$/g, '');
@@ -84,6 +107,8 @@ const META: Record<Kind, { changefreq: Changefreq; priority: number }> = {
 const buildDate = new Date();
 
 export const sitemapOptions = {
+  // Fuera del sitemap las combinaciones sin veredicto verificado (noindex en la página)
+  filter: (page: string) => !noDataPaths.has(toBarePath(page)),
   // `chunks` ya reparte por plantilla; `entryLimit` parte cada una si superase este tamaño
   // (límite de Google: 50.000 URLs / 50 MB por archivo).
   entryLimit: 10000,
