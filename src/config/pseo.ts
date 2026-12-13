@@ -40,3 +40,20 @@ export const POPULAR = {
     ['corsair-rm850x-2024', 'gigabyte-windforce-oc-sff', 'amd-ryzen-7-9800x3d'],
   ],
 } as const;
+
+/**
+ * Primeros `limit` elementos del dataset sin slugs repetidos.
+ * El dataset trae duplicados exactos (misma caja/disipador dos veces) que
+ * generaban rutas repetidas y desperdiciaban huecos del rango pSEO;
+ * con esto cada slug genera una única página por plantilla.
+ */
+export function uniqueBySlug<T extends { slug: string }>(list: T[], limit: number): T[] {
+  const seen = new Set<string>();
+  const out: T[] = [];
+  for (const item of list.slice(0, limit)) {
+    if (seen.has(item.slug)) continue;
+    seen.add(item.slug);
+    out.push(item);
+  }
+  return out;
+}

@@ -8,14 +8,14 @@ import { SmartAffiliateCTA } from '../../components/SmartAffiliateCTA.tsx';
 import { useTranslations } from '../../i18n/utils';
 import SeoHead from '../../components/SeoHead.astro';
 import PopularCombinations from '../../components/PopularCombinations.astro';
-import { PSEO_LIMITS } from '../../config/pseo';
+import { PSEO_LIMITS, uniqueBySlug } from '../../config/pseo';
 import { hwName, buildMeta, buildTechArticleSchema, buildBreadcrumbSchema } from '../../utils/seo';
 
 // 1. GENERADOR DE RUTAS AMBAS LENGUAS
 export async function getStaticPaths() {
-  const psus = psusData.slice(0, PSEO_LIMITS.psuGpuCpu.psus);
-  const gpus = gpusData.slice(0, PSEO_LIMITS.psuGpuCpu.gpus);
-  const cpus = cpusData.slice(0, PSEO_LIMITS.psuGpuCpu.cpus);
+  const psus = uniqueBySlug(psusData, PSEO_LIMITS.psuGpuCpu.psus);
+  const gpus = uniqueBySlug(gpusData, PSEO_LIMITS.psuGpuCpu.gpus);
+  const cpus = uniqueBySlug(cpusData, PSEO_LIMITS.psuGpuCpu.cpus);
 
   const paths = [];
   const langs = [undefined, 'en'];

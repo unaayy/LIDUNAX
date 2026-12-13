@@ -10,7 +10,7 @@
   },
   {
     "type": "gpu",
-    "slug": "sapphire-pulse",
+    "slug": "sapphire-pulse-rx-9060-xt",
     "brand": "Radeon RX 9060 XT",
     "model": "Sapphire PULSE",
     "lengthMM": 240,
@@ -37,7 +37,7 @@
   },
   {
     "type": "gpu",
-    "slug": "sapphire-pulse",
+    "slug": "sapphire-pulse-rx-9070-xt",
     "brand": "Radeon RX 9070 XT",
     "model": "Sapphire PULSE",
     "lengthMM": 320,
@@ -55,7 +55,7 @@
   },
   {
     "type": "gpu",
-    "slug": "gigabyte-gaming-oc",
+    "slug": "gigabyte-gaming-oc-rx-9070-xt",
     "brand": "Radeon RX 9070 XT",
     "model": "Gigabyte GAMING OC",
     "lengthMM": 288,
@@ -64,7 +64,7 @@
   },
   {
     "type": "gpu",
-    "slug": "gigabyte-gaming-oc",
+    "slug": "gigabyte-gaming-oc-rx-7600-xt",
     "brand": "Radeon RX 7600 XT",
     "model": "Gigabyte GAMING OC",
     "lengthMM": 281,
@@ -91,7 +91,7 @@
   },
   {
     "type": "gpu",
-    "slug": "asus-prime-oc",
+    "slug": "asus-prime-oc-rx-9070-xt",
     "brand": "Radeon RX 9070 XT",
     "model": "Asus PRIME OC",
     "lengthMM": 312,
@@ -118,7 +118,7 @@
   },
   {
     "type": "gpu",
-    "slug": "asus-prime-oc",
+    "slug": "asus-prime-oc-rtx-5070",
     "brand": "GeForce RTX 5070",
     "model": "Asus PRIME OC",
     "lengthMM": 306,
@@ -154,7 +154,7 @@
   },
   {
     "type": "gpu",
-    "slug": "gigabyte-gaming-oc",
+    "slug": "gigabyte-gaming-oc-rx-9060-xt",
     "brand": "Radeon RX 9060 XT",
     "model": "Gigabyte GAMING OC",
     "lengthMM": 281,
@@ -208,7 +208,7 @@
   },
   {
     "type": "gpu",
-    "slug": "gigabyte-windforce-oc",
+    "slug": "gigabyte-windforce-oc-rtx-5060",
     "brand": "GeForce RTX 5060",
     "model": "Gigabyte WINDFORCE OC",
     "lengthMM": 199,
@@ -217,7 +217,7 @@
   },
   {
     "type": "gpu",
-    "slug": "asus-tuf-gaming-oc",
+    "slug": "asus-tuf-gaming-oc-rtx-5080",
     "brand": "GeForce RTX 5080",
     "model": "Asus TUF GAMING OC",
     "lengthMM": 348,
@@ -307,7 +307,7 @@
   },
   {
     "type": "gpu",
-    "slug": "asus-tuf-gaming-oc",
+    "slug": "asus-tuf-gaming-oc-rtx-5070-ti",
     "brand": "GeForce RTX 5070 Ti",
     "model": "Asus TUF GAMING OC",
     "lengthMM": 329,
@@ -352,7 +352,7 @@
   },
   {
     "type": "gpu",
-    "slug": "gigabyte-windforce-oc",
+    "slug": "gigabyte-windforce-oc-rtx-4070-super",
     "brand": "GeForce RTX 4070 SUPER",
     "model": "Gigabyte WINDFORCE OC",
     "lengthMM": 261,

@@ -7,13 +7,13 @@ import { SmartAffiliateCTA } from '../../components/SmartAffiliateCTA.tsx';
 import { useTranslations } from '../../i18n/utils';
 import SeoHead from '../../components/SeoHead.astro';
 import PopularCombinations from '../../components/PopularCombinations.astro';
-import { PSEO_LIMITS } from '../../config/pseo';
+import { PSEO_LIMITS, uniqueBySlug } from '../../config/pseo';
 import { hwName, buildMeta, buildTechArticleSchema, buildBreadcrumbSchema } from '../../utils/seo';
 
 // 1. GENERADOR DE RUTAS (pSEO)
 export async function getStaticPaths() {
-  const cases = casesData.slice(0, PSEO_LIMITS.caseGpu.cases);
-  const gpus = gpusData.slice(0, PSEO_LIMITS.caseGpu.gpus);
+  const cases = uniqueBySlug(casesData, PSEO_LIMITS.caseGpu.cases);
+  const gpus = uniqueBySlug(gpusData, PSEO_LIMITS.caseGpu.gpus);
 
   const paths = [];
   const langs = [undefined, 'en'];
