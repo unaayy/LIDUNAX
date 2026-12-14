@@ -30,6 +30,12 @@ const groups = getPopularGroups(lang, Astro.url.pathname).sort(
       {isEn
         ? 'Jump to the most requested compatibility, thermal and power analyses on LIDUNAX.'
         : 'Accede a los análisis de compatibilidad, temperaturas y consumo más solicitados en LIDUNAX.'}
+      {' '}
+      <a href={`${isEn ? '/en' : ''}/que-grafica-cabe-en-mi-caja`} class="text-[#00ffff] hover:underline">
+        {isEn
+          ? 'Guide: max GPU length by popular case.'
+          : 'Guía: longitud máxima de gráfica por caja popular.'}
+      </a>
     </p>
 
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">

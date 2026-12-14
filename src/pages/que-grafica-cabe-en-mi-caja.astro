@@ -1,0 +1,185 @@
+---
+/**
+ * Guía con intención de búsqueda real: longitud máxima de GPU por caja
+ * popular, solo con medidas verificadas del dataset (docs/data-sources.md).
+ * Cada fila enlaza a comprobaciones concretas caja+GPU ya generadas.
+ */
+import Footer from '../components/Footer.astro';
+import SeoHead from '../components/SeoHead.astro';
+import PopularCombinations from '../components/PopularCombinations.astro';
+import '../styles/global.css';
+import { getLangFromUrl, useTranslations } from '../i18n/utils';
+import { PSEO_LIMITS, uniqueBySlug } from '../config/pseo';
+import casesData from '../data/cases.json';
+import gpusData from '../data/gpus.json';
+
+const lang = getLangFromUrl(Astro.url);
+const isEn = lang === 'en';
+const t = useTranslations(lang);
+const langPrefix = isEn ? '/en' : '';
+
+// GPUs de referencia con longitud verificada en el dataset
+const refs = ['msi-shadow-3x-oc', 'sapphire-pulse-rx-9070-xt', 'asus-rog-astral-oc']
+  .map((slug) => (gpusData as any[]).find((g) => g.slug === slug))
+  .filter((g) => g && g.lengthMM != null);
+
+const cases = uniqueBySlug(casesData as any[], PSEO_LIMITS.caseGpu.cases)
+  .filter((c) => c.maxGpuLengthMM != null)
+  .sort((a, b) => b.maxGpuLengthMM - a.maxGpuLengthMM);
+
+const title = isEn
+  ? 'What GPU fits in my case? Max graphics card length by popular case | LIDUNAX'
+  : '¿Qué gráfica cabe en mi caja? Longitud máxima de GPU por caja popular | LIDUNAX';
+const description = isEn
+  ? `Verified maximum GPU length for ${cases.length} popular PC cases, with the exact margin against an RTX 5070 Ti (303 mm), RX 9070 XT (320 mm) and RTX 5090 (358 mm). Check your exact combination before buying.`
+  : `Longitud máxima de GPU verificada de ${cases.length} cajas de PC populares, con el margen exacto frente a una RTX 5070 Ti (303 mm), RX 9070 XT (320 mm) y RTX 5090 (358 mm). Comprueba tu combinación exacta antes de comprar.`;
+
+const faqs = isEn
+  ? [
+      {
+        q: 'How do I know if a graphics card fits in my case?',
+        a: 'Compare the exact length of the specific GPU model (not just the chip: partner models differ by centimetres) with the maximum GPU length declared by the case manufacturer. Leave a margin: under 5 mm is risky, and a front radiator with fans subtracts its thickness from that maximum.',
+      },
+      {
+        q: 'Does a front radiator reduce GPU clearance?',
+        a: 'Yes. A front-mounted AIO radiator plus fans typically takes 52-55 mm off the declared maximum GPU length. The figures in this guide are the manufacturer maxima without that subtraction; open the exact combination to see the margin for your build.',
+      },
+      {
+        q: 'Why do some cases not appear in the table?',
+        a: 'We only publish verified manufacturer measurements. If a case has no verified maximum (for example, when clearance depends on the power supply position), we leave it out instead of inventing a number.',
+      },
+    ]
+  : [
+      {
+        q: '¿Cómo sé si una gráfica cabe en mi caja?',
+        a: 'Compara la longitud exacta del modelo concreto de GPU (no solo el chip: los modelos de cada ensamblador difieren en centímetros) con la longitud máxima de GPU declarada por el fabricante de la caja. Deja margen: menos de 5 mm es arriesgado, y un radiador frontal con ventiladores resta su grosor a ese máximo.',
+      },
+      {
+        q: '¿Un radiador frontal reduce el espacio para la gráfica?',
+        a: 'Sí. Un radiador AIO frontal con ventiladores resta normalmente 52-55 mm a la longitud máxima de GPU declarada. Las cifras de esta guía son los máximos del fabricante sin esa resta; abre la combinación exacta para ver el margen de tu montaje.',
+      },
+      {
+        q: '¿Por qué algunas cajas no aparecen en la tabla?',
+        a: 'Solo publicamos medidas verificadas del fabricante. Si una caja no tiene un máximo verificado (por ejemplo, cuando el espacio depende de la posición de la fuente), la dejamos fuera en vez de inventar una cifra.',
+      },
+    ];
+
+const schemas = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'TechArticle',
+    headline: title,
+    description,
+    inLanguage: isEn ? 'en' : 'es',
+    author: { '@type': 'Organization', name: 'LIDUNAX' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
+---
+
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <SeoHead title={title} description={description} lang={lang} schemas={schemas} />
+    <link rel="icon" type="image/png" href="/logo2.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  </head>
+  <body class="bg-[#050507] text-white min-h-screen relative overflow-x-hidden flex flex-col justify-between selection:bg-[#00ffff] selection:text-black">
+    <div class="page relative z-10 flex flex-col min-h-screen justify-between">
+      <header class="nav sf">
+        <div class="nav__in">
+          <a href={langPrefix || '/'} class="brand flex items-center gap-3">
+            <img src="/logoancho.webp" decoding="async" alt="LDX" width="160" height="32" class="h-8 sm:h-10 w-auto object-contain" />
+            <span class="brand__name orb">LIDUNAX</span>
+          </a>
+          <nav class="nav__links" aria-label="Principal">
+            <a href={langPrefix || '/'} class="hover:text-white transition-colors">{t('nav.home')}</a>
+            <a href={`${langPrefix}/gpu-caja`} class="hover:text-white transition-colors">GPU + {isEn ? 'Case' : 'Caja'}</a>
+            <a href={`${langPrefix}/faq`} class="hover:text-white transition-colors">{t('nav.faq')}</a>
+          </nav>
+        </div>
+      </header>
+
+      <main class="main w-full max-w-5xl mx-auto px-4 pt-16 pb-24">
+        <h1 class="text-3xl sm:text-4xl font-bold tracking-wide uppercase orb leading-tight">
+          {isEn ? 'What GPU fits in my case?' : '¿Qué gráfica cabe en mi caja?'}
+        </h1>
+        <p class="text-slate-400 mt-4 max-w-3xl leading-relaxed">
+          {isEn
+            ? `Maximum graphics card length declared by the manufacturer for ${cases.length} popular cases, and the exact margin against three reference GPUs: MSI RTX 5070 Ti Shadow 3X OC (303 mm), Sapphire RX 9070 XT Pulse (320 mm) and ASUS ROG Astral RTX 5090 OC (358 mm). A negative margin means that exact model does not fit; a front radiator subtracts further space. Click a margin to open the full check for that combination.`
+            : `Longitud máxima de gráfica declarada por el fabricante en ${cases.length} cajas populares, y el margen exacto frente a tres GPU de referencia: MSI RTX 5070 Ti Shadow 3X OC (303 mm), Sapphire RX 9070 XT Pulse (320 mm) y ASUS ROG Astral RTX 5090 OC (358 mm). Un margen negativo significa que ese modelo exacto no cabe; un radiador frontal resta espacio adicional. Pulsa un margen para abrir la comprobación completa de esa combinación.`}
+        </p>
+
+        <div class="overflow-x-auto mt-10 border border-white/10 rounded-2xl">
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="bg-white/5 text-left">
+                <th class="px-4 py-3">{isEn ? 'Case' : 'Caja'}</th>
+                <th class="px-4 py-3">{isEn ? 'Max GPU' : 'GPU máx.'}</th>
+                <th class="px-4 py-3">{isEn ? 'Max cooler' : 'Disipador máx.'}</th>
+                {refs.map((g) => <th class="px-4 py-3">{g.brand} ({g.lengthMM} mm)</th>)}
+              </tr>
+            </thead>
+            <tbody>
+              {cases.map((c) => (
+                <tr class="border-t border-white/5">
+                  <td class="px-4 py-3 font-medium">{c.model}</td>
+                  <td class="px-4 py-3">{c.maxGpuLengthMM} mm</td>
+                  <td class="px-4 py-3">{c.maxCoolerHeightMM != null ? `${c.maxCoolerHeightMM} mm` : '—'}</td>
+                  {refs.map((g) => {
+                    const margin = c.maxGpuLengthMM - g.lengthMM;
+                    return (
+                      <td class="px-4 py-3">
+                        <a
+                          href={`${langPrefix}/${c.slug}-vs-${g.slug}`}
+                          class={margin >= 0 ? 'text-emerald-400 hover:text-emerald-300' : 'text-red-400 hover:text-red-300'}
+                          title={isEn ? `${c.model} vs ${g.model}: full check` : `${c.model} vs ${g.model}: comprobación completa`}
+                        >
+                          {margin >= 0 ? `+${margin}` : margin} mm
+                        </a>
+                      </td>
+                    );
+                  })}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <p class="text-slate-500 text-sm mt-4">
+          {isEn
+            ? 'Your case or GPU is not here? Use the checker with your exact models: '
+            : '¿Tu caja o tu gráfica no están aquí? Usa el comprobador con tus modelos exactos: '}
+          <a href={`${langPrefix}/gpu-caja`} class="text-[#00ffff] hover:underline">
+            {isEn ? 'GPU + case compatibility checker' : 'comprobador de compatibilidad gráfica + caja'}
+          </a>.
+        </p>
+
+        <section class="mt-14 space-y-6">
+          {faqs.map((f) => (
+            <div>
+              <h2 class="text-lg font-semibold">{f.q}</h2>
+              <p class="text-slate-400 mt-1 leading-relaxed">{f.a}</p>
+            </div>
+          ))}
+        </section>
+
+        <div class="mt-14">
+          <PopularCombinations lang={lang} focus="case-gpu" />
+        </div>
+      </main>
+      <Footer />
+    </div>
+  </body>
+</html>
