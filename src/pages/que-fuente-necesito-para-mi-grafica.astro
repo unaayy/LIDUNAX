@@ -1,0 +1,214 @@
+---
+/**
+ * Guía con intención de búsqueda real: potencia de fuente por gráfica.
+ * Solo TDP verificados del dataset (docs/data-sources.md) y el mismo método
+ * de estimación que la plantilla fuente+GPU+CPU: (TDP GPU + TDP CPU + 80 W
+ * de resto del equipo) × 1,25 de margen para picos transitorios. Es una
+ * estimación de Lidunax, no la recomendación del fabricante: la guía lo
+ * dice explícitamente y remite a la ficha del fabricante.
+ */
+import Footer from '../components/Footer.astro';
+import SeoHead from '../components/SeoHead.astro';
+import PopularCombinations from '../components/PopularCombinations.astro';
+import '../styles/global.css';
+import { getLangFromUrl, useTranslations } from '../i18n/utils';
+import { PSEO_LIMITS, uniqueBySlug } from '../config/pseo';
+import { hwName } from '../utils/seo';
+import gpusData from '../data/gpus.json';
+import psusData from '../data/psus.json';
+import cpusData from '../data/cpus.json';
+
+const lang = getLangFromUrl(Astro.url);
+const isEn = lang === 'en';
+const t = useTranslations(lang);
+const langPrefix = isEn ? '/en' : '';
+
+// CPU de referencia con TDP verificado (también en el rango fuente+GPU+CPU)
+const cpuRef = (cpusData as any[]).find((c) => c.slug === 'amd-ryzen-7-9800x3d');
+const cpuTdp = cpuRef?.tdp ?? 120;
+const overhead = 80;
+const demand = (gpuTdp: number) => Math.ceil((gpuTdp + cpuTdp + overhead) * 1.25);
+
+// Combinaciones fuente+GPU+CPU realmente generadas: solo el top-10 de GPU
+const psuGpuSlugs = new Set(
+  uniqueBySlug(gpusData as any[], PSEO_LIMITS.psuGpuCpu.gpus).map((g) => g.slug),
+);
+const psus = uniqueBySlug(psusData as any[], PSEO_LIMITS.psuGpuCpu.psus)
+  .filter((p) => p.wattage != null)
+  .sort((a, b) => a.wattage - b.wattage);
+// Fuente del dataset con margen cómodo (>=100 W sobre la demanda estimada,
+// el mismo umbral "verde" de la plantilla); si ninguna llega, la mayor.
+const comboPsu = (gpuTdp: number) =>
+  psus.find((p) => p.wattage - demand(gpuTdp) >= 100) ?? psus[psus.length - 1];
+
+const gpus = uniqueBySlug(gpusData as any[], PSEO_LIMITS.caseGpu.gpus)
+  .filter((g) => g.tdp != null)
+  .sort((a, b) => b.tdp - a.tdp);
+
+const title = isEn
+  ? 'What power supply do I need for my GPU? PSU wattage by graphics card | LIDUNAX'
+  : '¿Qué fuente necesito para mi gráfica? Vatios de PSU por tarjeta gráfica | LIDUNAX';
+const description = isEn
+  ? `Verified TDP for ${gpus.length} popular graphics cards and the estimated PSU demand with a Ryzen 7 9800X3D (120 W), using the same method as our checker. Open the exact PSU + GPU + CPU combination before buying.`
+  : `TDP verificado de ${gpus.length} tarjetas gráficas populares y la demanda de fuente estimada con un Ryzen 7 9800X3D (120 W), con el mismo método de nuestro comprobador. Abre la combinación exacta fuente + GPU + CPU antes de comprar.`;
+
+const faqs = isEn
+  ? [
+      {
+        q: 'How many watts does my power supply need?',
+        a: 'Add the TDP of your exact GPU model and your CPU, plus roughly 80 W for the rest of the system, and leave headroom for transient spikes: our checker multiplies that sum by 1.25. The table applies that method with a 120 W Ryzen 7 9800X3D; with a lower-TDP CPU your demand drops. Always compare against the GPU manufacturer\u2019s recommended PSU wattage, which prevails over any estimate.',
+      },
+      {
+        q: 'Is the GPU TDP the same as its power consumption?',
+        a: 'TDP/TBP is the manufacturer\u2019s declared board power for that exact model, and partner OC models can declare more than the reference card. Real draw varies with the workload and modern GPUs produce short transient spikes above TDP, which is why a safety margin matters more than hitting the exact number.',
+      },
+      {
+        q: 'What happens if my PSU is below the estimated demand?',
+        a: 'The system may shut down or restart under load when over-current or over-power protection trips, especially during transient spikes. If your current PSU falls short of the estimate for your exact GPU and CPU combination, check the full combination page and the manufacturer recommendation before buying either part.',
+      },
+    ]
+  : [
+      {
+        q: '¿Cuántos vatios necesita mi fuente de alimentación?',
+        a: 'Suma el TDP de tu modelo exacto de gráfica y el de tu CPU, más unos 80 W del resto del equipo, y deja margen para los picos transitorios: nuestro comprobador multiplica esa suma por 1,25. La tabla aplica ese método con un Ryzen 7 9800X3D de 120 W; con una CPU de menor TDP la demanda baja. Compáralo siempre con la potencia de fuente recomendada por el fabricante de la gráfica, que prevalece sobre cualquier estimación.',
+      },
+      {
+        q: '¿El TDP de la gráfica es lo mismo que su consumo?',
+        a: 'El TDP/TBP es la potencia de placa declarada por el fabricante para ese modelo exacto, y los modelos OC de cada ensamblador pueden declarar más que la tarjeta de referencia. El consumo real varía con la carga y las GPU modernas producen picos transitorios cortos por encima del TDP, por eso importa más el margen de seguridad que clavar la cifra exacta.',
+      },
+      {
+        q: '¿Qué pasa si mi fuente queda por debajo de la demanda estimada?',
+        a: 'El equipo puede apagarse o reiniciarse bajo carga cuando saltan las protecciones de sobrecorriente o sobrepotencia, sobre todo durante los picos transitorios. Si tu fuente actual no llega a la estimación para tu combinación exacta de gráfica y CPU, revisa la página de la combinación completa y la recomendación del fabricante antes de comprar ninguna de las dos piezas.',
+      },
+    ];
+
+const schemas = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'TechArticle',
+    headline: title,
+    description,
+    inLanguage: isEn ? 'en' : 'es',
+    author: { '@type': 'Organization', name: 'LIDUNAX' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
+---
+
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <SeoHead title={title} description={description} lang={lang} schemas={schemas} />
+    <link rel="icon" type="image/png" href="/logo2.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  </head>
+  <body class="bg-[#050507] text-white min-h-screen relative overflow-x-hidden flex flex-col justify-between selection:bg-[#00ffff] selection:text-black">
+    <div class="page relative z-10 flex flex-col min-h-screen justify-between">
+      <header class="nav sf">
+        <div class="nav__in">
+          <a href={langPrefix || '/'} class="brand flex items-center gap-3">
+            <img src="/logoancho.webp" decoding="async" alt="LDX" width="160" height="32" class="h-8 sm:h-10 w-auto object-contain" />
+            <span class="brand__name orb">LIDUNAX</span>
+          </a>
+          <nav class="nav__links" aria-label="Principal">
+            <a href={langPrefix || '/'} class="hover:text-white transition-colors">{t('nav.home')}</a>
+            <a href={`${langPrefix}/fuente-psu`} class="hover:text-white transition-colors">{isEn ? 'PSU' : 'Fuente'} + GPU + CPU</a>
+            <a href={`${langPrefix}/faq`} class="hover:text-white transition-colors">{t('nav.faq')}</a>
+          </nav>
+        </div>
+      </header>
+
+      <main class="main w-full max-w-5xl mx-auto px-4 pt-16 pb-24">
+        <h1 class="text-3xl sm:text-4xl font-bold tracking-wide uppercase orb leading-tight">
+          {isEn ? 'What power supply do I need for my GPU?' : '¿Qué fuente necesito para mi gráfica?'}
+        </h1>
+        <p class="text-slate-400 mt-4 max-w-3xl leading-relaxed">
+          {isEn
+            ? `Verified TDP of ${gpus.length} popular graphics cards and the estimated PSU demand next to a Ryzen 7 9800X3D (${cpuTdp} W), with the same method as our checker: (GPU TDP + CPU TDP + ${overhead} W for the rest of the system) × 1.25 safety margin for transient spikes. It is a Lidunax estimate, not a manufacturer recommendation: the wattage your GPU maker recommends always prevails. Where the exact combination exists, the demand links to the full PSU + GPU + CPU check.`
+            : `TDP verificado de ${gpus.length} tarjetas gráficas populares y la demanda de fuente estimada junto a un Ryzen 7 9800X3D (${cpuTdp} W), con el mismo método de nuestro comprobador: (TDP GPU + TDP CPU + ${overhead} W del resto del equipo) × 1,25 de margen de seguridad para picos transitorios. Es una estimación de Lidunax, no una recomendación del fabricante: la potencia que recomienda el fabricante de tu gráfica siempre prevalece. Cuando la combinación exacta existe, la demanda enlaza a la comprobación completa fuente + GPU + CPU.`}
+        </p>
+
+        <div class="overflow-x-auto mt-10 border border-white/10 rounded-2xl">
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="bg-white/5 text-left">
+                <th class="px-4 py-3">{isEn ? 'Graphics card' : 'Tarjeta gráfica'}</th>
+                <th class="px-4 py-3">{isEn ? 'Verified TDP' : 'TDP verificado'}</th>
+                <th class="px-4 py-3">{isEn ? 'Estimated demand with 9800X3D' : 'Demanda estimada con 9800X3D'}</th>
+                <th class="px-4 py-3">{isEn ? 'Exact check' : 'Comprobación exacta'}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {gpus.map((g) => {
+                const d = demand(g.tdp);
+                const psu = comboPsu(g.tdp);
+                const hasCombo = psuGpuSlugs.has(g.slug) && psu;
+                return (
+                  <tr class="border-t border-white/5">
+                    <td class="px-4 py-3 font-medium">{hwName(g, 'gpu')}</td>
+                    <td class="px-4 py-3">{g.tdp} W</td>
+                    <td class="px-4 py-3">{d} W</td>
+                    <td class="px-4 py-3">
+                      {hasCombo ? (
+                        <a
+                          href={`${langPrefix}/${psu.slug}-vs-${g.slug}-vs-${cpuRef.slug}`}
+                          class="text-[#00ffff] hover:underline"
+                          title={isEn ? `${psu.model} + ${hwName(g, 'gpu')} + Ryzen 7 9800X3D: full check` : `${psu.model} + ${hwName(g, 'gpu')} + Ryzen 7 9800X3D: comprobación completa`}
+                        >
+                          {psu.model} ({psu.wattage} W){psu.wattage - d < 100 ? (isEn ? ' — tight, see check' : ' — al límite, ver comprobación') : ''}
+                        </a>
+                      ) : (
+                        <a href={`${langPrefix}/fuente-psu`} class="text-slate-400 hover:text-[#00ffff] hover:underline">
+                          {isEn ? 'Open the PSU checker' : 'Abrir el comprobador de fuente'}
+                        </a>
+                      )}
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+
+        <p class="text-slate-500 text-sm mt-4">
+          {isEn
+            ? 'Your GPU or CPU is not here, or your CPU has a different TDP? Run the checker with your exact models: '
+            : '¿Tu gráfica o tu CPU no están aquí, o tu CPU tiene otro TDP? Usa el comprobador con tus modelos exactos: '}
+          <a href={`${langPrefix}/fuente-psu`} class="text-[#00ffff] hover:underline">
+            {isEn ? 'PSU + GPU + CPU compatibility checker' : 'comprobador de compatibilidad fuente + gráfica + CPU'}
+          </a>.
+          {' '}
+          {isEn ? 'Also check physical fit: ' : 'Comprueba también el encaje físico: '}
+          <a href={`${langPrefix}/que-grafica-cabe-en-mi-caja`} class="text-[#00ffff] hover:underline">
+            {isEn ? 'what GPU fits in my case?' : '¿qué gráfica cabe en mi caja?'}
+          </a>
+        </p>
+
+        <section class="mt-14 space-y-6">
+          {faqs.map((f) => (
+            <div>
+              <h2 class="text-lg font-semibold">{f.q}</h2>
+              <p class="text-slate-400 mt-1 leading-relaxed">{f.a}</p>
+            </div>
+          ))}
+        </section>
+
+        <div class="mt-14">
+          <PopularCombinations lang={lang} focus="psu-gpu-cpu" />
+        </div>
+      </main>
+      <Footer />
+    </div>
+  </body>
+</html>
