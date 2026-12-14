@@ -1,0 +1,192 @@
+---
+/**
+ * Guía con intención de búsqueda real: altura máxima de disipador por caja
+ * popular, solo con medidas verificadas del dataset (docs/data-sources.md).
+ * Los márgenes se calculan frente a tres disipadores de aire de referencia;
+ * cada referencia enlaza a su comprobación CPU+disipador ya generada.
+ */
+import Footer from '../components/Footer.astro';
+import SeoHead from '../components/SeoHead.astro';
+import PopularCombinations from '../components/PopularCombinations.astro';
+import '../styles/global.css';
+import { getLangFromUrl, useTranslations } from '../i18n/utils';
+import { PSEO_LIMITS, uniqueBySlug } from '../config/pseo';
+import casesData from '../data/cases.json';
+import coolersData from '../data/coolers.json';
+
+const lang = getLangFromUrl(Astro.url);
+const isEn = lang === 'en';
+const t = useTranslations(lang);
+const langPrefix = isEn ? '/en' : '';
+
+// Disipadores de aire de referencia con altura verificada en el dataset
+const refs = [
+  'thermalright-peerless-assassin-120-se',
+  'cooler-master-hyper-212-black-edition',
+  'noctua-nh-d15-chromax-black',
+]
+  .map((slug) => (coolersData as any[]).find((c) => c.slug === slug))
+  .filter((c) => c && c.heightMM != null);
+
+const cases = uniqueBySlug(casesData as any[], PSEO_LIMITS.caseGpu.cases)
+  .filter((c) => c.maxCoolerHeightMM != null)
+  .sort((a, b) => b.maxCoolerHeightMM - a.maxCoolerHeightMM);
+
+const title = isEn
+  ? 'What CPU cooler fits in my case? Max cooler height by popular case | LIDUNAX'
+  : '¿Qué disipador cabe en mi caja? Altura máxima de disipador por caja popular | LIDUNAX';
+const description = isEn
+  ? `Verified maximum CPU cooler height for ${cases.length} popular PC cases, with the exact margin against a Peerless Assassin 120 SE (155 mm), Hyper 212 (158 mm) and NH-D15 (168 mm). Check before buying.`
+  : `Altura máxima de disipador verificada de ${cases.length} cajas de PC populares, con el margen exacto frente a un Peerless Assassin 120 SE (155 mm), Hyper 212 (158 mm) y NH-D15 (168 mm). Comprueba antes de comprar.`;
+
+const faqs = isEn
+  ? [
+      {
+        q: 'How do I know if an air cooler fits in my case?',
+        a: 'Compare the exact height of the cooler model with the maximum CPU cooler height declared by the case manufacturer. A negative margin means it will not fit with the side panel closed; under 3 mm of margin is risky because tall RAM or a raised fan can add height.',
+      },
+      {
+        q: 'Does tall RAM affect cooler clearance?',
+        a: 'It can. On many dual-tower coolers the front fan sits over the RAM slots and may need to be raised, adding several millimetres to the nominal height. If your margin in this table is small, check the cooler manual for RAM clearance before buying.',
+      },
+      {
+        q: 'Why do some cases not appear in the table?',
+        a: 'We only publish verified manufacturer measurements. If a case has no verified maximum cooler height, we leave it out instead of inventing a number.',
+      },
+    ]
+  : [
+      {
+        q: '¿Cómo sé si un disipador de aire cabe en mi caja?',
+        a: 'Compara la altura exacta del modelo de disipador con la altura máxima de disipador declarada por el fabricante de la caja. Un margen negativo significa que no cabrá con el panel lateral cerrado; menos de 3 mm de margen es arriesgado porque una RAM alta o un ventilador elevado pueden sumar altura.',
+      },
+      {
+        q: '¿La RAM alta afecta al espacio del disipador?',
+        a: 'Puede. En muchos disipadores de doble torre el ventilador frontal queda sobre los slots de RAM y puede tener que elevarse, sumando varios milímetros a la altura nominal. Si tu margen en esta tabla es pequeño, revisa el manual del disipador antes de comprar.',
+      },
+      {
+        q: '¿Por qué algunas cajas no aparecen en la tabla?',
+        a: 'Solo publicamos medidas verificadas del fabricante. Si una caja no tiene altura máxima de disipador verificada, la dejamos fuera en vez de inventar una cifra.',
+      },
+    ];
+
+const schemas = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'TechArticle',
+    headline: title,
+    description,
+    inLanguage: isEn ? 'en' : 'es',
+    author: { '@type': 'Organization', name: 'LIDUNAX' },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
+---
+
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <SeoHead title={title} description={description} lang={lang} schemas={schemas} />
+    <link rel="icon" type="image/png" href="/logo2.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  </head>
+  <body class="bg-[#050507] text-white min-h-screen relative overflow-x-hidden flex flex-col justify-between selection:bg-[#00ffff] selection:text-black">
+    <div class="page relative z-10 flex flex-col min-h-screen justify-between">
+      <header class="nav sf">
+        <div class="nav__in">
+          <a href={langPrefix || '/'} class="brand flex items-center gap-3">
+            <img src="/logoancho.webp" decoding="async" alt="LDX" width="160" height="32" class="h-8 sm:h-10 w-auto object-contain" />
+            <span class="brand__name orb">LIDUNAX</span>
+          </a>
+          <nav class="nav__links" aria-label="Principal">
+            <a href={langPrefix || '/'} class="hover:text-white transition-colors">{t('nav.home')}</a>
+            <a href={`${langPrefix}/cpu-refrig`} class="hover:text-white transition-colors">CPU + {isEn ? 'Cooler' : 'Disipador'}</a>
+            <a href={`${langPrefix}/faq`} class="hover:text-white transition-colors">{t('nav.faq')}</a>
+          </nav>
+        </div>
+      </header>
+
+      <main class="main w-full max-w-5xl mx-auto px-4 pt-16 pb-24">
+        <h1 class="text-3xl sm:text-4xl font-bold tracking-wide uppercase orb leading-tight">
+          {isEn ? 'What CPU cooler fits in my case?' : '¿Qué disipador cabe en mi caja?'}
+        </h1>
+        <p class="text-slate-400 mt-4 max-w-3xl leading-relaxed">
+          {isEn
+            ? `Maximum air-cooler height declared by the manufacturer for ${cases.length} popular cases, and the exact margin against three reference coolers: Thermalright Peerless Assassin 120 SE (155 mm), Cooler Master Hyper 212 Black Edition (158 mm) and Noctua NH-D15 chromax.black (168 mm). A negative margin means that exact cooler does not fit with the side panel closed. Click a cooler name to open its full CPU check.`
+            : `Altura máxima de disipador de aire declarada por el fabricante en ${cases.length} cajas populares, y el margen exacto frente a tres disipadores de referencia: Thermalright Peerless Assassin 120 SE (155 mm), Cooler Master Hyper 212 Black Edition (158 mm) y Noctua NH-D15 chromax.black (168 mm). Un margen negativo significa que ese disipador exacto no cabe con el panel lateral cerrado. Pulsa el nombre de un disipador para abrir su comprobación completa con CPU.`}
+        </p>
+
+        <div class="overflow-x-auto mt-10 border border-white/10 rounded-2xl">
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="bg-white/5 text-left">
+                <th class="px-4 py-3">{isEn ? 'Case' : 'Caja'}</th>
+                <th class="px-4 py-3">{isEn ? 'Max cooler' : 'Disipador máx.'}</th>
+                {refs.map((c) => (
+                  <th class="px-4 py-3">
+                    <a
+                      href={`${langPrefix}/amd-ryzen-7-9800x3d-vs-${c.slug}`}
+                      class="hover:text-[#00ffff] hover:underline"
+                      title={isEn ? `${c.model} vs Ryzen 7 9800X3D: full check` : `${c.model} vs Ryzen 7 9800X3D: comprobación completa`}
+                    >
+                      {c.model} ({c.heightMM} mm)
+                    </a>
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {cases.map((c) => (
+                <tr class="border-t border-white/5">
+                  <td class="px-4 py-3 font-medium">{c.model}</td>
+                  <td class="px-4 py-3">{c.maxCoolerHeightMM} mm</td>
+                  {refs.map((ref) => {
+                    const margin = c.maxCoolerHeightMM - ref.heightMM;
+                    return (
+                      <td class={`px-4 py-3 ${margin >= 0 ? 'text-emerald-400' : 'text-red-400'}`}>
+                        {margin >= 0 ? `+${margin}` : margin} mm
+                      </td>
+                    );
+                  })}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <p class="text-slate-500 text-sm mt-4">
+          {isEn
+            ? 'Your case or cooler is not here? Use the checker with your exact models: '
+            : '¿Tu caja o tu disipador no están aquí? Usa el comprobador con tus modelos exactos: '}
+          <a href={`${langPrefix}/cpu-refrig`} class="text-[#00ffff] hover:underline">
+            {isEn ? 'CPU + cooler compatibility checker' : 'comprobador de compatibilidad CPU + disipador'}
+          </a>.
+        </p>
+
+        <section class="mt-14 space-y-6">
+          {faqs.map((f) => (
+            <div>
+              <h2 class="text-lg font-semibold">{f.q}</h2>
+              <p class="text-slate-400 mt-1 leading-relaxed">{f.a}</p>
+            </div>
+          ))}
+        </section>
+
+        <div class="mt-14">
+          <PopularCombinations lang={lang} focus="cooler-cpu" />
+        </div>
+      </main>
+      <Footer />
+    </div>
+  </body>
+</html>

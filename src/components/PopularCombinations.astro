@@ -42,6 +42,12 @@ const groups = getPopularGroups(lang, Astro.url.pathname).sort(
           ? 'Guide: PSU wattage by graphics card.'
           : 'Guía: vatios de fuente por tarjeta gráfica.'}
       </a>
+      {' '}
+      <a href={`${isEn ? '/en' : ''}/que-disipador-cabe-en-mi-caja`} class="text-[#00ffff] hover:underline">
+        {isEn
+          ? 'Guide: max CPU cooler height by popular case.'
+          : 'Guía: altura máxima de disipador por caja popular.'}
+      </a>
     </p>
 
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
