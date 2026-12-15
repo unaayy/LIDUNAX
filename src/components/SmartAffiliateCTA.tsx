@@ -99,7 +99,7 @@ function StoreLinks({
           variant={variant}
           isEn={isEn}
           showTrust={false}
-          href={getAffiliateUrl(STORES.AMAZON_US, query)}
+          href={getAffiliateUrl(STORES.AMAZON_US, query, placement)}
           ariaLabel={`${query} Amazon US`}
           trackingPlacement={placement}
           trackingQuery={query}
@@ -120,7 +120,7 @@ function StoreLinks({
       market="ES"
       variant={variant}
       isEn={isEn}
-      href={getAffiliateUrl(STORES.AMAZON_ES, query)}
+      href={getAffiliateUrl(STORES.AMAZON_ES, query, placement)}
       ariaLabel={`${query} Amazon ES`}
       trackingPlacement={placement}
       trackingQuery={query}
@@ -146,7 +146,7 @@ function LightStoreButtons({ query, isUS, isEn, placement }: { query: string; is
   return (
     <>
       <a
-        href={getAffiliateUrl(isUS ? STORES.AMAZON_US : STORES.AMAZON_ES, query)}
+        href={getAffiliateUrl(isUS ? STORES.AMAZON_US : STORES.AMAZON_ES, query, placement)}
         target="_blank"
         rel={REL}
         aria-label={`${query} Amazon${isUS ? ' US' : ''}`}
@@ -240,7 +240,7 @@ function LightRowButtons({ query, isUS, isEn, placement }: { query: string; isUS
   return (
     <>
       <a
-        href={getAffiliateUrl(isUS ? STORES.AMAZON_US : STORES.AMAZON_ES, query)}
+        href={getAffiliateUrl(isUS ? STORES.AMAZON_US : STORES.AMAZON_ES, query, placement)}
         target="_blank"
         rel={REL}
         aria-label={`${query} Amazon ${isUS ? 'US' : 'ES'}`}

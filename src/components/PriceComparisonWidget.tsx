@@ -112,7 +112,7 @@ export const PriceComparisonWidget: React.FC<PriceComparisonWidgetProps> = ({
         </div>
         <div className="ml-auto flex flex-wrap items-center justify-end gap-2">
           <a
-            href={getAffiliateUrl(primaryStore, mainQuery)}
+            href={getAffiliateUrl(primaryStore, mainQuery, 'price-widget')}
             target="_blank"
             rel={REL}
             aria-label={`${productName} ${primaryName}`}
@@ -143,7 +143,7 @@ export const PriceComparisonWidget: React.FC<PriceComparisonWidgetProps> = ({
           {rows.map((v, i) => (
             <li key={`${v.badge}-${v.name}`} className={i < rows.length - 1 ? 'border-b border-zinc-800/60' : ''}>
               <a
-                href={getAffiliateUrl(primaryStore, v.query ?? v.name)}
+                href={getAffiliateUrl(primaryStore, v.query ?? v.name, 'price-widget')}
                 target="_blank"
                 rel={REL}
                 aria-label={`${v.name} ${primaryName}`}

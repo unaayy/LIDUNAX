@@ -554,7 +554,7 @@ const schemas = [
                 <li class="border-b border-white/5 pb-4 last:border-0 last:pb-0">
                   <a href={detail.href} class="font-bold text-white hover:text-[#00ffff] transition-colors">{name}</a>
                   <span class="block text-sm text-slate-400 mt-1">{lang === 'en' ? detail.en : detail.es}</span>
-                  <a href={getAffiliateUrl(amazonStore, name)} target="_blank" rel="nofollow sponsored noopener noreferrer" data-affiliate-placement="pseo-alternatives" class="inline-block mt-2 text-sm font-bold text-amber-400 hover:text-amber-300">
+                  <a href={getAffiliateUrl(amazonStore, name, 'pseo-alternatives')} target="_blank" rel="nofollow sponsored noopener noreferrer" data-affiliate-track="static" data-affiliate-placement="pseo-alternatives" class="inline-block mt-2 text-sm font-bold text-amber-400 hover:text-amber-300">
                     {lang === 'en' ? 'Check price on Amazon ↗' : 'Ver precio en Amazon ↗'}
                   </a>
                 </li>

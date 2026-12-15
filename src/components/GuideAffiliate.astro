@@ -19,7 +19,7 @@ const store = isEn ? STORES.AMAZON_US : STORES.AMAZON_ES;
       <div class="bg-white/5 border border-white/10 rounded-2xl p-4 flex flex-col gap-2">
         <p class="font-semibold leading-snug">{item.name}</p>
         <p class="text-sm text-slate-400">{item.detail}</p>
-        <a href={getAffiliateUrl(store, item.query ?? item.name)} target="_blank" rel="nofollow sponsored noopener noreferrer" data-affiliate-placement={placement} data-affiliate-query={item.query ?? item.name} class="mt-auto inline-block text-center bg-amber-400 text-black font-bold rounded-xl px-4 py-2.5 hover:bg-amber-300">
+        <a href={getAffiliateUrl(store, item.query ?? item.name, placement)} target="_blank" rel="nofollow sponsored noopener noreferrer" data-affiliate-track="static" data-affiliate-placement={placement} data-affiliate-query={item.query ?? item.name} class="mt-auto inline-block text-center bg-amber-400 text-black font-bold rounded-xl px-4 py-2.5 hover:bg-amber-300">
           {isEn ? 'Check price on Amazon' : 'Ver precio en Amazon'}
         </a>
       </div>

@@ -46,7 +46,7 @@ export const SolutionCard = memo(function SolutionCard({ rec, isEn }) {
           return (
             <div key={action.query} className="flex items-stretch gap-2">
               <a
-                href={getAffiliateUrl(amazonStore, action.query)}
+                href={getAffiliateUrl(amazonStore, action.query, 'build-solution')}
                 target="_blank"
                 rel={REL}
                 onClick={() => trackAffiliateClick({ placement: 'build-solution', query: action.query, store: amazonStore })}

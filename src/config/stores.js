@@ -41,12 +41,20 @@ export function sanitizeQuery(rawQuery) {
   return uniqueWords.slice(0, 8).join(' ');
 }
 
-const builders = {
-  [STORES.AMAZON_ES]: (q) =>
-    `https://www.amazon.es/s?k=${encodeURIComponent(q)}&tag=${encodeURIComponent(AMAZON_TAG)}`,
+// ascsubtag: sub-etiqueta de Associates para atribuir clics/ventas por
+// placement (pseo-verdict, guide-psu...) en los informes de Amazon, sin
+// analítica propia. Solo [a-z0-9_], máx. 50 caracteres.
+export function affiliateSubtag(placement) {
+  const clean = String(placement || '').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 50);
+  return clean || 'lidunax';
+}
 
-  [STORES.AMAZON_US]: (q) =>
-    `https://www.amazon.com/s?k=${encodeURIComponent(q)}&tag=${encodeURIComponent(AMAZON_US_TAG)}`,
+const builders = {
+  [STORES.AMAZON_ES]: (q, placement) =>
+    `https://www.amazon.es/s?k=${encodeURIComponent(q)}&tag=${encodeURIComponent(AMAZON_TAG)}&ascsubtag=${encodeURIComponent(affiliateSubtag(placement))}`,
+
+  [STORES.AMAZON_US]: (q, placement) =>
+    `https://www.amazon.com/s?k=${encodeURIComponent(q)}&tag=${encodeURIComponent(AMAZON_US_TAG)}&ascsubtag=${encodeURIComponent(affiliateSubtag(placement))}`,
 
   // La query se codifica dentro de la URL de Newegg (para que & # + no la rompan)
   // y la URL completa se vuelve a codificar como parámetro `murl` del deep link.
@@ -90,9 +98,9 @@ export function trackAffiliateClick({ placement = 'unknown', store = 'unknown', 
   }
 }
 
-export function getAffiliateUrl(store, searchQuery) {
+export function getAffiliateUrl(store, searchQuery, placement = '') {
   const build = builders[store];
   const query = sanitizeQuery(searchQuery);
   if (!build || !query) return '#';
-  return build(query);
+  return build(query, placement);
 }

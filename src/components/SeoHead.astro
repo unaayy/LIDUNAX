@@ -53,3 +53,22 @@ const urlEn = new URL(`/en${barePath === '/' ? '/' : barePath}`, SITE_URL).toStr
 <meta name="twitter:image" content={ogImage} />
 
 {schemas.map((schema) => <script type="application/ld+json" set:html={JSON.stringify(schema)} />)}
+<script is:inline>
+  // Medición de clics de afiliación en enlaces estáticos (guías, alternativas):
+  // los React ya llaman a trackAffiliateClick; estos no tenían listener.
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[data-affiliate-track="static"]') : null;
+    if (!a) return;
+    var detail = {
+      event: 'affiliate_click',
+      affiliate_placement: a.getAttribute('data-affiliate-placement') || 'unknown',
+      affiliate_query: a.getAttribute('data-affiliate-query') || '',
+      page_path: location.pathname,
+    };
+    try {
+      window.dispatchEvent(new CustomEvent('lidunax:affiliate-click', { detail: detail }));
+      if (Array.isArray(window.dataLayer)) window.dataLayer.push(detail);
+      if (typeof window.gtag === 'function') window.gtag('event', 'affiliate_click', detail);
+    } catch (err) { /* la medición nunca bloquea la compra */ }
+  });
+</script>
