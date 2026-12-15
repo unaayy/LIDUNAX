@@ -1,5 +1,6 @@
 // src/components/PsuSearchInterface.jsx
 import React, { useId, useMemo, useRef, useState } from 'react';
+import { searchItems } from '../utils/searchItems.js';
 
 const MAX_RESULTS = 40;
 const MAX_SUGGESTIONS = 8;
@@ -38,17 +39,10 @@ function HudCombobox({ label, placeholder, items = [], selected, onSelect, onCho
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(0);
 
-  const results = useMemo(() => {
-    const safeItems = Array.isArray(items) ? items : [];
-    const tokens = normalize(query).split(/\s+/).filter(Boolean);
-    if (!tokens.length) return safeItems.slice(0, MAX_SUGGESTIONS);
-    return safeItems
-      .filter((it) => {
-        const hay = normalize(`${it.brand || ''} ${it.model || ''}`);
-        return tokens.every((t) => hay.includes(t));
-      })
-      .slice(0, MAX_RESULTS);
-  }, [items, query]);
+  const results = useMemo(
+    () => searchItems(items, query, query.trim() ? MAX_RESULTS : MAX_SUGGESTIONS),
+    [items, query]
+  );
 
   const current = Math.min(active, Math.max(results.length - 1, 0));
 
@@ -149,7 +143,7 @@ function HudCombobox({ label, placeholder, items = [], selected, onSelect, onCho
               const isSelected = i === current;
               return (
                 <div
-                  key={it.slug || i}
+                  key={`${it.brand || ''}|${it.model || ''}|${it.wattage ?? ''}`}
                   className={`relative flex items-center justify-between px-4 py-3 rounded-lg text-sm cursor-pointer transition-all duration-200 overflow-hidden group/item animate-item-enter ${
                     isSelected ? 'bg-[#00ffff]/10 border border-[#00ffff]/30' : 'bg-transparent border border-transparent hover:bg-white/5'
                   }`}
@@ -167,6 +161,9 @@ function HudCombobox({ label, placeholder, items = [], selected, onSelect, onCho
                     <span className={`font-sans font-light ${isSelected ? 'text-white' : 'text-slate-400 group-hover/item:text-slate-200'}`}>
                       {it.model}
                     </span>
+                    {it.wattage != null && (
+                      <span className="ml-2 text-[11px] font-orbitron tracking-wider text-[#00ffff]/80">{it.wattage} W</span>
+                    )}
                   </span>
                 </div>
               );

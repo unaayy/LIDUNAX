@@ -1,5 +1,6 @@
 // src/components/SearchInterfaceFullPc.jsx
 import React, { useId, useMemo, useRef, useState } from 'react';
+import { searchItems } from '../utils/searchItems.js';
 
 const MAX_RESULTS = 40;
 const MAX_SUGGESTIONS = 8;
@@ -33,15 +34,10 @@ function CompactCombobox({ label, step, placeholder, items = [], selected, onSel
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(0);
 
-  const results = useMemo(() => {
-    if (!items || items.length === 0) return [];
-    const tokens = normalize(query).split(/\s+/).filter(Boolean);
-    if (!tokens.length) return items.slice(0, MAX_SUGGESTIONS);
-    return items.filter((it) => {
-      const hay = normalize(`${it.brand || ''} ${it.model || ''}`);
-      return tokens.every((t) => hay.includes(t));
-    }).slice(0, MAX_RESULTS);
-  }, [items, query]);
+  const results = useMemo(
+    () => searchItems(items, query, query.trim() ? MAX_RESULTS : MAX_SUGGESTIONS),
+    [items, query]
+  );
 
   const current = Math.min(active, Math.max(results.length - 1, 0));
 
@@ -119,7 +115,7 @@ function CompactCombobox({ label, step, placeholder, items = [], selected, onSel
             ) : (
               results.map((it, i) => (
                 <div
-                  key={it.slug || i}
+                  key={`${it.brand || ''}|${it.model || ''}|${it.wattage ?? ''}`}
                   onMouseDown={(e) => {
                     e.preventDefault();
                     choose(it);
