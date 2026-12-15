@@ -1,0 +1,38 @@
+---
+// Enlazado interno por entidad: otras comprobaciones con la misma pieza,
+// solo combinaciones con datos verificados (veredicto real) y rutas que el
+// build genera (mismos rangos PSEO_LIMITS que getStaticPaths).
+interface RelatedLink { href: string; label: string; detail: string; tone: 'ok' | 'tight' | 'bad' }
+interface RelatedGroup { heading: string; links: RelatedLink[] }
+interface Props { lang: 'es' | 'en'; groups: RelatedGroup[] }
+const { lang, groups } = Astro.props as Props;
+const visible = groups.filter((g) => g.links.length > 0);
+const toneClass = { ok: 'text-emerald-400', tight: 'text-amber-400', bad: 'text-rose-400' };
+---
+{visible.length > 0 && (
+  <section class="mb-16" aria-label={lang === 'en' ? 'Related checks with the same parts' : 'Comprobaciones relacionadas con las mismas piezas'}>
+    <h2 class="text-2xl font-bold font-orbitron mb-3">
+      {lang === 'en' ? 'Related checks with the same parts' : 'Comprobaciones relacionadas con las mismas piezas'}
+    </h2>
+    <p class="text-slate-400 text-sm mb-6 max-w-3xl">
+      {lang === 'en'
+        ? 'Same verified measurements, other combinations: compare margins before you buy.'
+        : 'Las mismas medidas verificadas en otras combinaciones: compara márgenes antes de comprar.'}
+    </p>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      {visible.map((group) => (
+        <div class="bg-[#0a0a0c] border border-white/10 rounded-[20px] p-6">
+          <h3 class="font-orbitron text-sm tracking-widest text-[#00ffff] mb-4 uppercase">{group.heading}</h3>
+          <ul class="space-y-3">
+            {group.links.map((link) => (
+              <li class="border-b border-white/5 pb-3 last:border-0 last:pb-0">
+                <a href={link.href} class="font-bold text-white hover:text-[#00ffff] transition-colors">{link.label}</a>
+                <span class={`block text-sm mt-1 ${toneClass[link.tone]}`}>{link.detail}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </section>
+)}

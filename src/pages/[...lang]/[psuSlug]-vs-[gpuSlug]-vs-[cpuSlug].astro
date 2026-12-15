@@ -8,6 +8,7 @@ import { SmartAffiliateCTA } from '../../components/SmartAffiliateCTA.tsx';
 import { useTranslations } from '../../i18n/utils';
 import SeoHead from '../../components/SeoHead.astro';
 import PopularCombinations from '../../components/PopularCombinations.astro';
+import RelatedChecks from '../../components/RelatedChecks.astro';
 import { PSEO_LIMITS, uniqueBySlug } from '../../config/pseo';
 import { hwName, buildMeta, buildTechArticleSchema, buildBreadcrumbSchema } from '../../utils/seo';
 import { getAffiliateUrl, STORES } from '../../config/stores.js';
@@ -127,6 +128,32 @@ const altPsus = showAlternatives
       .sort((a, b) => a.margin - b.margin)
       .slice(0, 3)
   : [];
+
+// Enlazado interno por entidad: misma GPU+CPU con otras fuentes y misma
+// fuente+GPU con otras CPU, con la demanda recomendada del método Lidunax.
+const relTone = (m) => (m < 0 ? 'bad' : m < 100 ? 'tight' : 'ok');
+const relDetail = (m) => lang === 'en'
+  ? `${m >= 0 ? '+' : ''}${m}W vs recommended demand · ${m < 0 ? 'not enough' : m < 100 ? 'at the limit' : 'comfortable'}`
+  : `${m >= 0 ? '+' : ''}${m} W frente a la demanda recomendada · ${m < 0 ? 'insuficiente' : m < 100 ? 'al límite' : 'cómodo'}`;
+const relatedGroups = hasData ? [
+  {
+    heading: lang === 'en' ? `Other PSUs for the ${gpuName} + ${cpuName}` : `Otras fuentes para la ${gpuName} + ${cpuName}`,
+    links: uniqueBySlug(psusData, PSEO_LIMITS.psuGpuCpu.psus)
+      .filter((x) => x.slug !== psu.slug && (x.wattage ?? x.watts) != null)
+      .map((x) => ({ x, m: (x.wattage ?? x.watts) - recommendedDemand }))
+      .sort((a, b) => Math.abs(a.m) - Math.abs(b.m)).slice(0, 6)
+      .map(({ x, m }) => ({ href: `${langPrefix}/${x.slug}-vs-${gpu.slug}-vs-${cpu.slug}/`, label: hwName(x, 'psu'), detail: relDetail(m), tone: relTone(m) })),
+  },
+  {
+    heading: lang === 'en' ? `The ${psuName} + ${gpuName} with other CPUs` : `La ${psuName} + ${gpuName} con otras CPU`,
+    links: uniqueBySlug(cpusData, PSEO_LIMITS.psuGpuCpu.cpus)
+      .filter((c) => c.slug !== cpu.slug && (c.tdp ?? c.watts) != null)
+      .map((c) => ({ c, m: psuPower - Math.ceil((gpuTdp + (c.tdp ?? c.watts) + overhead) * 1.25) }))
+      .sort((a, b) => Math.abs(a.m) - Math.abs(b.m)).slice(0, 6)
+      .map(({ c, m }) => ({ href: `${langPrefix}/${psu.slug}-vs-${gpu.slug}-vs-${c.slug}/`, label: hwName(c, 'cpu'), detail: relDetail(m), tone: relTone(m) })),
+  },
+] : [];
+
 const amazonStore = lang === 'en' ? STORES.AMAZON_US : STORES.AMAZON_ES;
 
 const canonicalURL = new URL(Astro.url.pathname, 'https://www.lidunax.com');
@@ -500,6 +527,7 @@ const schemas = [
       </section>
 
       <!-- Enlazado interno estratégico -->
+      <RelatedChecks lang={lang} groups={relatedGroups} />
       <PopularCombinations lang={lang} focus="psu-gpu-cpu" />
 
     </main>

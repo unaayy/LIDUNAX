@@ -7,6 +7,7 @@ import { SmartAffiliateCTA } from '../../components/SmartAffiliateCTA.tsx';
 import { useTranslations } from '../../i18n/utils';
 import SeoHead from '../../components/SeoHead.astro';
 import PopularCombinations from '../../components/PopularCombinations.astro';
+import RelatedChecks from '../../components/RelatedChecks.astro';
 import { PSEO_LIMITS, uniqueBySlug } from '../../config/pseo';
 import { hwName, buildMeta, buildTechArticleSchema, buildBreadcrumbSchema } from '../../utils/seo';
 import { getAffiliateUrl, STORES } from '../../config/stores.js';
@@ -133,6 +134,34 @@ const altCoolers = showAlternatives
       .sort((a, b) => Number(b.sameType) - Number(a.sameType) || a.margin - b.margin)
       .slice(0, 3)
   : [];
+
+// Enlazado interno por entidad: misma CPU con otros disipadores y mismo
+// disipador con otras CPU, solo con capacidad estimada (método Lidunax) y
+// margen >= 20W, ordenado por el ajuste más eficiente.
+const relTone = (m) => (m < 0 ? 'bad' : m < 20 ? 'tight' : 'ok');
+const relDetail = (m) => lang === 'en'
+  ? `estimated headroom ${m >= 0 ? '+' : ''}${m}W · ${m < 0 ? 'not enough' : m < 20 ? 'tight' : 'comfortable'}`
+  : `margen estimado ${m >= 0 ? '+' : ''}${m} W · ${m < 0 ? 'insuficiente' : m < 20 ? 'ajustado' : 'cómodo'}`;
+const relatedGroups = hasData ? [
+  {
+    heading: lang === 'en' ? `Other coolers for the ${cpuName}` : `Otros disipadores para el ${cpuName}`,
+    links: uniqueBySlug(coolersData, PSEO_LIMITS.cpuCooler.coolers)
+      .map((c) => ({ c, cap: getCoolerCapacity(c) }))
+      .filter(({ c, cap }) => c.slug !== cooler.slug && cap != null && cap - cpuTdp >= 20)
+      .map(({ c, cap }) => ({ c, m: cap - cpuTdp }))
+      .sort((a, b) => a.m - b.m).slice(0, 6)
+      .map(({ c, m }) => ({ href: `${langPrefix}/${cpu.slug}-vs-${c.slug}/`, label: hwName(c, 'cooler'), detail: relDetail(m), tone: relTone(m) })),
+  },
+  {
+    heading: lang === 'en' ? `The ${coolerName} with other CPUs` : `El ${coolerName} con otras CPU`,
+    links: uniqueBySlug(cpusData, PSEO_LIMITS.cpuCooler.cpus)
+      .filter((c) => c.slug !== cpu.slug && (c.tdp ?? c.watts) != null && coolerCapacity - (c.tdp ?? c.watts) >= 20)
+      .map((c) => ({ c, m: coolerCapacity - (c.tdp ?? c.watts) }))
+      .sort((a, b) => a.m - b.m).slice(0, 6)
+      .map(({ c, m }) => ({ href: `${langPrefix}/${c.slug}-vs-${cooler.slug}/`, label: hwName(c, 'cpu'), detail: relDetail(m), tone: relTone(m) })),
+  },
+] : [];
+
 const amazonStore = lang === 'en' ? STORES.AMAZON_US : STORES.AMAZON_ES;
 
 const canonicalURL = new URL(Astro.url.pathname, 'https://www.lidunax.com');
@@ -589,6 +618,7 @@ const schemas = [
       </section>
 
       <!-- Enlazado interno estratégico -->
+      <RelatedChecks lang={lang} groups={relatedGroups} />
       <PopularCombinations lang={lang} focus="cooler-cpu" />
 
     </main>

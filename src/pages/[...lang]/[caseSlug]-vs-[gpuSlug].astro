@@ -7,6 +7,7 @@ import { SmartAffiliateCTA } from '../../components/SmartAffiliateCTA.tsx';
 import { useTranslations } from '../../i18n/utils';
 import SeoHead from '../../components/SeoHead.astro';
 import PopularCombinations from '../../components/PopularCombinations.astro';
+import RelatedChecks from '../../components/RelatedChecks.astro';
 import { PSEO_LIMITS, uniqueBySlug } from '../../config/pseo';
 import { hwName, buildMeta, buildTechArticleSchema, buildBreadcrumbSchema } from '../../utils/seo';
 import { getAffiliateUrl, STORES } from '../../config/stores.js';
@@ -98,6 +99,32 @@ const altGpus = showAlternatives
 const amazonStore = lang === 'en' ? STORES.AMAZON_US : STORES.AMAZON_ES;
 
 const canonicalURL = new URL(Astro.url.pathname, 'https://www.lidunax.com');
+// Enlazado interno por entidad: misma GPU en otras cajas y misma caja con
+// otras GPU, solo combinaciones con medida verificada, ordenadas por margen
+// más ajustado (las comparaciones que un comprador mira antes de decidir).
+const relTone = (m) => (m < 0 ? 'bad' : m <= 15 ? 'tight' : 'ok');
+const relDetail = (m) => lang === 'en'
+  ? `${m >= 0 ? '+' : ''}${m}mm clearance · ${m < 0 ? 'does not fit' : m <= 15 ? 'tight fit' : 'fits'}`
+  : `margen ${m >= 0 ? '+' : ''}${m} mm · ${m < 0 ? 'no cabe' : m <= 15 ? 'ajustado' : 'cabe'}`;
+const relatedGroups = hasData ? [
+  {
+    heading: lang === 'en' ? `The ${gpuQuery} in other cases` : `La ${gpuQuery} en otras cajas`,
+    links: uniqueBySlug(casesData, PSEO_LIMITS.caseGpu.cases)
+      .filter((c) => c.slug !== pcCase.slug && c.maxGpuLengthMM != null)
+      .map((c) => ({ c, m: c.maxGpuLengthMM - gpuLength }))
+      .sort((a, b) => Math.abs(a.m) - Math.abs(b.m)).slice(0, 6)
+      .map(({ c, m }) => ({ href: `${langPrefix}/${c.slug}-vs-${gpu.slug}/`, label: hwName(c, 'case'), detail: relDetail(m), tone: relTone(m) })),
+  },
+  {
+    heading: lang === 'en' ? `Other GPUs in the ${caseQuery}` : `Otras gráficas en la ${caseQuery}`,
+    links: uniqueBySlug(gpusData, PSEO_LIMITS.caseGpu.gpus)
+      .filter((g) => g.slug !== gpu.slug && g.lengthMM != null)
+      .map((g) => ({ g, m: caseMaxLength - g.lengthMM }))
+      .sort((a, b) => Math.abs(a.m) - Math.abs(b.m)).slice(0, 6)
+      .map(({ g, m }) => ({ href: `${langPrefix}/${pcCase.slug}-vs-${g.slug}/`, label: hwName(g, 'gpu'), detail: relDetail(m), tone: relTone(m) })),
+  },
+] : [];
+
 
 // 4. SEO: nombres normalizados y respuestas dinámicas
 const gpuFullName = hwName(gpu, 'gpu');
@@ -625,6 +652,7 @@ const schemas = [techArticleSchema, breadcrumbSchema, faqSchema];
       </section>
 
       <!-- Enlazado interno estratégico -->
+      <RelatedChecks lang={lang} groups={relatedGroups} />
       <PopularCombinations lang={lang} focus="case-gpu" />
 
     </main>
