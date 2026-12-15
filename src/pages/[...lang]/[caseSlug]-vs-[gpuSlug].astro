@@ -9,6 +9,7 @@ import SeoHead from '../../components/SeoHead.astro';
 import PopularCombinations from '../../components/PopularCombinations.astro';
 import { PSEO_LIMITS, uniqueBySlug } from '../../config/pseo';
 import { hwName, buildMeta, buildTechArticleSchema, buildBreadcrumbSchema } from '../../utils/seo';
+import { getAffiliateUrl, STORES } from '../../config/stores.js';
 
 // 1. GENERADOR DE RUTAS (pSEO)
 export async function getStaticPaths() {
@@ -73,6 +74,28 @@ if (hasData && margin < 0) {
   statusText = lang === 'en' ? 'OPTIMAL CLEARANCE' : 'COMPATIBILIDAD ÓPTIMA';
   statusMessage = lang === 'en' ? 'CLEARANCE CONFIRMED' : 'HOLGURA CONFIRMADA';
 }
+
+
+// Alternativas que SÍ encajan (solo rojo/amarillo): misma GPU en cajas donde
+// entra con holgura y GPU del mismo modelo/chipset que entran en esta caja.
+// Solo datos verificados del rango pSEO generado; cada alternativa enlaza a
+// su comprobación interna y a Amazon (afiliado, placement pseo-alternatives).
+const showAlternatives = hasData && (status === 'rojo' || status === 'amarillo');
+const altCases = showAlternatives
+  ? uniqueBySlug(casesData, PSEO_LIMITS.caseGpu.cases)
+      .filter((c) => c.slug !== pcCase.slug && c.maxGpuLengthMM != null && c.maxGpuLengthMM - gpuLength >= 20)
+      .map((c) => ({ item: c, margin: c.maxGpuLengthMM - gpuLength, name: hwName(c, 'case') }))
+      .sort((a, b) => a.margin - b.margin)
+      .slice(0, 3)
+  : [];
+const altGpus = showAlternatives
+  ? uniqueBySlug(gpusData, PSEO_LIMITS.caseGpu.gpus)
+      .filter((g) => g.slug !== gpu.slug && g.brand === gpu.brand && g.lengthMM != null && caseMaxLength - g.lengthMM >= 20)
+      .map((g) => ({ item: g, margin: caseMaxLength - g.lengthMM, name: hwName(g, 'gpu') }))
+      .sort((a, b) => a.margin - b.margin)
+      .slice(0, 3)
+  : [];
+const amazonStore = lang === 'en' ? STORES.AMAZON_US : STORES.AMAZON_ES;
 
 const canonicalURL = new URL(Astro.url.pathname, 'https://www.lidunax.com');
 
@@ -519,6 +542,63 @@ const schemas = [techArticleSchema, breadcrumbSchema, faqSchema];
           </p>
         </details>
       </div>
+
+      {(altCases.length > 0 || altGpus.length > 0) && (
+        <section class="mb-16" aria-label={lang === 'en' ? 'Alternatives that fit' : 'Alternativas que sí encajan'}>
+          <h2 class="text-2xl font-bold font-orbitron mb-3">
+            {status === 'rojo'
+              ? (lang === 'en' ? 'Alternatives that DO fit' : 'Alternativas que SÍ encajan')
+              : (lang === 'en' ? 'Want more clearance? Alternatives that fit comfortably' : '¿Quieres más holgura? Alternativas que encajan cómodas')}
+          </h2>
+          <p class="text-slate-400 text-sm mb-6 max-w-3xl">
+            {lang === 'en'
+              ? 'Checked with the same verified measurements: at least 20mm of clearance. Affiliate links: if you buy through them, Lidunax may earn a commission at no extra cost to you.'
+              : 'Comprobadas con las mismas medidas verificadas: al menos 20 mm de margen. Enlaces de afiliado: si compras a través de ellos, Lidunax puede ganar una comisión sin coste extra para ti.'}
+          </p>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {altCases.length > 0 && (
+              <div class="bg-[#0a0a0c] border border-emerald-500/20 rounded-[20px] p-6">
+                <h3 class="font-orbitron text-sm tracking-widest text-emerald-400 mb-4 uppercase">
+                  {lang === 'en' ? `Cases where the ${gpuFullName} fits` : `Cajas donde sí cabe la ${gpuFullName}`}
+                </h3>
+                <ul class="space-y-4">
+                  {altCases.map(({ item, margin: m, name }) => (
+                    <li class="border-b border-white/5 pb-4 last:border-0 last:pb-0">
+                      <a href={`${langPrefix}/${item.slug}-vs-${gpu.slug}/`} class="font-bold text-white hover:text-[#00ffff] transition-colors">{name}</a>
+                      <span class="block text-sm text-slate-400 mt-1">
+                        {lang === 'en' ? `Max GPU ${item.maxGpuLengthMM}mm · clearance +${m}mm` : `GPU máx. ${item.maxGpuLengthMM} mm · margen +${m} mm`}
+                      </span>
+                      <a href={getAffiliateUrl(amazonStore, name)} target="_blank" rel="nofollow sponsored noopener noreferrer" data-affiliate-placement="pseo-alternatives" class="inline-block mt-2 text-sm font-bold text-amber-400 hover:text-amber-300">
+                        {lang === 'en' ? 'Check price on Amazon ↗' : 'Ver precio en Amazon ↗'}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            {altGpus.length > 0 && (
+              <div class="bg-[#0a0a0c] border border-emerald-500/20 rounded-[20px] p-6">
+                <h3 class="font-orbitron text-sm tracking-widest text-emerald-400 mb-4 uppercase">
+                  {lang === 'en' ? `Same GPU model, shorter cards for the ${caseFullName}` : `Mismo modelo de GPU, tarjetas más cortas para la ${caseFullName}`}
+                </h3>
+                <ul class="space-y-4">
+                  {altGpus.map(({ item, margin: m, name }) => (
+                    <li class="border-b border-white/5 pb-4 last:border-0 last:pb-0">
+                      <a href={`${langPrefix}/${pcCase.slug}-vs-${item.slug}/`} class="font-bold text-white hover:text-[#00ffff] transition-colors">{name}</a>
+                      <span class="block text-sm text-slate-400 mt-1">
+                        {lang === 'en' ? `${item.lengthMM}mm long · clearance +${m}mm` : `${item.lengthMM} mm de largo · margen +${m} mm`}
+                      </span>
+                      <a href={getAffiliateUrl(amazonStore, name)} target="_blank" rel="nofollow sponsored noopener noreferrer" data-affiliate-placement="pseo-alternatives" class="inline-block mt-2 text-sm font-bold text-amber-400 hover:text-amber-300">
+                        {lang === 'en' ? 'Check price on Amazon ↗' : 'Ver precio en Amazon ↗'}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
+        </section>
+      )}
 
       <!-- CTA final de afiliación: segunda oportunidad tras leer el análisis -->
       <section class="max-w-3xl mx-auto mb-16" aria-label={lang === 'en' ? 'Check price and availability' : 'Consultar precio y disponibilidad'}>

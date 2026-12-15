@@ -10,6 +10,7 @@ import SeoHead from '../../components/SeoHead.astro';
 import PopularCombinations from '../../components/PopularCombinations.astro';
 import { PSEO_LIMITS, uniqueBySlug } from '../../config/pseo';
 import { hwName, buildMeta, buildTechArticleSchema, buildBreadcrumbSchema } from '../../utils/seo';
+import { getAffiliateUrl, STORES } from '../../config/stores.js';
 
 // 1. GENERADOR DE RUTAS AMBAS LENGUAS
 export async function getStaticPaths() {
@@ -104,6 +105,30 @@ const statementWords = statement.split(' ');
 
 // SEO: title/description por intención de búsqueda + JSON-LD
 const { title: seoTitle, description: seoDescription } = buildMeta('psuGpuCpu', lang, { psu: psuName, gpu: gpuName, cpu: cpuName });
+
+// Alternativas que SÍ encajan (rojo/amarillo): fuentes del rango generado con
+// al menos 100W sobre la demanda recomendada (mismo método Lidunax).
+// Enlace interno + Amazon (pseo-alternatives).
+const showAlternatives = hasData && (status === 'rojo' || status === 'amarillo');
+const altPsus = showAlternatives
+  ? uniqueBySlug(psusData, PSEO_LIMITS.psuGpuCpu.psus)
+      .filter((x) => x.slug !== psu.slug && (x.wattage ?? x.watts) != null && (x.wattage ?? x.watts) - recommendedDemand >= 100)
+      .map((x) => {
+        const w = x.wattage ?? x.watts;
+        return {
+          item: x, margin: w - recommendedDemand, name: hwName(x, 'psu'),
+          detail: {
+            href: `${langPrefix}/${x.slug}-vs-${gpu.slug}-vs-${cpu.slug}/`,
+            es: `${w} W frente a demanda recomendada de ${recommendedDemand} W · margen +${w - recommendedDemand} W`,
+            en: `${w}W vs ${recommendedDemand}W recommended demand · headroom +${w - recommendedDemand}W`,
+          },
+        };
+      })
+      .sort((a, b) => a.margin - b.margin)
+      .slice(0, 3)
+  : [];
+const amazonStore = lang === 'en' ? STORES.AMAZON_US : STORES.AMAZON_ES;
+
 const canonicalURL = new URL(Astro.url.pathname, 'https://www.lidunax.com');
 
 const schemas = [
@@ -421,6 +446,33 @@ const schemas = [
           </ul>
         </div>
       </section>
+
+      {(altPsus.length > 0) && (
+        <section class="mb-16" aria-label={lang === 'en' ? 'Alternatives that fit' : 'Alternativas que sí encajan'}>
+          <h2 class="text-2xl font-bold font-orbitron mb-3">
+            {status === 'rojo' ? (lang === 'en' ? 'PSUs that CAN handle this build' : 'Fuentes que SÍ aguantan esta combinación') : (lang === 'en' ? 'Want more headroom? Alternatives that fit comfortably' : '¿Quieres más margen? Alternativas que encajan cómodas')}
+          </h2>
+          <p class="text-slate-400 text-sm mb-6 max-w-3xl">
+            {lang === 'en' ? 'Same Lidunax method: at least 100W above recommended demand. Affiliate links: if you buy through them, Lidunax may earn a commission at no extra cost to you.' : 'Mismo método Lidunax: al menos 100 W sobre la demanda recomendada. Enlaces de afiliado: si compras a través de ellos, Lidunax puede ganar una comisión sin coste extra para ti.'}
+          </p>
+          <div class="bg-[#0a0a0c] border border-emerald-500/20 rounded-[20px] p-6 max-w-3xl">
+            <h3 class="font-orbitron text-sm tracking-widest text-emerald-400 mb-4 uppercase">
+              {lang === 'en' ? `PSUs for ${gpuName} + ${cpuName}` : `Fuentes para ${gpuName} + ${cpuName}`}
+            </h3>
+            <ul class="space-y-4">
+              {altPsus.map(({ item, margin: m, name, detail }) => (
+                <li class="border-b border-white/5 pb-4 last:border-0 last:pb-0">
+                  <a href={detail.href} class="font-bold text-white hover:text-[#00ffff] transition-colors">{name}</a>
+                  <span class="block text-sm text-slate-400 mt-1">{lang === 'en' ? detail.en : detail.es}</span>
+                  <a href={getAffiliateUrl(amazonStore, name)} target="_blank" rel="nofollow sponsored noopener noreferrer" data-affiliate-placement="pseo-alternatives" class="inline-block mt-2 text-sm font-bold text-amber-400 hover:text-amber-300">
+                    {lang === 'en' ? 'Check price on Amazon ↗' : 'Ver precio en Amazon ↗'}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
 
       <!-- CTA final de afiliación: segunda oportunidad tras leer el análisis -->
       <section class="max-w-3xl mx-auto mb-16" aria-label={lang === 'en' ? 'Check price and availability' : 'Consultar precio y disponibilidad'}>
