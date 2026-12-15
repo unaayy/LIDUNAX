@@ -105,7 +105,7 @@ const statement = !hasData
 const statementWords = statement.split(' ');
 
 // SEO: title/description por intención de búsqueda + JSON-LD
-const { title: seoTitle, description: seoDescription } = buildMeta('psuGpuCpu', lang, { psu: psuName, gpu: gpuName, cpu: cpuName });
+const { title: seoTitle, description: seoDescription } = buildMeta('psuGpuCpu', lang, { psu: psuName, gpu: gpuName, cpu: cpuName, margin, demand: recommendedDemand });
 
 // Alternativas que SÍ encajan (rojo/amarillo): fuentes del rango generado con
 // al menos 100W sobre la demanda recomendada (mismo método Lidunax).

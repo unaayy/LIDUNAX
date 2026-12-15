@@ -158,7 +158,7 @@ const faqAnswerRadiator = radiatorMargin == null
     ? `Sí, quedarían aproximadamente ${radiatorMargin}mm libres tras descontar el hueco que ocupan los ventiladores frontales (25mm), suficiente para un radiador AIO en la mayoría de los casos.`
     : `No es recomendable. Una vez descontado el espacio de los ventiladores frontales (25mm), el margen real es insuficiente (${radiatorMargin}mm), por lo que un radiador AIO frontal probablemente no encaje junto a esta gráfica.`);
 
-const { title: seoTitle, description: seoDescription } = buildMeta('caseGpu', lang, { gpu: gpuFullName, case: caseFullName });
+const { title: seoTitle, description: seoDescription } = buildMeta('caseGpu', lang, { gpu: gpuFullName, case: caseFullName, margin });
 
 const faqSchema = {
   '@context': 'https://schema.org',

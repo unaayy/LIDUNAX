@@ -44,44 +44,89 @@ interface MetaNames {
   gpu?: string;
   case?: string;
   psu?: string;
+  /** Margen exacto del veredicto (mm en caja+GPU, W en disipador/fuente). Null = sin datos verificados. */
+  margin?: number | null;
+  /** Demanda recomendada en W (solo fuente+GPU+CPU, método Lidunax). */
+  demand?: number | null;
 }
 
-/** Title + description por plantilla, orientados a la intención de búsqueda. */
+/** Title + description por plantilla, orientados a la intención de búsqueda.
+ * Con veredicto verificado, el title lleva la respuesta y el margen exacto
+ * (CTR en GSC: quien busca «¿cabe X en Y?» ve el resultado antes de entrar);
+ * sin datos verificados se mantiene el title genérico (página noindex). */
 export function buildMeta(kind: TemplateKind, lang: Lang, n: MetaNames) {
   const en = lang === 'en';
+  const m = n.margin ?? null;
+  const signed = (v: number, unit: string) => `${v >= 0 ? '+' : ''}${v} ${unit}`;
 
   if (kind === 'cpuCooler') {
+    if (m == null) {
+      return en
+        ? {
+            title: `Is the ${n.cooler} enough for the ${n.cpu}? | Temps & Throttling Test`,
+            description: `Temperature check for the ${n.cpu} with the ${n.cooler}. We analyze thermal throttling, thermal headroom and socket compatibility.`,
+          }
+        : {
+            title: `¿Es suficiente el ${n.cooler} para el ${n.cpu}? | Test y Grados`,
+            description: `Comprobación de temperaturas para ${n.cpu} con ${n.cooler}. Analizamos si hay thermal throttling, margen térmico y compatibilidad de socket.`,
+          };
+    }
+    const ok = m >= 20, tight = m >= -15 && m < 20; // mismos umbrales que la plantilla
     return en
       ? {
-          title: `Is the ${n.cooler} enough for the ${n.cpu}? | Temps & Throttling Test`,
-          description: `Temperature check for the ${n.cpu} with the ${n.cooler}. We analyze thermal throttling, thermal headroom and socket compatibility.`,
+          title: `Is the ${n.cooler} enough for the ${n.cpu}? ${ok ? `Yes, est. headroom ${signed(m, 'W')}` : tight ? `Tight, est. headroom ${signed(m, 'W')}` : `No, short by ${Math.abs(m)} W (est.)`} | Lidunax`,
+          description: `${n.cpu} TDP vs ${n.cooler} estimated dissipation capacity: headroom ${signed(m, 'W')}. Socket compatibility, throttling risk and coolers that do handle this CPU before you buy.`,
         }
       : {
-          title: `¿Es suficiente el ${n.cooler} para el ${n.cpu}? | Test y Grados`,
-          description: `Comprobación de temperaturas para ${n.cpu} con ${n.cooler}. Analizamos si hay thermal throttling, margen térmico y compatibilidad de socket.`,
+          title: `¿Aguanta el ${n.cooler} al ${n.cpu}? ${ok ? `Sí, margen estimado ${signed(m, 'W')}` : tight ? `Justo, margen estimado ${signed(m, 'W')}` : `No, faltan ${Math.abs(m)} W (estimado)`} | Lidunax`,
+          description: `TDP del ${n.cpu} frente a la capacidad de disipación estimada del ${n.cooler}: margen ${signed(m, 'W')}. Compatibilidad de socket, riesgo de throttling y disipadores que sí aguantan esta CPU antes de comprar.`,
         };
   }
 
   if (kind === 'caseGpu') {
+    if (m == null) {
+      return en
+        ? {
+            title: `Does the ${n.gpu} fit in the ${n.case} case? | Exact Measurements`,
+            description: `Volumetric clearance check for the ${n.gpu} in the ${n.case}. Margin in millimeters for radiators, cables and airflow.`,
+          }
+        : {
+            title: `¿Cabe la ${n.gpu} en la caja ${n.case}? | Medidas exactas`,
+            description: `Comprobación de holgura volumétrica de ${n.gpu} en ${n.case}. Margen en milímetros para radiadores, cables y flujo de aire.`,
+          };
+    }
+    const ok = m > 15, tight = m >= 0 && m <= 15;
     return en
       ? {
-          title: `Does the ${n.gpu} fit in the ${n.case} case? | Exact Measurements`,
-          description: `Volumetric clearance check for the ${n.gpu} in the ${n.case}. Margin in millimeters for radiators, cables and airflow.`,
+          title: `Does the ${n.gpu} fit in the ${n.case}? ${ok ? `Yes, ${signed(m, 'mm')} clearance` : tight ? `Tight fit, only ${signed(m, 'mm')}` : `No, ${Math.abs(m)} mm too long`} | Lidunax`,
+          description: `Exact clearance of the ${n.gpu} in the ${n.case}: ${signed(m, 'mm')} margin with verified manufacturer measurements. ${ok ? 'Room for cables and airflow; check the price before you buy.' : 'See cases and GPUs that do fit before you buy.'}`,
         }
       : {
-          title: `¿Cabe la ${n.gpu} en la caja ${n.case}? | Medidas exactas`,
-          description: `Comprobación de holgura volumétrica de ${n.gpu} en ${n.case}. Margen en milímetros para radiadores, cables y flujo de aire.`,
+          title: `¿Cabe la ${n.gpu} en la ${n.case}? ${ok ? `Sí, margen ${signed(m, 'mm')}` : tight ? `Ajustado, solo ${signed(m, 'mm')}` : `No, sobran ${Math.abs(m)} mm`} | Lidunax`,
+          description: `Holgura exacta de la ${n.gpu} en la caja ${n.case}: margen ${signed(m, 'mm')} con medidas verificadas del fabricante. ${ok ? 'Espacio para cables y flujo de aire; consulta el precio antes de comprar.' : 'Mira cajas y gráficas que sí encajan antes de comprar.'}`,
         };
   }
 
+  if (m == null || n.demand == null) {
+    return en
+      ? {
+          title: `Is the ${n.psu} enough for ${n.cpu} + ${n.gpu}? | Real Power Draw`,
+          description: `Power supply analysis for the ${n.cpu} and ${n.gpu} with the ${n.psu}. Power headroom, peak draw in watts and connectors.`,
+        }
+      : {
+          title: `¿Suficiente con ${n.psu} para ${n.cpu} + ${n.gpu}? | Consumo real`,
+          description: `Análisis de suministro eléctrico para ${n.cpu} y ${n.gpu} con ${n.psu}. Margen de potencia, consumo pico en vatios y conectores.`,
+        };
+  }
+  const ok = m >= 100, tight = m >= 0 && m < 100;
   return en
     ? {
-        title: `Is the ${n.psu} enough for ${n.cpu} + ${n.gpu}? | Real Power Draw`,
-        description: `Power supply analysis for the ${n.cpu} and ${n.gpu} with the ${n.psu}. Power headroom, peak draw in watts and connectors.`,
+        title: `Is the ${n.psu} enough for ${n.cpu} + ${n.gpu}? ${ok ? `Yes, ${signed(m, 'W')} headroom` : tight ? `At the limit, ${signed(m, 'W')}` : `No, short by ${Math.abs(m)} W`} | Lidunax`,
+        description: `Recommended demand ${n.demand} W (Lidunax method) for ${n.cpu} + ${n.gpu} vs the ${n.psu}: headroom ${signed(m, 'W')}. ${ok ? 'Check the price before you buy.' : 'See power supplies that do handle this build before you buy.'}`,
       }
     : {
-        title: `¿Suficiente con ${n.psu} para ${n.cpu} + ${n.gpu}? | Consumo real`,
-        description: `Análisis de suministro eléctrico para ${n.cpu} y ${n.gpu} con ${n.psu}. Margen de potencia, consumo pico en vatios y conectores.`,
+        title: `¿Suficiente la ${n.psu} para ${n.cpu} + ${n.gpu}? ${ok ? `Sí, margen ${signed(m, 'W')}` : tight ? `Al límite, ${signed(m, 'W')}` : `No, faltan ${Math.abs(m)} W`} | Lidunax`,
+        description: `Demanda recomendada de ${n.demand} W (método Lidunax) para ${n.cpu} + ${n.gpu} frente a la ${n.psu}: margen ${signed(m, 'W')}. ${ok ? 'Consulta el precio antes de comprar.' : 'Mira fuentes que sí aguantan esta combinación antes de comprar.'}`,
       };
 }
 
