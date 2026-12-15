@@ -57,3 +57,5 @@ pages.dev redirigen 301 a www salvo `/ads.txt`).
 5. Difusión: 2 vídeos/día (build rápida + error típico) a páginas concretas,
    animación continua legible y gancho en 1-2 s; menciones legítimas en
    comunidades PC, sin spam.
+
+<!-- QA produccion obligatorio tras cada despliegue (2026-12-15): entrar en la web en vivo, comprobar estilos y assets 200, purgar cache Cloudflare. -->
