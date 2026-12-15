@@ -10,6 +10,7 @@
 import Footer from '../components/Footer.astro';
 import SeoHead from '../components/SeoHead.astro';
 import PopularCombinations from '../components/PopularCombinations.astro';
+import GuideAffiliate from '../components/GuideAffiliate.astro';
 import '../styles/global.css';
 import { getLangFromUrl, useTranslations } from '../i18n/utils';
 import { PSEO_LIMITS, uniqueBySlug } from '../config/pseo';
@@ -51,6 +52,14 @@ const title = isEn
 const description = isEn
   ? `Verified TDP for ${gpus.length} popular graphics cards and the estimated PSU demand with a Ryzen 7 9800X3D (120 W), using the same method as our checker. Open the exact PSU + GPU + CPU combination before buying.`
   : `TDP verificado de ${gpus.length} tarjetas gráficas populares y la demanda de fuente estimada con un Ryzen 7 9800X3D (120 W), con el mismo método de nuestro comprobador. Abre la combinación exacta fuente + GPU + CPU antes de comprar.`;
+
+const affiliatePsus = [750, 850, 1000]
+  .map((w) => psus.find((p) => p.wattage === w))
+  .filter(Boolean);
+const affiliateItems = affiliatePsus.map((p) => ({
+  name: hwName(p, 'psu'),
+  detail: isEn ? `${p.wattage} W — compare it with the estimated demand for your GPU in the table above.` : `${p.wattage} W — compárala con la demanda estimada de tu gráfica en la tabla de arriba.`,
+}));
 
 const faqs = isEn
   ? [
@@ -194,6 +203,8 @@ const schemas = [
             {isEn ? 'what GPU fits in my case?' : '¿qué gráfica cabe en mi caja?'}
           </a>
         </p>
+
+        <GuideAffiliate lang={lang} placement="guide-psu" title={isEn ? 'Power supplies by wattage in this guide' : 'Fuentes por potencia de esta guía'} intro={isEn ? 'Pick the wattage your table row needs, with headroom. The GPU manufacturer recommendation prevails over our estimate.' : 'Elige la potencia que pide tu fila de la tabla, con margen. La recomendación del fabricante de la gráfica prevalece sobre nuestra estimación.'} items={affiliateItems} />
 
         <section class="mt-14 space-y-6">
           {faqs.map((f) => (

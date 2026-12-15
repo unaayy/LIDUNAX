@@ -7,6 +7,8 @@
 import Footer from '../components/Footer.astro';
 import SeoHead from '../components/SeoHead.astro';
 import PopularCombinations from '../components/PopularCombinations.astro';
+import GuideAffiliate from '../components/GuideAffiliate.astro';
+import { hwName } from '../utils/seo';
 import '../styles/global.css';
 import { getLangFromUrl, useTranslations } from '../i18n/utils';
 import { PSEO_LIMITS, uniqueBySlug } from '../config/pseo';
@@ -33,6 +35,11 @@ const title = isEn
 const description = isEn
   ? `Verified maximum GPU length for ${cases.length} popular PC cases, with the exact margin against an RTX 5070 Ti (303 mm), RX 9070 XT (320 mm) and RTX 5090 (358 mm). Check your exact combination before buying.`
   : `Longitud máxima de GPU verificada de ${cases.length} cajas de PC populares, con el margen exacto frente a una RTX 5070 Ti (303 mm), RX 9070 XT (320 mm) y RTX 5090 (358 mm). Comprueba tu combinación exacta antes de comprar.`;
+
+const affiliateItems = refs.map((g) => ({
+  name: hwName(g, 'gpu'),
+  detail: isEn ? `${g.lengthMM} mm long — check your margin in the table above before buying.` : `${g.lengthMM} mm de largo — comprueba tu margen en la tabla de arriba antes de comprar.`,
+}));
 
 const faqs = isEn
   ? [
@@ -165,6 +172,8 @@ const schemas = [
             {isEn ? 'GPU + case compatibility checker' : 'comprobador de compatibilidad gráfica + caja'}
           </a>.
         </p>
+
+        <GuideAffiliate lang={lang} placement="guide-gpu-case" title={isEn ? 'The reference GPUs in this guide' : 'Las gráficas de referencia de esta guía'} intro={isEn ? 'These are the exact models measured in the table. Only buy once your case margin above is positive.' : 'Son los modelos exactos medidos en la tabla. Compra solo cuando el margen de tu caja arriba sea positivo.'} items={affiliateItems} />
 
         <section class="mt-14 space-y-6">
           {faqs.map((f) => (

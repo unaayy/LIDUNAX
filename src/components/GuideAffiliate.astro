@@ -1,0 +1,33 @@
+---
+/**
+ * CTA de afiliación para guías: solo piezas ya verificadas en la propia
+ * guía (medida/TDP en la tabla). Sin precios inventados: botón a búsqueda
+ * exacta en Amazon con tag, rel sponsored y divulgación visible.
+ */
+import { getAffiliateUrl, STORES } from '../config/stores.js';
+interface Item { name: string; detail: string; query?: string }
+interface Props { lang: string; placement: string; title: string; intro: string; items: Item[] }
+const { lang, placement, title, intro, items } = Astro.props as Props;
+const isEn = lang === 'en';
+const store = isEn ? STORES.AMAZON_US : STORES.AMAZON_ES;
+---
+<section class="mt-14">
+  <h2 class="text-xl font-bold">{title}</h2>
+  <p class="text-slate-400 mt-2 leading-relaxed">{intro}</p>
+  <div class="grid sm:grid-cols-3 gap-4 mt-5">
+    {items.map((item) => (
+      <div class="bg-white/5 border border-white/10 rounded-2xl p-4 flex flex-col gap-2">
+        <p class="font-semibold leading-snug">{item.name}</p>
+        <p class="text-sm text-slate-400">{item.detail}</p>
+        <a href={getAffiliateUrl(store, item.query ?? item.name)} target="_blank" rel="nofollow sponsored noopener noreferrer" data-affiliate-placement={placement} data-affiliate-query={item.query ?? item.name} class="mt-auto inline-block text-center bg-amber-400 text-black font-bold rounded-xl px-4 py-2.5 hover:bg-amber-300">
+          {isEn ? 'Check price on Amazon' : 'Ver precio en Amazon'}
+        </a>
+      </div>
+    ))}
+  </div>
+  <p class="text-xs text-slate-500 mt-3">
+    {isEn
+      ? 'Affiliate links: if you buy through them, Lidunax may earn a commission at no extra cost to you. Prices and stock are shown on Amazon, not here.'
+      : 'Enlaces de afiliado: si compras a través de ellos, Lidunax puede ganar una comisión sin coste extra para ti. El precio y el stock se ven en Amazon, no aquí.'}
+  </p>
+</section>

@@ -8,6 +8,8 @@
 import Footer from '../components/Footer.astro';
 import SeoHead from '../components/SeoHead.astro';
 import PopularCombinations from '../components/PopularCombinations.astro';
+import GuideAffiliate from '../components/GuideAffiliate.astro';
+import { hwName } from '../utils/seo';
 import '../styles/global.css';
 import { getLangFromUrl, useTranslations } from '../i18n/utils';
 import { PSEO_LIMITS, uniqueBySlug } from '../config/pseo';
@@ -38,6 +40,11 @@ const title = isEn
 const description = isEn
   ? `Verified maximum CPU cooler height for ${cases.length} popular PC cases, with the exact margin against a Peerless Assassin 120 SE (155 mm), Hyper 212 (158 mm) and NH-D15 (168 mm). Check before buying.`
   : `Altura máxima de disipador verificada de ${cases.length} cajas de PC populares, con el margen exacto frente a un Peerless Assassin 120 SE (155 mm), Hyper 212 (158 mm) y NH-D15 (168 mm). Comprueba antes de comprar.`;
+
+const affiliateItems = refs.map((c) => ({
+  name: hwName(c, 'cooler'),
+  detail: isEn ? `${c.heightMM} mm tall — check your margin in the table above before buying.` : `${c.heightMM} mm de alto — comprueba tu margen en la tabla de arriba antes de comprar.`,
+}));
 
 const faqs = isEn
   ? [
@@ -172,6 +179,8 @@ const schemas = [
             {isEn ? 'CPU + cooler compatibility checker' : 'comprobador de compatibilidad CPU + disipador'}
           </a>.
         </p>
+
+        <GuideAffiliate lang={lang} placement="guide-cooler-case" title={isEn ? 'The reference coolers in this guide' : 'Los disipadores de referencia de esta guía'} intro={isEn ? 'These are the exact models measured in the table. Only buy once your case margin above is positive.' : 'Son los modelos exactos medidos en la tabla. Compra solo cuando el margen de tu caja arriba sea positivo.'} items={affiliateItems} />
 
         <section class="mt-14 space-y-6">
           {faqs.map((f) => (
