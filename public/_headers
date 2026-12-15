@@ -1,0 +1,9 @@
+# HTML: nunca servir una versión cacheada que apunte a assets con hash
+# de un despliegue anterior (rompió los estilos el 2026-12-15: el HTML
+# cacheado pedía un global.<hash>.css ya inexistente -> 404 -> web sin CSS).
+/*
+  Cache-Control: public, max-age=0, must-revalidate
+
+# Assets con hash en el nombre: inmutables, caché larga.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
