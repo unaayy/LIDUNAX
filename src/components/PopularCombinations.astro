@@ -48,6 +48,18 @@ const groups = getPopularGroups(lang, Astro.url.pathname).sort(
           ? 'Guide: max CPU cooler height by popular case.'
           : 'Guía: altura máxima de disipador por caja popular.'}
       </a>
+      {' '}
+      <a href={`${isEn ? '/en' : ''}/rtx-5070-ti-que-caja-y-fuente-necesita`} class="text-[#00ffff] hover:underline">
+        {isEn ? 'RTX 5070 Ti: case + PSU.' : 'RTX 5070 Ti: caja + fuente.'}
+      </a>
+      {' '}
+      <a href={`${isEn ? '/en' : ''}/rx-9070-xt-que-caja-y-fuente-necesita`} class="text-[#00ffff] hover:underline">
+        {isEn ? 'RX 9070 XT: case + PSU.' : 'RX 9070 XT: caja + fuente.'}
+      </a>
+      {' '}
+      <a href={`${isEn ? '/en' : ''}/rtx-5090-que-caja-y-fuente-necesita`} class="text-[#00ffff] hover:underline">
+        {isEn ? 'RTX 5090: case + PSU.' : 'RTX 5090: caja + fuente.'}
+      </a>
     </p>
 
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">

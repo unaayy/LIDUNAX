@@ -1,0 +1,220 @@
+---
+/**
+ * Hub de compra por GPU popular: cajas verificadas donde el modelo exacto
+ * cabe (margen exacto, enlace a la comprobación), cajas donde NO cabe y
+ * demanda de fuente estimada con el método del comprobador. Solo datos
+ * verificados del dataset; sin precios inventados.
+ */
+import Footer from './Footer.astro';
+import SeoHead from './SeoHead.astro';
+import PopularCombinations from './PopularCombinations.astro';
+import GuideAffiliate from './GuideAffiliate.astro';
+import { hwName } from '../utils/seo';
+import '../styles/global.css';
+import { getLangFromUrl, useTranslations } from '../i18n/utils';
+import { PSEO_LIMITS, uniqueBySlug } from '../config/pseo';
+import casesData from '../data/cases.json';
+import gpusData from '../data/gpus.json';
+import psusData from '../data/psus.json';
+import cpusData from '../data/cpus.json';
+
+interface Props { gpuSlug: string; chip: string; placement: string }
+const { gpuSlug, chip, placement } = Astro.props as Props;
+
+const lang = getLangFromUrl(Astro.url);
+const isEn = lang === 'en';
+const t = useTranslations(lang);
+const langPrefix = isEn ? '/en' : '';
+
+// Primera ficha del slug = el chipset del hub (las fichas curadas van primero)
+const gpu = (gpusData as any[]).find((g) => g.slug === gpuSlug);
+const gpuName = hwName(gpu, 'gpu');
+const cpu = (cpusData as any[]).find((c) => c.slug === 'amd-ryzen-7-9800x3d');
+const demand = Math.ceil((gpu.tdp + cpu.tdp + 80) * 1.25);
+
+const cases = uniqueBySlug(casesData as any[], PSEO_LIMITS.caseGpu.cases)
+  .filter((c) => c.maxGpuLengthMM != null)
+  .map((c) => ({ ...c, margin: c.maxGpuLengthMM - gpu.lengthMM }))
+  .sort((a, b) => a.margin - b.margin);
+const fits = cases.filter((c) => c.margin >= 20);
+const tight = cases.filter((c) => c.margin >= 0 && c.margin < 20);
+const noFit = cases.filter((c) => c.margin < 0);
+
+// Fuentes del rango generado con margen cómodo (>=100 W sobre la demanda)
+const psus = uniqueBySlug(psusData as any[], PSEO_LIMITS.psuGpuCpu.psus)
+  .filter((p) => p.wattage != null)
+  .sort((a, b) => a.wattage - b.wattage);
+const comfyPsus = psus.filter((p) => p.wattage - demand >= 100).slice(0, 3);
+const psuCheck = comfyPsus[0] ?? psus[psus.length - 1];
+
+const title = isEn
+  ? `${chip}: what case and PSU do you need? (${gpu.lengthMM} mm, ${gpu.tdp} W) | LIDUNAX`
+  : `${chip}: qué caja y qué fuente necesitas (${gpu.lengthMM} mm, ${gpu.tdp} W) | LIDUNAX`;
+const description = isEn
+  ? `The ${gpuName} is ${gpu.lengthMM} mm long and draws ${gpu.tdp} W. ${fits.length} verified popular cases fit it with 20+ mm to spare, ${noFit.length} do not fit it at all, and estimated PSU demand next to a Ryzen 7 9800X3D is ${demand} W. Exact margins before you buy.`
+  : `La ${gpuName} mide ${gpu.lengthMM} mm y consume ${gpu.tdp} W. ${fits.length} cajas populares verificadas la alojan con 20 mm o más de margen, ${noFit.length} no la alojan, y la demanda estimada de fuente junto a un Ryzen 7 9800X3D es de ${demand} W. Márgenes exactos antes de comprar.`;
+
+const affiliateItems = [
+  {
+    name: gpuName,
+    detail: isEn
+      ? `${gpu.lengthMM} mm · ${gpu.tdp} W — the exact model measured on this page.`
+      : `${gpu.lengthMM} mm · ${gpu.tdp} W — el modelo exacto medido en esta página.`,
+  },
+  ...(fits[0]
+    ? [{
+        name: hwName(fits[0], 'case'),
+        detail: isEn
+          ? `Fits with +${fits[0].margin} mm to spare (max GPU ${fits[0].maxGpuLengthMM} mm).`
+          : `Cabe con +${fits[0].margin} mm de margen (GPU máx. ${fits[0].maxGpuLengthMM} mm).`,
+      }]
+    : []),
+  {
+    name: psuCheck.model,
+    detail: isEn
+      ? `${psuCheck.wattage} W vs ${demand} W estimated demand with a 9800X3D. Manufacturer recommendation prevails.`
+      : `${psuCheck.wattage} W frente a ${demand} W de demanda estimada con un 9800X3D. Manda la recomendación del fabricante.`,
+  },
+];
+
+const faqs = isEn
+  ? [
+      { q: `What case do I need for a ${chip}?`, a: `For the exact ${gpuName} (${gpu.lengthMM} mm), any case whose manufacturer-declared maximum GPU length leaves a positive margin works; 20 mm or more is comfortable and under 5 mm is risky, especially with a front radiator. The tables above list verified popular cases with the exact margin for this model — other ${chip} partner models differ in length, so check your exact model.` },
+      { q: `What PSU wattage does a ${chip} need?`, a: `This model draws ${gpu.tdp} W. With a Ryzen 7 9800X3D (120 W) our checker estimates ${demand} W of demand ((GPU + CPU + 80 W) × 1.25 for transient spikes). It is a Lidunax estimate: the wattage recommended by the GPU manufacturer always prevails.` },
+      { q: `Why do some cases not appear?`, a: 'We only publish manufacturer-verified maximum GPU lengths. Cases without a verified figure are left out instead of guessing.' },
+    ]
+  : [
+      { q: `¿Qué caja necesito para una ${chip}?`, a: `Para la ${gpuName} exacta (${gpu.lengthMM} mm) sirve cualquier caja cuya longitud máxima de GPU declarada por el fabricante deje margen positivo; 20 mm o más es cómodo y menos de 5 mm es arriesgado, sobre todo con radiador frontal. Las tablas de arriba listan cajas populares verificadas con el margen exacto para este modelo: otros modelos ${chip} de otros ensambladores difieren en longitud, comprueba tu modelo exacto.` },
+      { q: `¿Qué fuente necesita una ${chip}?`, a: `Este modelo consume ${gpu.tdp} W. Con un Ryzen 7 9800X3D (120 W) nuestro comprobador estima una demanda de ${demand} W ((GPU + CPU + 80 W) × 1,25 por picos transitorios). Es una estimación de Lidunax: la potencia recomendada por el fabricante de la gráfica siempre prevalece.` },
+      { q: '¿Por qué no aparecen algunas cajas?', a: 'Solo publicamos longitudes máximas de GPU verificadas del fabricante. Las cajas sin cifra verificada quedan fuera en vez de inventar un número.' },
+    ];
+
+const schemas = [
+  { '@context': 'https://schema.org', '@type': 'TechArticle', headline: title, description, inLanguage: isEn ? 'en' : 'es', author: { '@type': 'Organization', name: 'LIDUNAX' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+];
+---
+
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <SeoHead title={title} description={description} lang={lang} schemas={schemas} />
+    <link rel="icon" type="image/png" href="/logo2.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  </head>
+  <body class="bg-[#050507] text-white min-h-screen relative overflow-x-hidden flex flex-col justify-between selection:bg-[#00ffff] selection:text-black">
+    <div class="page relative z-10 flex flex-col min-h-screen justify-between">
+      <header class="sticky top-0 z-50 bg-[#050507]/60 backdrop-blur-xl border-b border-white/5">
+        <div class="max-w-[1200px] mx-auto px-6 h-16 flex items-center justify-between">
+          <a href={langPrefix || '/'} class="brand flex items-center gap-3">
+            <img src="/logoancho.webp" decoding="async" alt="LDX" width="160" height="32" class="h-8 sm:h-10 w-auto object-contain" />
+            <span class="font-orbitron text-[1.05rem] font-bold tracking-[0.18em] text-white">LIDUNAX</span>
+          </a>
+          <nav class="flex gap-8 text-sm text-slate-400" aria-label="Principal">
+            <a href={langPrefix || '/'} class="hover:text-white transition-colors">{t('nav.home')}</a>
+            <a href={`${langPrefix}/gpu-caja`} class="hover:text-white transition-colors">GPU + {isEn ? 'Case' : 'Caja'}</a>
+            <a href={`${langPrefix}/faq`} class="hover:text-white transition-colors">{t('nav.faq')}</a>
+          </nav>
+        </div>
+      </header>
+
+      <main class="main w-full max-w-5xl mx-auto px-4 pt-16 pb-24">
+        <h1 class="text-3xl sm:text-4xl font-bold tracking-wide uppercase leading-tight">
+          {isEn ? `${chip}: what case and PSU do you need?` : `${chip}: qué caja y qué fuente necesitas`}
+        </h1>
+        <p class="text-slate-400 mt-4 max-w-3xl leading-relaxed">
+          {isEn
+            ? `Reference model: ${gpuName}, ${gpu.lengthMM} mm long and ${gpu.tdp} W. Other ${chip} partner models differ in length and power, so treat this as the exact-model check and verify yours in the checker. Margins below use manufacturer-declared maximum GPU lengths; a front radiator subtracts further space.`
+            : `Modelo de referencia: ${gpuName}, ${gpu.lengthMM} mm de largo y ${gpu.tdp} W. Otros modelos ${chip} de otros ensambladores difieren en longitud y consumo: esto es la comprobación del modelo exacto, verifica el tuyo en el comprobador. Los márgenes usan la longitud máxima de GPU declarada por el fabricante; un radiador frontal resta espacio adicional.`}
+        </p>
+
+        <div class="grid sm:grid-cols-3 gap-4 mt-8">
+          <div class="bg-white/5 border border-white/10 rounded-2xl p-4">
+            <p class="text-2xl font-bold text-emerald-400">{fits.length}</p>
+            <p class="text-sm text-slate-400">{isEn ? 'verified cases fit with 20+ mm spare' : 'cajas verificadas caben con 20+ mm de margen'}</p>
+          </div>
+          <div class="bg-white/5 border border-white/10 rounded-2xl p-4">
+            <p class="text-2xl font-bold text-red-400">{noFit.length}</p>
+            <p class="text-sm text-slate-400">{isEn ? 'verified cases do NOT fit this model' : 'cajas verificadas NO alojan este modelo'}</p>
+          </div>
+          <div class="bg-white/5 border border-white/10 rounded-2xl p-4">
+            <p class="text-2xl font-bold text-amber-400">{demand} W</p>
+            <p class="text-sm text-slate-400">{isEn ? 'estimated PSU demand with a 9800X3D' : 'demanda estimada de fuente con un 9800X3D'}</p>
+          </div>
+        </div>
+
+        {[
+          { rows: fits, color: 'text-emerald-400 hover:text-emerald-300', h: isEn ? `Cases where it fits comfortably (+20 mm or more)` : 'Cajas donde cabe con margen (+20 mm o más)' },
+          { rows: tight, color: 'text-amber-400 hover:text-amber-300', h: isEn ? 'Tight fits (0 to +19 mm): front radiator can break it' : 'Cabe justo (0 a +19 mm): un radiador frontal puede romperlo' },
+          { rows: noFit, color: 'text-red-400 hover:text-red-300', h: isEn ? 'Cases where it does NOT fit' : 'Cajas donde NO cabe' },
+        ].filter((s) => s.rows.length > 0).map((section) => (
+          <section class="mt-12">
+            <h2 class="text-xl font-bold">{section.h}</h2>
+            <div class="overflow-x-auto mt-4 border border-white/10 rounded-2xl">
+              <table class="w-full text-sm">
+                <thead>
+                  <tr class="bg-white/5 text-left">
+                    <th class="px-4 py-3">{isEn ? 'Case' : 'Caja'}</th>
+                    <th class="px-4 py-3">{isEn ? 'Max GPU' : 'GPU máx.'}</th>
+                    <th class="px-4 py-3">{isEn ? 'Margin vs this model' : 'Margen frente a este modelo'}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {section.rows.map((c) => (
+                    <tr class="border-t border-white/5">
+                      <td class="px-4 py-3 font-medium">{hwName(c, 'case')}</td>
+                      <td class="px-4 py-3">{c.maxGpuLengthMM} mm</td>
+                      <td class="px-4 py-3">
+                        <a href={`${langPrefix}/${c.slug}-vs-${gpu.slug}`} class={section.color} title={isEn ? `${hwName(c, 'case')} vs ${gpuName}: full check` : `${hwName(c, 'case')} vs ${gpuName}: comprobación completa`}>
+                          {c.margin >= 0 ? `+${c.margin}` : c.margin} mm
+                        </a>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        ))}
+
+        <section class="mt-12">
+          <h2 class="text-xl font-bold">{isEn ? 'PSU: estimated demand and comfortable options' : 'Fuente: demanda estimada y opciones con margen'}</h2>
+          <p class="text-slate-400 mt-2 leading-relaxed">
+            {isEn
+              ? `With a Ryzen 7 9800X3D (120 W), estimated demand is ${demand} W ((GPU ${gpu.tdp} W + CPU 120 W + 80 W) × 1.25). Lidunax estimate only — the GPU manufacturer's recommended wattage prevails.`
+              : `Con un Ryzen 7 9800X3D (120 W), la demanda estimada es de ${demand} W ((GPU ${gpu.tdp} W + CPU 120 W + 80 W) × 1,25). Estimación de Lidunax: prevalece la potencia recomendada por el fabricante de la gráfica.`}
+          </p>
+          <ul class="mt-4 space-y-2 text-sm">
+            {(comfyPsus.length ? comfyPsus : [psuCheck]).map((p) => (
+              <li class="flex items-start gap-2">
+                <span class="text-slate-600" aria-hidden="true">↳</span>
+                <a href={`${langPrefix}/${p.slug}-vs-${gpu.slug}-vs-${cpu.slug}`} class="text-slate-300 hover:text-[#00ffff] transition-colors">
+                  {p.model} ({p.wattage} W, {p.wattage - demand >= 0 ? `+${p.wattage - demand}` : p.wattage - demand} W {isEn ? 'over estimated demand' : 'sobre la demanda estimada'}) — {isEn ? 'full PSU + GPU + CPU check' : 'comprobación completa fuente + GPU + CPU'}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <GuideAffiliate lang={lang} placement={placement} title={isEn ? 'Buy the exact pieces checked here' : 'Compra las piezas exactas comprobadas aquí'} intro={isEn ? 'Only buy once your case margin above is positive and your PSU covers the estimated demand.' : 'Compra solo cuando el margen de tu caja arriba sea positivo y tu fuente cubra la demanda estimada.'} items={affiliateItems} />
+
+        <section class="mt-14 space-y-6">
+          {faqs.map((f) => (
+            <div>
+              <h2 class="text-lg font-semibold">{f.q}</h2>
+              <p class="text-slate-400 mt-1 leading-relaxed">{f.a}</p>
+            </div>
+          ))}
+        </section>
+
+        <div class="mt-14">
+          <PopularCombinations lang={lang} focus="case-gpu" />
+        </div>
+      </main>
+      <Footer />
+    </div>
+  </body>
+</html>
