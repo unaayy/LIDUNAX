@@ -45,6 +45,9 @@ const psus = uniqueBySlug(psusData as any[], PSEO_LIMITS.psuGpuCpu.psus)
   .filter((p) => p.wattage != null)
   .sort((a, b) => a.wattage - b.wattage);
 const comfyPsus = psus.filter((p) => p.wattage - demand >= 100).slice(0, 3);
+// La comprobación fuente+GPU+CPU solo se genera para el rango psuGpuCpu;
+// fuera de él se enlaza al comprobador para no crear 404 internos.
+const psuCheckExists = uniqueBySlug(gpusData as any[], PSEO_LIMITS.psuGpuCpu.gpus).some((g) => g.slug === gpuSlug);
 const psuCheck = comfyPsus[0] ?? psus[psus.length - 1];
 
 const title = isEn
@@ -191,8 +194,8 @@ const schemas = [
             {(comfyPsus.length ? comfyPsus : [psuCheck]).map((p) => (
               <li class="flex items-start gap-2">
                 <span class="text-slate-600" aria-hidden="true">↳</span>
-                <a href={`${langPrefix}/${p.slug}-vs-${gpu.slug}-vs-${cpu.slug}`} class="text-slate-300 hover:text-[#00ffff] transition-colors">
-                  {p.model} ({p.wattage} W, {p.wattage - demand >= 0 ? `+${p.wattage - demand}` : p.wattage - demand} W {isEn ? 'over estimated demand' : 'sobre la demanda estimada'}) — {isEn ? 'full PSU + GPU + CPU check' : 'comprobación completa fuente + GPU + CPU'}
+                <a href={psuCheckExists ? `${langPrefix}/${p.slug}-vs-${gpu.slug}-vs-${cpu.slug}` : `${langPrefix}/fuente-psu`} class="text-slate-300 hover:text-[#00ffff] transition-colors">
+                  {p.model} ({p.wattage} W, {p.wattage - demand >= 0 ? `+${p.wattage - demand}` : p.wattage - demand} W {isEn ? 'over estimated demand' : 'sobre la demanda estimada'}) — {psuCheckExists ? (isEn ? 'full PSU + GPU + CPU check' : 'comprobación completa fuente + GPU + CPU') : (isEn ? 'check your exact combo in the PSU checker' : 'comprueba tu combinación exacta en el comprobador de fuente')}
                 </a>
               </li>
             ))}
