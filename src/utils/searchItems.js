@@ -71,3 +71,28 @@ export function searchItems(items = [], query = '', limit = 40) {
     .slice(0, limit)
     .map(({ it }) => it);
 }
+
+// Nombre visible sin marca duplicada: en cajas/fuentes el modelo ya trae
+// la marca («Corsair» + «Corsair 4000D Airflow» se veía dos veces en el
+// desplegable y en el input al elegir). En GPU la «marca» es el chipset
+// («GeForce RTX 5070 Ti» + «MSI SHADOW 3X OC») y se conserva: es el dato
+// que distingue dos gráficas con el mismo nombre comercial.
+export function displayParts(it) {
+  const brand = String(it?.brand || '').trim();
+  const model = String(it?.model || '').trim();
+  const generic = /gen[ée]r/i.test(brand);
+  if (!brand || generic) return { brand: '', model };
+  const nb = normalizeSearch(brand);
+  const nm = normalizeSearch(model);
+  if (nm === nb) return { brand, model: '' };
+  if (nm.startsWith(`${nb} `)) {
+    const words = brand.split(/\s+/).length;
+    return { brand, model: model.split(/\s+/).slice(words).join(' ') };
+  }
+  return { brand, model };
+}
+
+export function displayName(it) {
+  const { brand, model } = displayParts(it);
+  return `${brand} ${model}`.trim();
+}

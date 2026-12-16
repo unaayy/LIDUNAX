@@ -1,6 +1,6 @@
 // src/components/SearchInterfaceFullPc.jsx
 import React, { useId, useMemo, useRef, useState } from 'react';
-import { searchItems } from '../utils/searchItems.js';
+import { searchItems, displayParts, displayName } from '../utils/searchItems.js';
 
 const MAX_RESULTS = 40;
 const MAX_SUGGESTIONS = 8;
@@ -42,7 +42,7 @@ function CompactCombobox({ label, step, placeholder, items = [], selected, onSel
   const current = Math.min(active, Math.max(results.length - 1, 0));
 
   const choose = (item) => {
-    setQuery(`${item.brand && !item.brand.toLowerCase().includes('genér') ? item.brand + ' ' : ''}${item.model}`);
+    setQuery(displayName(item));
     setOpen(false);
     onSelect(item);
   };
@@ -126,13 +126,13 @@ function CompactCombobox({ label, step, placeholder, items = [], selected, onSel
                   onMouseEnter={() => setActive(i)}
                 >
                   <span className="truncate pr-4 flex-1">
-                    {it.brand && !it.brand.toLowerCase().includes('genér') && !it.brand.toLowerCase().includes('gener') && (
+                    {parts.brand && (
                       <span className={`font-orbitron font-bold tracking-wide mr-1 ${i === current ? 'text-[#00ffff]' : 'text-slate-300'}`}>
-                        {it.brand}
+                        {parts.brand}
                       </span>
                     )}
                     <span className={`font-sans font-light ${i === current ? 'text-white' : 'text-slate-400'}`}>
-                      {it.model}
+                      {parts.model}
                     </span>
                   </span>
                 </div>
