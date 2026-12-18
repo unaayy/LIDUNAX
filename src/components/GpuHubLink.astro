@@ -1,0 +1,26 @@
+---
+// Enlace contextual desde una comprobación pSEO al hub de compra de su
+// chipset (qué caja y fuente necesita), solo si ese hub existe.
+import { GPU_HUBS } from '../config/gpuHubs';
+interface Props { lang: 'es' | 'en'; brand?: string }
+const { lang, brand } = Astro.props as Props;
+const hub = brand ? GPU_HUBS[brand] : undefined;
+const isEn = lang === 'en';
+---
+{hub && (
+  <section class="mb-16" aria-label={isEn ? `${hub.chip} buying guide` : `Guía de compra ${hub.chip}`}>
+    <a href={`${isEn ? '/en' : ''}${hub.path}`} class="block bg-[#0a0a0c] border border-[#00ffff]/30 rounded-[20px] p-6 hover:border-[#00ffff]/70 transition-colors">
+      <span class="font-orbitron text-sm tracking-widest text-[#00ffff] uppercase block mb-2">
+        {isEn ? `${hub.chip} buying guide` : `Guía de compra ${hub.chip}`}
+      </span>
+      <span class="font-bold text-white text-lg block">
+        {isEn ? `${hub.chip}: what case and PSU do you need?` : `${hub.chip}: qué caja y qué fuente necesitas`}
+      </span>
+      <span class="text-slate-400 text-sm mt-1 block">
+        {isEn
+          ? 'Every verified popular case with the exact margin for this chip, the ones that do NOT fit, and the estimated PSU demand — before you buy.'
+          : 'Todas las cajas populares verificadas con el margen exacto para este chip, las que NO lo alojan y la demanda estimada de fuente, antes de comprar.'}
+      </span>
+    </a>
+  </section>
+)}
