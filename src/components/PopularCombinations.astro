@@ -26,105 +26,43 @@ const groups = getPopularGroups(lang, Astro.url.pathname).sort(
     <h2 id="popular-combos-title" class="text-2xl font-bold font-orbitron mb-2 uppercase tracking-wide">
       {isEn ? 'Most searched hardware combinations' : 'Combinaciones de hardware más buscadas'}
     </h2>
-    <p class="text-slate-400 text-sm mb-8 max-w-2xl">
+    <p class="text-slate-400 text-sm mb-5 max-w-2xl">
       {isEn
         ? 'Jump to the most requested compatibility, thermal and power analyses on LIDUNAX.'
         : 'Accede a los análisis de compatibilidad, temperaturas y consumo más solicitados en LIDUNAX.'}
-      {' '}
-      <a href={`${isEn ? '/en' : ''}/que-grafica-cabe-en-mi-caja`} class="text-[#00ffff] hover:underline">
-        {isEn
-          ? 'Guide: max GPU length by popular case.'
-          : 'Guía: longitud máxima de gráfica por caja popular.'}
-      </a>
-      {' '}
-      <a href={`${isEn ? '/en' : ''}/que-fuente-necesito-para-mi-grafica`} class="text-[#00ffff] hover:underline">
-        {isEn
-          ? 'Guide: PSU wattage by graphics card.'
-          : 'Guía: vatios de fuente por tarjeta gráfica.'}
-      </a>
-      {' '}
-      <a href={`${isEn ? '/en' : ''}/que-disipador-cabe-en-mi-caja`} class="text-[#00ffff] hover:underline">
-        {isEn
-          ? 'Guide: max CPU cooler height by popular case.'
-          : 'Guía: altura máxima de disipador por caja popular.'}
-      </a>
-      {' '}
-      <a href={`${isEn ? '/en' : ''}/rtx-5070-ti-que-caja-y-fuente-necesita`} class="text-[#00ffff] hover:underline">
-        {isEn ? 'RTX 5070 Ti: case + PSU.' : 'RTX 5070 Ti: caja + fuente.'}
-      </a>
-      {' '}
-      <a href={`${isEn ? '/en' : ''}/rx-9070-xt-que-caja-y-fuente-necesita`} class="text-[#00ffff] hover:underline">
-        {isEn ? 'RX 9070 XT: case + PSU.' : 'RX 9070 XT: caja + fuente.'}
-      </a>
-      {' '}
-      <a href={`${isEn ? '/en' : ''}/rtx-5090-que-caja-y-fuente-necesita`} class="text-[#00ffff] hover:underline">
-        {isEn ? 'RTX 5090: case + PSU.' : 'RTX 5090: caja + fuente.'}
-      </a>
-      {' '}
-      <a href={`${isEn ? '/en' : ''}/rtx-5080-que-caja-y-fuente-necesita`} class="text-[#00ffff] hover:underline">
-        {isEn ? 'RTX 5080: case + PSU.' : 'RTX 5080: caja + fuente.'}
-      </a>
-      {' '}
-      <a href={`${isEn ? '/en' : ''}/rtx-5070-que-caja-y-fuente-necesita`} class="text-[#00ffff] hover:underline">
-        {isEn ? 'RTX 5070: case + PSU.' : 'RTX 5070: caja + fuente.'}
-      </a>
-      {' '}
-      <a href={`${isEn ? '/en' : ''}/rx-9060-xt-que-caja-y-fuente-necesita`} class="text-[#00ffff] hover:underline">
-        {isEn ? 'RX 9060 XT: case + PSU.' : 'RX 9060 XT: caja + fuente.'}
-      </a>
-      {' '}
-      <a href={`${isEn ? '/en' : ''}/rtx-5060-ti-que-caja-y-fuente-necesita`} class="text-[#00ffff] hover:underline">
-        {isEn ? 'RTX 5060 Ti: case + PSU.' : 'RTX 5060 Ti: caja + fuente.'}
-      </a>
-      {' '}
-      <a href={`${isEn ? '/en' : ''}/rx-9070-que-caja-y-fuente-necesita`} class="text-[#00ffff] hover:underline">
-        {isEn ? 'RX 9070: case + PSU.' : 'RX 9070: caja + fuente.'}
-      </a>
-      {' '}
-      <a href={`${isEn ? '/en' : ''}/rtx-5060-que-caja-y-fuente-necesita`} class="text-[#00ffff] hover:underline">
-        {isEn ? 'RTX 5060: case + PSU.' : 'RTX 5060: caja + fuente.'}
-      </a>
-      {' '}
-      <a href={`${isEn ? '/en' : ''}/rtx-4060-que-caja-y-fuente-necesita`} class="text-[#00ffff] hover:underline">
-        {isEn ? 'RTX 4060: case + PSU.' : 'RTX 4060: caja + fuente.'}
-      </a>
-      {' '}
-      <a href={`${isEn ? '/en' : ''}/rtx-3060-que-caja-y-fuente-necesita`} class="text-[#00ffff] hover:underline">
-        {isEn ? 'RTX 3060: case + PSU.' : 'RTX 3060: caja + fuente.'}
-      </a>
-      {' '}
-      <a href={`${isEn ? '/en' : ''}/rx-7800-xt-que-caja-y-fuente-necesita`} class="text-[#00ffff] hover:underline">
-        {isEn ? 'RX 7800 XT: case + PSU.' : 'RX 7800 XT: caja + fuente.'}
-      </a>
-      {' '}
-      <a href={`${isEn ? '/en' : ''}/rtx-4070-super-que-caja-y-fuente-necesita`} class="text-[#00ffff] hover:underline">
-        {isEn ? 'RTX 4070 SUPER: case + PSU.' : 'RTX 4070 SUPER: caja + fuente.'}
-      </a>
-      {' '}
-      <a href={`${isEn ? '/en' : ''}/rx-7900-xtx-que-caja-y-fuente-necesita`} class="text-[#00ffff] hover:underline">
-        {isEn ? 'RX 7900 XTX: case + PSU.' : 'RX 7900 XTX: caja + fuente.'}
-      </a>
-      {' '}
-      <a href={`${isEn ? '/en' : ''}/rx-6600-que-caja-y-fuente-necesita`} class="text-[#00ffff] hover:underline">
-        {isEn ? 'RX 6600: case + PSU.' : 'RX 6600: caja + fuente.'}
-      </a>
-      {' '}
-      <a href={`${isEn ? '/en' : ''}/rx-7600-xt-que-caja-y-fuente-necesita`} class="text-[#00ffff] hover:underline">
-        {isEn ? 'RX 7600 XT: case + PSU.' : 'RX 7600 XT: caja + fuente.'}
-      </a>
-      {' '}
-      <a href={`${isEn ? '/en' : ''}/arc-b580-que-caja-y-fuente-necesita`} class="text-[#00ffff] hover:underline">
-        {isEn ? 'Arc B580: case + PSU.' : 'Arc B580: caja + fuente.'}
-      </a>
-      {' '}
-      <a href={`${isEn ? '/en' : ''}/rtx-3050-que-caja-y-fuente-necesita`} class="text-[#00ffff] hover:underline">
-        {isEn ? 'RTX 3050: case + PSU.' : 'RTX 3050: caja + fuente.'}
-      </a>
-      {' '}
-      <a href={`${isEn ? '/en' : ''}/rx-580-que-caja-y-fuente-necesita`} class="text-[#00ffff] hover:underline">
-        {isEn ? 'RX 580: case + PSU.' : 'RX 580: caja + fuente.'}
-      </a>
     </p>
+    <nav aria-label={isEn ? 'Buying guides' : 'Guías de compra'} class="mb-4">
+      <h3 class="font-orbitron text-[11px] text-[#00ffff] tracking-widest uppercase mb-2">{isEn ? 'Buying guides' : 'Guías de compra'}</h3>
+      <ul class="flex flex-wrap gap-2">
+          <li><a href={`${isEn ? '/en' : ''}/que-grafica-cabe-en-mi-caja`} class="inline-block rounded-full border border-cyan-400/30 bg-cyan-400/5 px-3 py-1.5 text-xs font-medium text-cyan-200 hover:border-cyan-300 hover:bg-cyan-400/15 hover:text-white transition-colors">{isEn ? 'Guide: max GPU length by popular case.' : 'Guía: longitud máxima de gráfica por caja popular.'}</a></li>
+          <li><a href={`${isEn ? '/en' : ''}/que-fuente-necesito-para-mi-grafica`} class="inline-block rounded-full border border-cyan-400/30 bg-cyan-400/5 px-3 py-1.5 text-xs font-medium text-cyan-200 hover:border-cyan-300 hover:bg-cyan-400/15 hover:text-white transition-colors">{isEn ? 'Guide: PSU wattage by graphics card.' : 'Guía: vatios de fuente por tarjeta gráfica.'}</a></li>
+          <li><a href={`${isEn ? '/en' : ''}/que-disipador-cabe-en-mi-caja`} class="inline-block rounded-full border border-cyan-400/30 bg-cyan-400/5 px-3 py-1.5 text-xs font-medium text-cyan-200 hover:border-cyan-300 hover:bg-cyan-400/15 hover:text-white transition-colors">{isEn ? 'Guide: max CPU cooler height by popular case.' : 'Guía: altura máxima de disipador por caja popular.'}</a></li>
+      </ul>
+    </nav>
+    <nav aria-label={isEn ? 'Case and PSU by graphics card' : 'Caja y fuente por tarjeta gráfica'} class="mb-8">
+      <h3 class="font-orbitron text-[11px] text-[#00ffff] tracking-widest uppercase mb-2">{isEn ? 'Case + PSU by GPU' : 'Caja + fuente por GPU'}</h3>
+      <ul class="flex flex-wrap gap-2">
+          <li><a href={`${isEn ? '/en' : ''}/rtx-5070-ti-que-caja-y-fuente-necesita`} class="inline-block rounded-full border border-cyan-400/30 bg-cyan-400/5 px-3 py-1.5 text-xs font-medium text-cyan-200 hover:border-cyan-300 hover:bg-cyan-400/15 hover:text-white transition-colors">{isEn ? 'RTX 5070 Ti: case + PSU.' : 'RTX 5070 Ti: caja + fuente.'}</a></li>
+          <li><a href={`${isEn ? '/en' : ''}/rx-9070-xt-que-caja-y-fuente-necesita`} class="inline-block rounded-full border border-cyan-400/30 bg-cyan-400/5 px-3 py-1.5 text-xs font-medium text-cyan-200 hover:border-cyan-300 hover:bg-cyan-400/15 hover:text-white transition-colors">{isEn ? 'RX 9070 XT: case + PSU.' : 'RX 9070 XT: caja + fuente.'}</a></li>
+          <li><a href={`${isEn ? '/en' : ''}/rtx-5090-que-caja-y-fuente-necesita`} class="inline-block rounded-full border border-cyan-400/30 bg-cyan-400/5 px-3 py-1.5 text-xs font-medium text-cyan-200 hover:border-cyan-300 hover:bg-cyan-400/15 hover:text-white transition-colors">{isEn ? 'RTX 5090: case + PSU.' : 'RTX 5090: caja + fuente.'}</a></li>
+          <li><a href={`${isEn ? '/en' : ''}/rtx-5080-que-caja-y-fuente-necesita`} class="inline-block rounded-full border border-cyan-400/30 bg-cyan-400/5 px-3 py-1.5 text-xs font-medium text-cyan-200 hover:border-cyan-300 hover:bg-cyan-400/15 hover:text-white transition-colors">{isEn ? 'RTX 5080: case + PSU.' : 'RTX 5080: caja + fuente.'}</a></li>
+          <li><a href={`${isEn ? '/en' : ''}/rtx-5070-que-caja-y-fuente-necesita`} class="inline-block rounded-full border border-cyan-400/30 bg-cyan-400/5 px-3 py-1.5 text-xs font-medium text-cyan-200 hover:border-cyan-300 hover:bg-cyan-400/15 hover:text-white transition-colors">{isEn ? 'RTX 5070: case + PSU.' : 'RTX 5070: caja + fuente.'}</a></li>
+          <li><a href={`${isEn ? '/en' : ''}/rx-9060-xt-que-caja-y-fuente-necesita`} class="inline-block rounded-full border border-cyan-400/30 bg-cyan-400/5 px-3 py-1.5 text-xs font-medium text-cyan-200 hover:border-cyan-300 hover:bg-cyan-400/15 hover:text-white transition-colors">{isEn ? 'RX 9060 XT: case + PSU.' : 'RX 9060 XT: caja + fuente.'}</a></li>
+          <li><a href={`${isEn ? '/en' : ''}/rtx-5060-ti-que-caja-y-fuente-necesita`} class="inline-block rounded-full border border-cyan-400/30 bg-cyan-400/5 px-3 py-1.5 text-xs font-medium text-cyan-200 hover:border-cyan-300 hover:bg-cyan-400/15 hover:text-white transition-colors">{isEn ? 'RTX 5060 Ti: case + PSU.' : 'RTX 5060 Ti: caja + fuente.'}</a></li>
+          <li><a href={`${isEn ? '/en' : ''}/rx-9070-que-caja-y-fuente-necesita`} class="inline-block rounded-full border border-cyan-400/30 bg-cyan-400/5 px-3 py-1.5 text-xs font-medium text-cyan-200 hover:border-cyan-300 hover:bg-cyan-400/15 hover:text-white transition-colors">{isEn ? 'RX 9070: case + PSU.' : 'RX 9070: caja + fuente.'}</a></li>
+          <li><a href={`${isEn ? '/en' : ''}/rtx-5060-que-caja-y-fuente-necesita`} class="inline-block rounded-full border border-cyan-400/30 bg-cyan-400/5 px-3 py-1.5 text-xs font-medium text-cyan-200 hover:border-cyan-300 hover:bg-cyan-400/15 hover:text-white transition-colors">{isEn ? 'RTX 5060: case + PSU.' : 'RTX 5060: caja + fuente.'}</a></li>
+          <li><a href={`${isEn ? '/en' : ''}/rtx-4060-que-caja-y-fuente-necesita`} class="inline-block rounded-full border border-cyan-400/30 bg-cyan-400/5 px-3 py-1.5 text-xs font-medium text-cyan-200 hover:border-cyan-300 hover:bg-cyan-400/15 hover:text-white transition-colors">{isEn ? 'RTX 4060: case + PSU.' : 'RTX 4060: caja + fuente.'}</a></li>
+          <li><a href={`${isEn ? '/en' : ''}/rtx-3060-que-caja-y-fuente-necesita`} class="inline-block rounded-full border border-cyan-400/30 bg-cyan-400/5 px-3 py-1.5 text-xs font-medium text-cyan-200 hover:border-cyan-300 hover:bg-cyan-400/15 hover:text-white transition-colors">{isEn ? 'RTX 3060: case + PSU.' : 'RTX 3060: caja + fuente.'}</a></li>
+          <li><a href={`${isEn ? '/en' : ''}/rx-7800-xt-que-caja-y-fuente-necesita`} class="inline-block rounded-full border border-cyan-400/30 bg-cyan-400/5 px-3 py-1.5 text-xs font-medium text-cyan-200 hover:border-cyan-300 hover:bg-cyan-400/15 hover:text-white transition-colors">{isEn ? 'RX 7800 XT: case + PSU.' : 'RX 7800 XT: caja + fuente.'}</a></li>
+          <li><a href={`${isEn ? '/en' : ''}/rtx-4070-super-que-caja-y-fuente-necesita`} class="inline-block rounded-full border border-cyan-400/30 bg-cyan-400/5 px-3 py-1.5 text-xs font-medium text-cyan-200 hover:border-cyan-300 hover:bg-cyan-400/15 hover:text-white transition-colors">{isEn ? 'RTX 4070 SUPER: case + PSU.' : 'RTX 4070 SUPER: caja + fuente.'}</a></li>
+          <li><a href={`${isEn ? '/en' : ''}/rx-7900-xtx-que-caja-y-fuente-necesita`} class="inline-block rounded-full border border-cyan-400/30 bg-cyan-400/5 px-3 py-1.5 text-xs font-medium text-cyan-200 hover:border-cyan-300 hover:bg-cyan-400/15 hover:text-white transition-colors">{isEn ? 'RX 7900 XTX: case + PSU.' : 'RX 7900 XTX: caja + fuente.'}</a></li>
+          <li><a href={`${isEn ? '/en' : ''}/rx-6600-que-caja-y-fuente-necesita`} class="inline-block rounded-full border border-cyan-400/30 bg-cyan-400/5 px-3 py-1.5 text-xs font-medium text-cyan-200 hover:border-cyan-300 hover:bg-cyan-400/15 hover:text-white transition-colors">{isEn ? 'RX 6600: case + PSU.' : 'RX 6600: caja + fuente.'}</a></li>
+          <li><a href={`${isEn ? '/en' : ''}/rx-7600-xt-que-caja-y-fuente-necesita`} class="inline-block rounded-full border border-cyan-400/30 bg-cyan-400/5 px-3 py-1.5 text-xs font-medium text-cyan-200 hover:border-cyan-300 hover:bg-cyan-400/15 hover:text-white transition-colors">{isEn ? 'RX 7600 XT: case + PSU.' : 'RX 7600 XT: caja + fuente.'}</a></li>
+          <li><a href={`${isEn ? '/en' : ''}/arc-b580-que-caja-y-fuente-necesita`} class="inline-block rounded-full border border-cyan-400/30 bg-cyan-400/5 px-3 py-1.5 text-xs font-medium text-cyan-200 hover:border-cyan-300 hover:bg-cyan-400/15 hover:text-white transition-colors">{isEn ? 'Arc B580: case + PSU.' : 'Arc B580: caja + fuente.'}</a></li>
+          <li><a href={`${isEn ? '/en' : ''}/rtx-3050-que-caja-y-fuente-necesita`} class="inline-block rounded-full border border-cyan-400/30 bg-cyan-400/5 px-3 py-1.5 text-xs font-medium text-cyan-200 hover:border-cyan-300 hover:bg-cyan-400/15 hover:text-white transition-colors">{isEn ? 'RTX 3050: case + PSU.' : 'RTX 3050: caja + fuente.'}</a></li>
+          <li><a href={`${isEn ? '/en' : ''}/rx-580-que-caja-y-fuente-necesita`} class="inline-block rounded-full border border-cyan-400/30 bg-cyan-400/5 px-3 py-1.5 text-xs font-medium text-cyan-200 hover:border-cyan-300 hover:bg-cyan-400/15 hover:text-white transition-colors">{isEn ? 'RX 580: case + PSU.' : 'RX 580: caja + fuente.'}</a></li>
+      </ul>
+    </nav>
 
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
       {groups.map((group) => (
@@ -139,7 +77,7 @@ const groups = getPopularGroups(lang, Astro.url.pathname).sort(
           <ul class="space-y-3 text-sm">
             {group.links.map((link) => (
               <li class="flex items-start gap-2">
-                <span class="text-slate-600" aria-hidden="true">↳</span>
+                <span class="text-cyan-500" aria-hidden="true">&rsaquo;</span>
                 <a
                   href={link.href}
                   title={link.title}
