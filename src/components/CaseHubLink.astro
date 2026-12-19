@@ -1,0 +1,26 @@
+---
+ // Enlace contextual desde una comprobación caja+GPU al hub de compra de
+// esa caja (qué gráfica y qué disipador caben), solo si ese hub existe.
+import { CASE_HUBS } from '../config/caseHubs';
+interface Props { lang: 'es' | 'en'; caseSlug?: string }
+const { lang, caseSlug } = Astro.props as Props;
+const hub = caseSlug ? CASE_HUBS[caseSlug] : undefined;
+const isEn = lang === 'en';
+---
+{hub && (
+  <section class="mb-16" aria-label={isEn ? `${hub.name} buying guide` : `Guía de compra ${hub.name}`}>
+    <a href={`${isEn ? '/en' : ''}${hub.path}`} class="block bg-[#0a0a0c] border border-[#00ffff]/30 rounded-[20px] p-6 hover:border-[#00ffff]/70 transition-colors">
+      <span class="font-orbitron text-sm tracking-widest text-[#00ffff] uppercase block mb-2">
+        {isEn ? `${hub.name} buying guide` : `Guía de compra ${hub.name}`}
+      </span>
+      <span class="font-bold text-white text-lg block">
+        {isEn ? `${hub.name}: which GPU and cooler fit?` : `${hub.name}: qué gráfica y qué disipador caben`}
+      </span>
+      <span class="text-slate-400 text-sm mt-1 block">
+        {isEn
+          ? 'Every verified popular GPU and air cooler with the exact margin in this case, including the tight ones to avoid — before you buy.'
+          : 'Todas las gráficas y disipadores populares verificados con el margen exacto en esta caja, incluidos los que quedan justos — antes de comprar.'}
+      </span>
+    </a>
+  </section>
+)}

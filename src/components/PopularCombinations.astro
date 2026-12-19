@@ -64,6 +64,13 @@ const groups = getPopularGroups(lang, Astro.url.pathname).sort(
       </ul>
     </nav>
 
+    <nav aria-label={isEn ? 'What fits in your case' : 'Qué cabe en tu caja'} class="mb-8">
+      <h3 class="font-orbitron text-[11px] text-[#00ffff] tracking-widest uppercase mb-2">{isEn ? 'What fits in your case' : 'Qué cabe en tu caja'}</h3>
+      <ul class="flex flex-wrap gap-2">
+          <li><a href={`${isEn ? '/en' : ''}/corsair-4000d-airflow-que-grafica-y-disipador-caben`} class="inline-block rounded-full border border-cyan-400/30 bg-cyan-400/5 px-3 py-1.5 text-xs font-medium text-cyan-200 hover:border-cyan-300 hover:bg-cyan-400/15 hover:text-white transition-colors">{isEn ? 'Corsair 4000D Airflow: GPU + cooler fit.' : 'Corsair 4000D Airflow: qué gráfica y disipador caben.'}</a></li>
+      </ul>
+    </nav>
+
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
       {groups.map((group) => (
         <nav

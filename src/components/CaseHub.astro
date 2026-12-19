@@ -1,0 +1,243 @@
+---
+/**
+ * Hub de compra por caja popular: gráficas verificadas que caben (margen
+ * exacto, enlace a la comprobación), las que quedan justas o no caben, y
+ * disipadores de aire verificados frente a la altura máxima. Solo datos
+ * verificados del dataset; sin precios inventados.
+ */
+import Footer from './Footer.astro';
+import SeoHead from './SeoHead.astro';
+import PopularCombinations from './PopularCombinations.astro';
+import GuideAffiliate from './GuideAffiliate.astro';
+import { hwName } from '../utils/seo';
+import '../styles/global.css';
+import { getLangFromUrl, useTranslations } from '../i18n/utils';
+import { PSEO_LIMITS, uniqueBySlug } from '../config/pseo';
+import casesData from '../data/cases.json';
+import gpusData from '../data/gpus.json';
+import coolersData from '../data/coolers.json';
+
+interface Props { caseSlug: string; placement: string }
+const { caseSlug, placement } = Astro.props as Props;
+
+const lang = getLangFromUrl(Astro.url);
+const isEn = lang === 'en';
+const t = useTranslations(lang);
+const langPrefix = isEn ? '/en' : '';
+
+const pcCase = (casesData as any[]).find((c) => c.slug === caseSlug);
+const caseName = hwName(pcCase, 'case');
+const maxGpu = pcCase.maxGpuLengthMM;
+const maxCooler = pcCase.maxCoolerHeightMM;
+
+const gpus = uniqueBySlug(gpusData as any[], PSEO_LIMITS.caseGpu.gpus)
+  .filter((g) => g.lengthMM != null)
+  .map((g) => ({ ...g, margin: maxGpu - g.lengthMM }))
+  .sort((a, b) => a.margin - b.margin);
+const gpuFits = gpus.filter((g) => g.margin >= 20);
+const gpuTight = gpus.filter((g) => g.margin >= 0 && g.margin < 20);
+const gpuNoFit = gpus.filter((g) => g.margin < 0);
+
+// Disipadores de aire del rango generado con altura verificada, del más
+// alto al más bajo: los primeros son los que hay que mirar con lupa.
+const coolers = uniqueBySlug(coolersData as any[], PSEO_LIMITS.cpuCooler.coolers)
+  .filter((c) => !c.isLiquid && c.heightMM != null)
+  .map((c) => ({ ...c, margin: maxCooler - c.heightMM }))
+  .sort((a, b) => a.margin - b.margin);
+const coolerNoFit = coolers.filter((c) => c.margin < 0);
+const coolerTightest = coolers.slice(0, 8);
+
+// Piezas de afiliación: la caja, una GPU popular que cabe con margen cómodo
+// y un disipador popular que cabe. Solo si existen en el dataset verificado.
+const refGpu = gpus.find((g) => g.slug === 'sapphire-pulse-rx-9070-xt') ?? gpuFits[0];
+const refCooler = coolers.find((c) => c.slug === 'thermalright-peerless-assassin-120-se') ?? coolers[coolers.length - 1];
+
+const title = isEn
+  ? `${caseName}: which GPU and cooler fit? (max ${maxGpu} mm / ${maxCooler} mm) | LIDUNAX`
+  : `${caseName}: qué gráfica y qué disipador caben (máx. ${maxGpu} mm / ${maxCooler} mm) | LIDUNAX`;
+const description = isEn
+  ? `The ${caseName} takes GPUs up to ${maxGpu} mm and CPU coolers up to ${maxCooler} mm (manufacturer figures). ${gpuFits.length} verified popular GPUs fit with 20+ mm to spare, ${gpuTight.length} are tight and ${gpuNoFit.length} do not fit. Exact margins before you buy.`
+  : `La ${caseName} admite gráficas de hasta ${maxGpu} mm y disipadores de hasta ${maxCooler} mm (cifras del fabricante). ${gpuFits.length} gráficas populares verificadas caben con 20 mm o más de margen, ${gpuTight.length} quedan justas y ${gpuNoFit.length} no caben. Márgenes exactos antes de comprar.`;
+
+const affiliateItems = [
+  {
+    name: caseName,
+    detail: isEn
+      ? `Max GPU ${maxGpu} mm · max cooler ${maxCooler} mm — the exact case measured on this page.`
+      : `GPU máx. ${maxGpu} mm · disipador máx. ${maxCooler} mm — la caja exacta medida en esta página.`,
+  },
+  ...(refGpu
+    ? [{
+        name: hwName(refGpu, 'gpu'),
+        detail: isEn
+          ? `${refGpu.lengthMM} mm: fits with +${refGpu.margin} mm to spare in this case.`
+          : `${refGpu.lengthMM} mm: cabe con +${refGpu.margin} mm de margen en esta caja.`,
+      }]
+    : []),
+  ...(refCooler
+    ? [{
+        name: hwName(refCooler, 'cooler'),
+        detail: isEn
+          ? `${refCooler.heightMM} mm tall: fits with +${refCooler.margin} mm to spare in this case.`
+          : `${refCooler.heightMM} mm de alto: cabe con +${refCooler.margin} mm de margen en esta caja.`,
+      }]
+    : []),
+];
+
+const faqs = isEn
+  ? [
+      { q: `What is the maximum GPU length in the ${caseName}?`, a: `The manufacturer declares ${maxGpu} mm. A card of exactly ${maxGpu} mm leaves zero margin and a front radiator subtracts further space, so treat anything under +20 mm of margin as tight and under +5 mm as risky. The tables above give the exact margin for verified popular models; other partner models of the same chip differ in length.` },
+      { q: `What CPU cooler height fits in the ${caseName}?`, a: `Up to ${maxCooler} mm by the manufacturer figure. The tallest verified air coolers in our range are listed above with their exact margin; high RAM or a raised fan can eat a few millimetres, so leave spare room.` },
+      { q: 'Why do some models not appear?', a: 'We only publish manufacturer-verified lengths and heights. Models without a verified figure are left out instead of guessing.' },
+    ]
+  : [
+      { q: `¿Cuál es la longitud máxima de gráfica en la ${caseName}?`, a: `El fabricante declara ${maxGpu} mm. Una tarjeta de exactamente ${maxGpu} mm deja margen cero y un radiador frontal resta espacio adicional: trata cualquier margen menor de +20 mm como justo y menor de +5 mm como arriesgado. Las tablas de arriba dan el margen exacto de modelos populares verificados; otros modelos del mismo chip de otros ensambladores difieren en longitud.` },
+      { q: `¿Qué altura de disipador cabe en la ${caseName}?`, a: `Hasta ${maxCooler} mm según la cifra del fabricante. Arriba están los disipadores de aire verificados más altos de nuestro rango con su margen exacto; una RAM alta o un ventilador elevado pueden comerse unos milímetros, deja reserva.` },
+      { q: '¿Por qué no aparecen algunos modelos?', a: 'Solo publicamos longitudes y alturas verificadas del fabricante. Los modelos sin cifra verificada quedan fuera en vez de inventar un número.' },
+    ];
+
+const schemas = [
+  { '@context': 'https://schema.org', '@type': 'TechArticle', headline: title, description, inLanguage: isEn ? 'en' : 'es', author: { '@type': 'Organization', name: 'LIDUNAX' } },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
+];
+---
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <SeoHead title={title} description={description} lang={lang} schemas={schemas} />
+    <link rel="icon" type="image/png" href="/logo2.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  </head>
+  <body class="bg-[#050507] text-white min-h-screen relative overflow-x-hidden flex flex-col justify-between selection:bg-[#00ffff] selection:text-black">
+    <div class="page relative z-10 flex flex-col min-h-screen justify-between">
+      <header class="sticky top-0 z-50 bg-[#050507]/60 backdrop-blur-xl border-b border-white/5">
+        <div class="max-w-[1200px] mx-auto px-6 h-16 flex items-center justify-between">
+          <a href={langPrefix || '/'} class="brand flex items-center gap-3">
+            <img src="/logoancho.webp" decoding="async" alt="LDX" width="160" height="32" class="h-8 sm:h-10 w-auto object-contain" />
+            <span class="font-orbitron text-[1.05rem] font-bold tracking-[0.18em] text-white">LIDUNAX</span>
+          </a>
+          <nav class="flex gap-8 text-sm text-slate-400" aria-label="Principal">
+            <a href={langPrefix || '/'} class="hover:text-white transition-colors">{t('nav.home')}</a>
+            <a href={`${langPrefix}/gpu-caja`} class="hover:text-white transition-colors">GPU + {isEn ? 'Case' : 'Caja'}</a>
+            <a href={`${langPrefix}/faq`} class="hover:text-white transition-colors">{t('nav.faq')}</a>
+          </nav>
+        </div>
+      </header>
+
+      <main class="main w-full max-w-5xl mx-auto px-4 pt-16 pb-24">
+        <h1 class="text-3xl sm:text-4xl font-bold tracking-wide uppercase leading-tight">
+          {isEn ? `${caseName}: which GPU and cooler fit?` : `${caseName}: qué gráfica y qué disipador caben`}
+        </h1>
+        <p class="text-slate-400 mt-4 max-w-3xl leading-relaxed">
+          {isEn
+            ? `Manufacturer limits: GPU up to ${maxGpu} mm and CPU cooler up to ${maxCooler} mm. Margins below are exact for the named model — a front radiator, high RAM or a raised fan subtracts further space, so a small positive margin is not a guarantee.`
+            : `Límites del fabricante: gráfica de hasta ${maxGpu} mm y disipador de hasta ${maxCooler} mm. Los márgenes de abajo son exactos para el modelo nombrado: un radiador frontal, una RAM alta o un ventilador elevado restan espacio adicional, así que un margen positivo pequeño no es garantía.`}
+        </p>
+
+        <div class="grid sm:grid-cols-3 gap-4 mt-8">
+          <div class="bg-white/5 border border-white/10 rounded-2xl p-4">
+            <p class="text-2xl font-bold text-emerald-400">{gpuFits.length}</p>
+            <p class="text-sm text-slate-400">{isEn ? 'verified GPUs fit with 20+ mm spare' : 'gráficas verificadas caben con 20+ mm de margen'}</p>
+          </div>
+          <div class="bg-white/5 border border-white/10 rounded-2xl p-4">
+            <p class="text-2xl font-bold text-amber-400">{gpuTight.length}</p>
+            <p class="text-sm text-slate-400">{isEn ? 'verified GPUs are a tight fit (0 to +19 mm)' : 'gráficas verificadas quedan justas (0 a +19 mm)'}</p>
+          </div>
+          <div class="bg-white/5 border border-white/10 rounded-2xl p-4">
+            <p class="text-2xl font-bold text-red-400">{gpuNoFit.length}</p>
+            <p class="text-sm text-slate-400">{isEn ? 'verified GPUs do NOT fit this case' : 'gráficas verificadas NO caben en esta caja'}</p>
+          </div>
+        </div>
+
+        {[
+          { rows: gpuTight, color: 'text-amber-400 hover:text-amber-300', h: isEn ? 'Tight GPU fits (0 to +19 mm): front radiator can break it' : 'Gráficas que quedan justas (0 a +19 mm): un radiador frontal puede romperlo' },
+          { rows: gpuNoFit, color: 'text-red-400 hover:text-red-300', h: isEn ? 'GPUs that do NOT fit' : 'Gráficas que NO caben' },
+          { rows: [...gpuFits].reverse(), color: 'text-emerald-400 hover:text-emerald-300', h: isEn ? 'GPUs that fit comfortably (+20 mm or more)' : 'Gráficas que caben con margen (+20 mm o más)' },
+        ].filter((s) => s.rows.length > 0).map((section) => (
+          <section class="mt-12">
+            <h2 class="text-xl font-bold">{section.h}</h2>
+            <div class="overflow-x-auto mt-4 border border-white/10 rounded-2xl">
+              <table class="w-full text-sm">
+                <thead>
+                  <tr class="bg-white/5 text-left">
+                    <th class="px-4 py-3">{isEn ? 'Graphics card (exact model)' : 'Gráfica (modelo exacto)'}</th>
+                    <th class="px-4 py-3">{isEn ? 'Length' : 'Longitud'}</th>
+                    <th class="px-4 py-3">{isEn ? 'Margin in this case' : 'Margen en esta caja'}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {section.rows.map((g) => (
+                    <tr class="border-t border-white/5">
+                      <td class="px-4 py-3 font-medium">{hwName(g, 'gpu')}</td>
+                      <td class="px-4 py-3">{g.lengthMM} mm</td>
+                      <td class="px-4 py-3">
+                        <a href={`${langPrefix}/${pcCase.slug}-vs-${g.slug}`} class={section.color} title={isEn ? `${caseName} vs ${hwName(g, 'gpu')}: full check` : `${caseName} vs ${hwName(g, 'gpu')}: comprobación completa`}>
+                          {g.margin >= 0 ? `+${g.margin}` : g.margin} mm
+                        </a>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        ))}
+
+        <section class="mt-12">
+          <h2 class="text-xl font-bold">{isEn ? `CPU cooler: up to ${maxCooler} mm` : `Disipador: hasta ${maxCooler} mm`}</h2>
+          <p class="text-slate-400 mt-2 leading-relaxed">
+            {isEn
+              ? `${coolers.length} verified air coolers in our range, ${coolerNoFit.length} of them too tall for this case. The tallest ones, with their exact margin:`
+              : `${coolers.length} disipadores de aire verificados en nuestro rango, ${coolerNoFit.length} de ellos demasiado altos para esta caja. Los más altos, con su margen exacto:`}
+          </p>
+          <div class="overflow-x-auto mt-4 border border-white/10 rounded-2xl">
+            <table class="w-full text-sm">
+              <thead>
+                <tr class="bg-white/5 text-left">
+                  <th class="px-4 py-3">{isEn ? 'Air cooler (exact model)' : 'Disipador de aire (modelo exacto)'}</th>
+                  <th class="px-4 py-3">{isEn ? 'Height' : 'Altura'}</th>
+                  <th class="px-4 py-3">{isEn ? 'Margin in this case' : 'Margen en esta caja'}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {coolerTightest.map((c) => (
+                  <tr class="border-t border-white/5">
+                    <td class="px-4 py-3 font-medium">{hwName(c, 'cooler')}</td>
+                    <td class="px-4 py-3">{c.heightMM} mm</td>
+                    <td class={`px-4 py-3 ${c.margin < 0 ? 'text-red-400' : c.margin < 20 ? 'text-amber-400' : 'text-emerald-400'}`}>
+                      {c.margin >= 0 ? `+${c.margin}` : c.margin} mm
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p class="text-slate-400 mt-3 text-sm">
+            <a href={`${langPrefix}/que-disipador-cabe-en-mi-caja`} class="text-cyan-300 hover:text-white transition-colors">
+              {isEn ? 'Full guide: max cooler height by popular case' : 'Guía completa: altura máxima de disipador por caja popular'}
+            </a>
+          </p>
+        </section>
+
+        <GuideAffiliate lang={lang} placement={placement} title={isEn ? 'Buy the exact pieces checked here' : 'Compra las piezas exactas comprobadas aquí'} intro={isEn ? 'Only buy once your GPU and cooler margins above are comfortably positive.' : 'Compra solo cuando los márgenes de tu gráfica y tu disipador arriba sean cómodamente positivos.'} items={affiliateItems} />
+
+        <section class="mt-14 space-y-6">
+          {faqs.map((f) => (
+            <div>
+              <h2 class="text-lg font-semibold">{f.q}</h2>
+              <p class="text-slate-400 mt-1 leading-relaxed">{f.a}</p>
+            </div>
+          ))}
+        </section>
+
+        <div class="mt-14">
+          <PopularCombinations lang={lang} focus="case-gpu" />
+        </div>
+      </main>
+      <Footer />
+    </div>
+  </body>
+</html>

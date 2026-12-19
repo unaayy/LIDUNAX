@@ -9,6 +9,7 @@ import SeoHead from '../../components/SeoHead.astro';
 import PopularCombinations from '../../components/PopularCombinations.astro';
 import RelatedChecks from '../../components/RelatedChecks.astro';
 import GpuHubLink from '../../components/GpuHubLink.astro';
+import CaseHubLink from '../../components/CaseHubLink.astro';
 import { PSEO_LIMITS, uniqueBySlug } from '../../config/pseo';
 import { hwName, buildMeta, buildTechArticleSchema, buildBreadcrumbSchema } from '../../utils/seo';
 import { getAffiliateUrl, STORES } from '../../config/stores.js';
@@ -654,6 +655,7 @@ const schemas = [techArticleSchema, breadcrumbSchema, faqSchema];
 
       <!-- Enlazado interno estratégico -->
       <GpuHubLink lang={lang} brand={gpu.brand} />
+      <CaseHubLink lang={lang} caseSlug={pcCase.slug} />
       <RelatedChecks lang={lang} groups={relatedGroups} />
       <PopularCombinations lang={lang} focus="case-gpu" />
 
