@@ -4,4 +4,5 @@ export const CASE_HUBS: Record<string, { name: string; path: string }> = {
   'corsair-4000d-airflow': { name: 'Corsair 4000D Airflow', path: '/corsair-4000d-airflow-que-grafica-y-disipador-caben' },
   'fractal-design-north': { name: 'Fractal Design North', path: '/fractal-design-north-que-grafica-y-disipador-caben' },
   'nzxt-h5-flow-2024': { name: 'NZXT H5 Flow (2024)', path: '/nzxt-h5-flow-2024-que-grafica-y-disipador-caben' },
+  'lian-li-lancool-216-rgb': { name: 'Lian Li LANCOOL 216 RGB', path: '/lian-li-lancool-216-rgb-que-grafica-y-disipador-caben' },
 };
