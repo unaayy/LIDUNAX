@@ -17,8 +17,8 @@ import casesData from '../data/cases.json';
 import gpusData from '../data/gpus.json';
 import coolersData from '../data/coolers.json';
 
-interface Props { caseSlug: string; placement: string }
-const { caseSlug, placement } = Astro.props as Props;
+interface Props { caseSlug: string; placement: string; noteEs?: string; noteEn?: string }
+const { caseSlug, placement, noteEs, noteEn } = Astro.props as Props;
 
 const lang = getLangFromUrl(Astro.url);
 const isEn = lang === 'en';
@@ -136,6 +136,10 @@ const schemas = [
             ? `Manufacturer limits: GPU up to ${maxGpu} mm and CPU cooler up to ${maxCooler} mm. Margins below are exact for the named model — a front radiator, high RAM or a raised fan subtracts further space, so a small positive margin is not a guarantee.`
             : `Límites del fabricante: gráfica de hasta ${maxGpu} mm y disipador de hasta ${maxCooler} mm. Los márgenes de abajo son exactos para el modelo nombrado: un radiador frontal, una RAM alta o un ventilador elevado restan espacio adicional, así que un margen positivo pequeño no es garantía.`}
         </p>
+
+        {(isEn ? noteEn : noteEs) && (
+          <p class="mt-6 border border-amber-400/30 bg-amber-400/5 rounded-2xl px-4 py-3 text-sm text-amber-200 leading-relaxed">{isEn ? noteEn : noteEs}</p>
+        )}
 
         <div class="grid sm:grid-cols-3 gap-4 mt-8">
           <div class="bg-white/5 border border-white/10 rounded-2xl p-4">
