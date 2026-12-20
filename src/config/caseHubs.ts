@@ -11,4 +11,5 @@ export const CASE_HUBS: Record<string, { name: string; path: string }> = {
   'lian-li-o11d-evo-rgb': { name: 'Lian Li O11D EVO RGB', path: '/lian-li-o11d-evo-rgb-que-grafica-y-disipador-caben' },
   'hyte-y70': { name: 'HYTE Y70', path: '/hyte-y70-que-grafica-y-disipador-caben' },
   'lian-li-o11-dynamic-evo-xl': { name: 'Lian Li O11 Dynamic EVO XL', path: '/lian-li-o11-dynamic-evo-xl-que-grafica-y-disipador-caben' },
+  'phanteks-xt-pro': { name: 'Phanteks XT PRO', path: '/phanteks-xt-pro-que-grafica-y-disipador-caben' },
 };
