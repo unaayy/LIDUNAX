@@ -7,4 +7,5 @@ export const CASE_HUBS: Record<string, { name: string; path: string }> = {
   'lian-li-lancool-216-rgb': { name: 'Lian Li LANCOOL 216 RGB', path: '/lian-li-lancool-216-rgb-que-grafica-y-disipador-caben' },
   'montech-xr': { name: 'Montech XR', path: '/montech-xr-que-grafica-y-disipador-caben' },
   'lian-li-lancool-217': { name: 'Lian Li LANCOOL 217', path: '/lian-li-lancool-217-que-grafica-y-disipador-caben' },
+  'nzxt-h9-flow-2023': { name: 'NZXT H9 Flow (2023)', path: '/nzxt-h9-flow-2023-que-grafica-y-disipador-caben' },
 };
