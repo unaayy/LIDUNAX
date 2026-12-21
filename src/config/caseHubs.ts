@@ -14,4 +14,5 @@ export const CASE_HUBS: Record<string, { name: string; path: string }> = {
   'phanteks-xt-pro': { name: 'Phanteks XT PRO', path: '/phanteks-xt-pro-que-grafica-y-disipador-caben' },
   'corsair-3500x-argb': { name: 'Corsair 3500X ARGB', path: '/corsair-3500x-argb-que-grafica-y-disipador-caben' },
   'nzxt-h6-flow': { name: 'NZXT H6 Flow', path: '/nzxt-h6-flow-que-grafica-y-disipador-caben' },
+  'montech-air-903-max': { name: 'Montech AIR 903 MAX', path: '/montech-air-903-max-que-grafica-y-disipador-caben' },
 };
