@@ -13,4 +13,5 @@ export const CASE_HUBS: Record<string, { name: string; path: string }> = {
   'lian-li-o11-dynamic-evo-xl': { name: 'Lian Li O11 Dynamic EVO XL', path: '/lian-li-o11-dynamic-evo-xl-que-grafica-y-disipador-caben' },
   'phanteks-xt-pro': { name: 'Phanteks XT PRO', path: '/phanteks-xt-pro-que-grafica-y-disipador-caben' },
   'corsair-3500x-argb': { name: 'Corsair 3500X ARGB', path: '/corsair-3500x-argb-que-grafica-y-disipador-caben' },
+  'nzxt-h6-flow': { name: 'NZXT H6 Flow', path: '/nzxt-h6-flow-que-grafica-y-disipador-caben' },
 };
