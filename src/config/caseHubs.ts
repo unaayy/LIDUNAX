@@ -19,4 +19,5 @@ export const CASE_HUBS: Record<string, { name: string; path: string }> = {
   'lian-li-lancool-207': { name: 'Lian Li LANCOOL 207', path: '/lian-li-lancool-207-que-grafica-y-disipador-caben' },
   'cooler-master-masterbox-q300l': { name: 'Cooler Master MasterBox Q300L', path: '/cooler-master-masterbox-q300l-que-grafica-y-disipador-caben' },
   'lian-li-o11-vision-compact': { name: 'Lian Li O11 Vision Compact', path: '/lian-li-o11-vision-compact-que-grafica-y-disipador-caben' },
+  'montech-air-100-argb': { name: 'Montech AIR 100 ARGB', path: '/montech-air-100-argb-que-grafica-y-disipador-caben' },
 };
