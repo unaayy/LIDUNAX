@@ -22,4 +22,5 @@ export const CASE_HUBS: Record<string, { name: string; path: string }> = {
   'montech-air-100-argb': { name: 'Montech AIR 100 ARGB', path: '/montech-air-100-argb-que-grafica-y-disipador-caben' },
   'hyte-y70-touch-infinite': { name: 'HYTE Y70 Touch Infinite', path: '/hyte-y70-touch-infinite-que-grafica-y-disipador-caben' },
   'fractal-design-north-xl': { name: 'Fractal Design North XL', path: '/fractal-design-north-xl-que-grafica-y-disipador-caben' },
+  'phanteks-xt-pro-ultra': { name: 'Phanteks XT PRO ULTRA', path: '/phanteks-xt-pro-ultra-que-grafica-y-disipador-caben' },
 };
