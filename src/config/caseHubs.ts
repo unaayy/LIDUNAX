@@ -18,4 +18,5 @@ export const CASE_HUBS: Record<string, { name: string; path: string }> = {
   'corsair-frame-4000d-rs-argb': { name: 'Corsair FRAME 4000D RS ARGB', path: '/corsair-frame-4000d-rs-argb-que-grafica-y-disipador-caben' },
   'lian-li-lancool-207': { name: 'Lian Li LANCOOL 207', path: '/lian-li-lancool-207-que-grafica-y-disipador-caben' },
   'cooler-master-masterbox-q300l': { name: 'Cooler Master MasterBox Q300L', path: '/cooler-master-masterbox-q300l-que-grafica-y-disipador-caben' },
+  'lian-li-o11-vision-compact': { name: 'Lian Li O11 Vision Compact', path: '/lian-li-o11-vision-compact-que-grafica-y-disipador-caben' },
 };
