@@ -21,4 +21,5 @@ export const CASE_HUBS: Record<string, { name: string; path: string }> = {
   'lian-li-o11-vision-compact': { name: 'Lian Li O11 Vision Compact', path: '/lian-li-o11-vision-compact-que-grafica-y-disipador-caben' },
   'montech-air-100-argb': { name: 'Montech AIR 100 ARGB', path: '/montech-air-100-argb-que-grafica-y-disipador-caben' },
   'hyte-y70-touch-infinite': { name: 'HYTE Y70 Touch Infinite', path: '/hyte-y70-touch-infinite-que-grafica-y-disipador-caben' },
+  'fractal-design-north-xl': { name: 'Fractal Design North XL', path: '/fractal-design-north-xl-que-grafica-y-disipador-caben' },
 };
