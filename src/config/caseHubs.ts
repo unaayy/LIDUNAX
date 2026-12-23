@@ -27,4 +27,5 @@ export const CASE_HUBS: Record<string, { name: string; path: string }> = {
   'nzxt-h3-flow': { name: 'NZXT H3 Flow', path: '/nzxt-h3-flow-que-grafica-y-disipador-caben' },
   'antec-c5-argb': { name: 'Antec C5 ARGB', path: '/antec-c5-argb-que-grafica-y-disipador-caben' },
   'fractal-design-terra': { name: 'Fractal Design Terra', path: '/fractal-design-terra-que-grafica-y-disipador-caben' },
+  'fractal-design-meshify-c': { name: 'Fractal Design Meshify C', path: '/fractal-design-meshify-c-que-grafica-y-disipador-caben' },
 };
