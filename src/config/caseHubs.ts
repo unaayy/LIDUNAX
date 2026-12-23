@@ -24,4 +24,5 @@ export const CASE_HUBS: Record<string, { name: string; path: string }> = {
   'fractal-design-north-xl': { name: 'Fractal Design North XL', path: '/fractal-design-north-xl-que-grafica-y-disipador-caben' },
   'phanteks-xt-pro-ultra': { name: 'Phanteks XT PRO ULTRA', path: '/phanteks-xt-pro-ultra-que-grafica-y-disipador-caben' },
   'montech-air-903-base': { name: 'Montech AIR 903 BASE', path: '/montech-air-903-base-que-grafica-y-disipador-caben' },
+  'nzxt-h3-flow': { name: 'NZXT H3 Flow', path: '/nzxt-h3-flow-que-grafica-y-disipador-caben' },
 };
