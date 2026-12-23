@@ -28,4 +28,5 @@ export const CASE_HUBS: Record<string, { name: string; path: string }> = {
   'antec-c5-argb': { name: 'Antec C5 ARGB', path: '/antec-c5-argb-que-grafica-y-disipador-caben' },
   'fractal-design-terra': { name: 'Fractal Design Terra', path: '/fractal-design-terra-que-grafica-y-disipador-caben' },
   'fractal-design-meshify-c': { name: 'Fractal Design Meshify C', path: '/fractal-design-meshify-c-que-grafica-y-disipador-caben' },
+  'fractal-design-pop-xl-air': { name: 'Fractal Design Pop XL Air', path: '/fractal-design-pop-xl-air-que-grafica-y-disipador-caben' },
 };
