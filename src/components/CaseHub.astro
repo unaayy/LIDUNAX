@@ -48,9 +48,15 @@ const coolerNoFit = coolers.filter((c) => c.margin < 0);
 const coolerTightest = coolers.slice(0, 8);
 
 // Piezas de afiliación: la caja, una GPU popular que cabe con margen cómodo
-// y un disipador popular que cabe. Solo si existen en el dataset verificado.
-const refGpu = gpus.find((g) => g.slug === 'sapphire-pulse-rx-9070-xt') ?? gpuFits[0];
-const refCooler = coolers.find((c) => c.slug === 'thermalright-peerless-assassin-120-se') ?? coolers[coolers.length - 1];
+// y un disipador popular que cabe. Solo si existen en el dataset verificado
+// Y caben de verdad en esta caja (nunca recomendar una pieza que no entra:
+// p. ej. en la Terra el Peerless de 155 mm no cabe en 48 mm).
+const refGpuCandidate = gpus.find((g) => g.slug === 'sapphire-pulse-rx-9070-xt');
+const refGpu = refGpuCandidate && refGpuCandidate.margin >= 20 ? refGpuCandidate : gpuFits[0];
+const refCoolerCandidate = coolers.find((c) => c.slug === 'thermalright-peerless-assassin-120-se');
+const refCooler = refCoolerCandidate && refCoolerCandidate.margin >= 0
+  ? refCoolerCandidate
+  : [...coolers].reverse().find((c) => c.margin >= 0);
 
 const title = isEn
   ? `${caseName}: which GPU and cooler fit? (max ${maxGpu} mm / ${maxCooler} mm) | LIDUNAX`

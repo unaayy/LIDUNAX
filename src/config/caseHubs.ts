@@ -26,4 +26,5 @@ export const CASE_HUBS: Record<string, { name: string; path: string }> = {
   'montech-air-903-base': { name: 'Montech AIR 903 BASE', path: '/montech-air-903-base-que-grafica-y-disipador-caben' },
   'nzxt-h3-flow': { name: 'NZXT H3 Flow', path: '/nzxt-h3-flow-que-grafica-y-disipador-caben' },
   'antec-c5-argb': { name: 'Antec C5 ARGB', path: '/antec-c5-argb-que-grafica-y-disipador-caben' },
+  'fractal-design-terra': { name: 'Fractal Design Terra', path: '/fractal-design-terra-que-grafica-y-disipador-caben' },
 };
