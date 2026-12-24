@@ -35,4 +35,5 @@ export const CASE_HUBS: Record<string, { name: string; path: string }> = {
   'fractal-design-pop-air': { name: 'Fractal Design Pop Air', path: '/fractal-design-pop-air-que-grafica-y-disipador-caben' },
   'nzxt-h7-flow-2024': { name: 'NZXT H7 Flow (2024)', path: '/nzxt-h7-flow-2024-que-grafica-y-disipador-caben' },
   'corsair-3000d-airflow': { name: 'Corsair 3000D Airflow', path: '/corsair-3000d-airflow-que-grafica-y-disipador-caben' },
+  'musetex-y6': { name: 'MUSETEX Y6', path: '/musetex-y6-que-grafica-y-disipador-caben' },
 };
