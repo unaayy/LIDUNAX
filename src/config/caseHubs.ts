@@ -34,4 +34,5 @@ export const CASE_HUBS: Record<string, { name: string; path: string }> = {
   'okinos-aqua-3': { name: 'Okinos Aqua 3', path: '/okinos-aqua-3-que-grafica-y-disipador-caben' },
   'fractal-design-pop-air': { name: 'Fractal Design Pop Air', path: '/fractal-design-pop-air-que-grafica-y-disipador-caben' },
   'nzxt-h7-flow-2024': { name: 'NZXT H7 Flow (2024)', path: '/nzxt-h7-flow-2024-que-grafica-y-disipador-caben' },
+  'corsair-3000d-airflow': { name: 'Corsair 3000D Airflow', path: '/corsair-3000d-airflow-que-grafica-y-disipador-caben' },
 };

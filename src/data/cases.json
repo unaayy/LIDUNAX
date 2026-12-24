@@ -340,16 +340,16 @@
     "slug": "musetex-y6",
     "brand": "MUSETEX",
     "model": "MUSETEX Y6",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 400,
+    "maxCoolerHeightMM": 160
   },
   {
     "type": "case",
     "slug": "corsair-3000d-airflow",
     "brand": "Corsair",
     "model": "Corsair 3000D AIRFLOW",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 360,
+    "maxCoolerHeightMM": 170
   },
   {
     "type": "case",
@@ -3396,8 +3396,8 @@
     "slug": "corsair-3000d-airflow",
     "brand": "Corsair",
     "model": "Corsair 3000D AIRFLOW",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 360,
+    "maxCoolerHeightMM": 170
   },
   {
     "type": "case",

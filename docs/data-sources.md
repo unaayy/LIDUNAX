@@ -200,3 +200,9 @@ En el top-40 GPU, 5 slugs se repetían para gráficas distintas (sapphire-pulse 
 - Fractal Design Pop Air: GPU máx. 405 mm con ventilador frontal montado, disipador máx. 170 mm (ficha del fabricante reproducida en https://www.adorama.com/fractal-design-pop-air-tempered-glass-atx-mid-tower-case/p/fdcpoa1a02 y https://www.newegg.com/global/ae-en/black-fractal-design-pop-air-atx-mid-tower/p/N82E16811352167). No confundir con Pop Silent (380 mm) ni Pop XL Air.
 - NZXT H7 Flow (2024): GPU máx. 410 mm, disipador máx. 185 mm (ficha oficial NZXT https://support.nzxt.com/hc/en-us/articles/40379376386203-H7-Flow-2024-Specs).
 - Rango pSEO caja+GPU 40→42 para incluir ambas (quedan justo tras el corte anterior); CPU de cola 95→94 (sale Threadripper 3970X del rango generado) para seguir bajo el límite de 20.000 archivos de Cloudflare Pages.
+
+## Tramo 8 — 2026-12-24 (pasada x10 19:01, cajas 3000D Airflow / MUSETEX Y6)
+
+- Corsair 3000D Airflow: GPU máx. 360 mm, disipador máx. 170 mm (ficha oficial Corsair https://www.corsair.com/it/en/p/pc-cases/cc-9011251-ww/3000d-tempered-glass-Mid-Tower-black-cc-9011251-ww). Ojo: una RTX 5090 ASUS ROG Astral OC de 358 mm entra con solo +2 mm y un NH-D15 de 168 mm con +2 mm; con radiador frontal la Astral deja de caber.
+- MUSETEX Y6: cifras en conflicto entre listados del fabricante (410/160 mm en la ficha de la versión de 7 ventiladores ARGB y 400/176 mm en el manual de la Y6-N5-W, https://manuals.plus/asin/B0C9H8XY75). Se poblan los mínimos conservadores 400/160 mm para no dar por buena una pieza que no entre; revisar si MUSETEX publica ficha única.
+- Rango pSEO caja+GPU 42→44 para incluir ambas (quedan justo tras el corte anterior); CPU de cola 94→93 (sale Intel Core i5-11400F del rango generado) para seguir bajo el límite de 20.000 archivos de Cloudflare Pages.

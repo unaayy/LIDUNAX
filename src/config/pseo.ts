@@ -10,8 +10,8 @@ export const PSEO_LIMITS = {
   // OJO: Cloudflare Pages admite 20.000 archivos por despliegue. Con
   // slugs desambiguados el total superaba el límite (20.654) y el build
   // de producción fallaba; cpus 100->95 deja ~19.800 archivos.
-  cpuCooler: { cpus: 94, coolers: 100 },
-  caseGpu: { cases: 42, gpus: 40 },
+  cpuCooler: { cpus: 93, coolers: 100 },
+  caseGpu: { cases: 44, gpus: 40 },
   psuGpuCpu: { psus: 10, gpus: 10, cpus: 10 },
 } as const;
 
