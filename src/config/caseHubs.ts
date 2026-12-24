@@ -30,4 +30,5 @@ export const CASE_HUBS: Record<string, { name: string; path: string }> = {
   'fractal-design-meshify-c': { name: 'Fractal Design Meshify C', path: '/fractal-design-meshify-c-que-grafica-y-disipador-caben' },
   'fractal-design-pop-xl-air': { name: 'Fractal Design Pop XL Air', path: '/fractal-design-pop-xl-air-que-grafica-y-disipador-caben' },
   'montech-king-95-pro': { name: 'Montech KING 95 PRO', path: '/montech-king-95-pro-que-grafica-y-disipador-caben' },
+  'cooler-master-masterbox-nr200': { name: 'Cooler Master MasterBox NR200', path: '/cooler-master-masterbox-nr200-que-grafica-y-disipador-caben' },
 };

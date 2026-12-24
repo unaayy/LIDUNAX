@@ -54,9 +54,9 @@ const coolerTightest = coolers.slice(0, 8);
 const refGpuCandidate = gpus.find((g) => g.slug === 'sapphire-pulse-rx-9070-xt');
 const refGpu = refGpuCandidate && refGpuCandidate.margin >= 20 ? refGpuCandidate : gpuFits[0];
 const refCoolerCandidate = coolers.find((c) => c.slug === 'thermalright-peerless-assassin-120-se');
-const refCooler = refCoolerCandidate && refCoolerCandidate.margin >= 0
+const refCooler = refCoolerCandidate && refCoolerCandidate.margin >= 5
   ? refCoolerCandidate
-  : [...coolers].reverse().find((c) => c.margin >= 0);
+  : [...coolers].reverse().find((c) => c.margin >= 5);
 
 const title = isEn
   ? `${caseName}: which GPU and cooler fit? (max ${maxGpu} mm / ${maxCooler} mm) | LIDUNAX`
