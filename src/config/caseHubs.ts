@@ -32,4 +32,5 @@ export const CASE_HUBS: Record<string, { name: string; path: string }> = {
   'montech-king-95-pro': { name: 'Montech KING 95 PRO', path: '/montech-king-95-pro-que-grafica-y-disipador-caben' },
   'cooler-master-masterbox-nr200': { name: 'Cooler Master MasterBox NR200', path: '/cooler-master-masterbox-nr200-que-grafica-y-disipador-caben' },
   'okinos-aqua-3': { name: 'Okinos Aqua 3', path: '/okinos-aqua-3-que-grafica-y-disipador-caben' },
+  'fractal-design-pop-air': { name: 'Fractal Design Pop Air', path: '/fractal-design-pop-air-que-grafica-y-disipador-caben' },
 };

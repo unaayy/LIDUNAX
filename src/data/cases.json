@@ -324,16 +324,16 @@
     "slug": "fractal-design-pop-air",
     "brand": "Fractal",
     "model": "Fractal Design Pop Air",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 405,
+    "maxCoolerHeightMM": 170
   },
   {
     "type": "case",
     "slug": "nzxt-h7-flow-2024",
     "brand": "NZXT",
     "model": "NZXT H7 Flow (2024)",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 410,
+    "maxCoolerHeightMM": 185
   },
   {
     "type": "case",
@@ -1540,8 +1540,8 @@
     "slug": "nzxt-h7-flow-2024",
     "brand": "NZXT",
     "model": "NZXT H7 Flow (2024)",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 410,
+    "maxCoolerHeightMM": 185
   },
   {
     "type": "case",
@@ -1740,8 +1740,8 @@
     "slug": "fractal-design-pop-air",
     "brand": "Fractal",
     "model": "Fractal Design Pop Air",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 405,
+    "maxCoolerHeightMM": 170
   },
   {
     "type": "case",
@@ -2740,8 +2740,8 @@
     "slug": "fractal-design-pop-air",
     "brand": "Fractal",
     "model": "Fractal Design Pop Air",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 405,
+    "maxCoolerHeightMM": 170
   },
   {
     "type": "case",
@@ -4580,8 +4580,8 @@
     "slug": "fractal-design-pop-air",
     "brand": "Fractal",
     "model": "Fractal Design Pop Air",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 405,
+    "maxCoolerHeightMM": 170
   },
   {
     "type": "case",
@@ -4668,8 +4668,8 @@
     "slug": "fractal-design-pop-air",
     "brand": "Fractal",
     "model": "Fractal Design Pop Air",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 405,
+    "maxCoolerHeightMM": 170
   },
   {
     "type": "case",
@@ -4844,8 +4844,8 @@
     "slug": "fractal-design-pop-air",
     "brand": "Fractal",
     "model": "Fractal Design Pop Air",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 405,
+    "maxCoolerHeightMM": 170
   },
   {
     "type": "case",
@@ -9076,8 +9076,8 @@
     "slug": "fractal-design-pop-air",
     "brand": "Fractal",
     "model": "Fractal Design Pop Air",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 405,
+    "maxCoolerHeightMM": 170
   },
   {
     "type": "case",
@@ -11164,8 +11164,8 @@
     "slug": "fractal-design-pop-air",
     "brand": "Fractal",
     "model": "Fractal Design Pop Air",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 405,
+    "maxCoolerHeightMM": 170
   },
   {
     "type": "case",

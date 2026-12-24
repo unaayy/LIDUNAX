@@ -194,3 +194,9 @@ Sin poblar: AIO sin tamaño en el nombre (Aqua Elite V3/V4, Frozen Notte, Liquid
 ## Slugs GPU desambiguados — 2026-12-13 (pasada de mañana)
 
 En el top-40 GPU, 5 slugs se repetían para gráficas distintas (sapphire-pulse = RX 9060 XT 240 mm y RX 9070 XT 320 mm; gigabyte-gaming-oc ×3; asus-prime-oc, gigabyte-windforce-oc y asus-tuf-gaming-oc ×2), así que una misma URL servía una sola de ellas (la última del rango; en fuente+GPU+CPU, la última del top-10, distinta en gigabyte-gaming-oc). Ahora cada una lleva su chipset en el slug (p. ej. sapphire-pulse-rx-9060-xt / -rx-9070-xt) y `functions/_middleware.js` redirige 301 las URL antiguas a la gráfica que servían en vivo. Además, `uniqueBySlug` deduplica duplicados exactos del dataset en las 3 plantillas pSEO (cajas 32/40, disipadores 83/100, CPU 97/100 únicos).
+
+## Tramo 7 — 2026-12-24 (pasada x10 13:00, cajas Pop Air / H7 Flow 2024)
+
+- Fractal Design Pop Air: GPU máx. 405 mm con ventilador frontal montado, disipador máx. 170 mm (ficha del fabricante reproducida en https://www.adorama.com/fractal-design-pop-air-tempered-glass-atx-mid-tower-case/p/fdcpoa1a02 y https://www.newegg.com/global/ae-en/black-fractal-design-pop-air-atx-mid-tower/p/N82E16811352167). No confundir con Pop Silent (380 mm) ni Pop XL Air.
+- NZXT H7 Flow (2024): GPU máx. 410 mm, disipador máx. 185 mm (ficha oficial NZXT https://support.nzxt.com/hc/en-us/articles/40379376386203-H7-Flow-2024-Specs).
+- Rango pSEO caja+GPU 40→42 para incluir ambas (quedan justo tras el corte anterior); CPU de cola 95→94 (sale Threadripper 3970X del rango generado) para seguir bajo el límite de 20.000 archivos de Cloudflare Pages.
