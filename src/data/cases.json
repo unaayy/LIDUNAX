@@ -420,16 +420,16 @@
     "slug": "nzxt-h6-flow-rgb",
     "brand": "NZXT",
     "model": "NZXT H6 Flow RGB",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 365,
+    "maxCoolerHeightMM": 163
   },
   {
     "type": "case",
     "slug": "asus-prime-ap201",
     "brand": "Asus",
     "model": "Asus Prime AP201",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 338,
+    "maxCoolerHeightMM": 170
   },
   {
     "type": "case",
@@ -492,8 +492,8 @@
     "slug": "nzxt-h6-flow-rgb",
     "brand": "NZXT",
     "model": "NZXT H6 Flow RGB",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 365,
+    "maxCoolerHeightMM": 163
   },
   {
     "type": "case",
@@ -1612,8 +1612,8 @@
     "slug": "asus-prime-ap201",
     "brand": "Asus",
     "model": "Asus Prime AP201",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 338,
+    "maxCoolerHeightMM": 170
   },
   {
     "type": "case",
@@ -1692,8 +1692,8 @@
     "slug": "asus-prime-ap201",
     "brand": "Asus",
     "model": "Asus Prime AP201",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 338,
+    "maxCoolerHeightMM": 170
   },
   {
     "type": "case",
@@ -2652,8 +2652,8 @@
     "slug": "asus-prime-ap201",
     "brand": "Asus",
     "model": "Asus Prime AP201",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 338,
+    "maxCoolerHeightMM": 170
   },
   {
     "type": "case",

@@ -40,4 +40,5 @@ export const CASE_HUBS: Record<string, { name: string; path: string }> = {
   'montech-x3-mesh': { name: 'Montech X3 Mesh', path: '/montech-x3-mesh-que-grafica-y-disipador-caben' },
   'cooler-master-elite-301-lite': { name: 'Cooler Master Elite 301 Lite', path: '/cooler-master-elite-301-lite-que-grafica-y-disipador-caben' },
   'corsair-frame-4000d': { name: 'Corsair FRAME 4000D', path: '/corsair-frame-4000d-que-grafica-y-disipador-caben' },
+  'nzxt-h6-flow-rgb': { name: 'NZXT H6 Flow RGB', path: '/nzxt-h6-flow-rgb-que-grafica-y-disipador-caben' },
 };
