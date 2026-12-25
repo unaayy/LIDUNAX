@@ -39,4 +39,5 @@ export const CASE_HUBS: Record<string, { name: string; path: string }> = {
   'lian-li-o11-vision': { name: 'Lian Li O11 Vision', path: '/lian-li-o11-vision-que-grafica-y-disipador-caben' },
   'montech-x3-mesh': { name: 'Montech X3 Mesh', path: '/montech-x3-mesh-que-grafica-y-disipador-caben' },
   'cooler-master-elite-301-lite': { name: 'Cooler Master Elite 301 Lite', path: '/cooler-master-elite-301-lite-que-grafica-y-disipador-caben' },
+  'corsair-frame-4000d': { name: 'Corsair FRAME 4000D', path: '/corsair-frame-4000d-que-grafica-y-disipador-caben' },
 };
