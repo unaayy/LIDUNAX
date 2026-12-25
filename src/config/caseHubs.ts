@@ -41,4 +41,5 @@ export const CASE_HUBS: Record<string, { name: string; path: string }> = {
   'cooler-master-elite-301-lite': { name: 'Cooler Master Elite 301 Lite', path: '/cooler-master-elite-301-lite-que-grafica-y-disipador-caben' },
   'corsair-frame-4000d': { name: 'Corsair FRAME 4000D', path: '/corsair-frame-4000d-que-grafica-y-disipador-caben' },
   'nzxt-h6-flow-rgb': { name: 'NZXT H6 Flow RGB', path: '/nzxt-h6-flow-rgb-que-grafica-y-disipador-caben' },
+  'asus-prime-ap201': { name: 'Asus Prime AP201', path: '/asus-prime-ap201-que-grafica-y-disipador-caben' },
 };
