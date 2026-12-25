@@ -38,4 +38,5 @@ export const CASE_HUBS: Record<string, { name: string; path: string }> = {
   'musetex-y6': { name: 'MUSETEX Y6', path: '/musetex-y6-que-grafica-y-disipador-caben' },
   'lian-li-o11-vision': { name: 'Lian Li O11 Vision', path: '/lian-li-o11-vision-que-grafica-y-disipador-caben' },
   'montech-x3-mesh': { name: 'Montech X3 Mesh', path: '/montech-x3-mesh-que-grafica-y-disipador-caben' },
+  'cooler-master-elite-301-lite': { name: 'Cooler Master Elite 301 Lite', path: '/cooler-master-elite-301-lite-que-grafica-y-disipador-caben' },
 };

@@ -396,8 +396,8 @@
     "slug": "cooler-master-elite-301-lite",
     "brand": "Cooler",
     "model": "Cooler Master Elite 301 Lite",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 365,
+    "maxCoolerHeightMM": 163
   },
   {
     "type": "case",
@@ -412,8 +412,8 @@
     "slug": "corsair-frame-4000d",
     "brand": "Corsair",
     "model": "Corsair FRAME 4000D",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 405,
+    "maxCoolerHeightMM": 170
   },
   {
     "type": "case",
@@ -2748,8 +2748,8 @@
     "slug": "cooler-master-elite-301-lite",
     "brand": "Cooler",
     "model": "Cooler Master Elite 301 Lite",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 365,
+    "maxCoolerHeightMM": 163
   },
   {
     "type": "case",
@@ -3036,8 +3036,8 @@
     "slug": "corsair-frame-4000d",
     "brand": "Corsair",
     "model": "Corsair FRAME 4000D",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 405,
+    "maxCoolerHeightMM": 170
   },
   {
     "type": "case",
