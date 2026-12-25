@@ -37,4 +37,5 @@ export const CASE_HUBS: Record<string, { name: string; path: string }> = {
   'corsair-3000d-airflow': { name: 'Corsair 3000D Airflow', path: '/corsair-3000d-airflow-que-grafica-y-disipador-caben' },
   'musetex-y6': { name: 'MUSETEX Y6', path: '/musetex-y6-que-grafica-y-disipador-caben' },
   'lian-li-o11-vision': { name: 'Lian Li O11 Vision', path: '/lian-li-o11-vision-que-grafica-y-disipador-caben' },
+  'montech-x3-mesh': { name: 'Montech X3 Mesh', path: '/montech-x3-mesh-que-grafica-y-disipador-caben' },
 };
