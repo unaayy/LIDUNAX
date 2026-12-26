@@ -240,3 +240,8 @@ En el top-40 GPU, 5 slugs se repetían para gráficas distintas (sapphire-pulse 
 
 - Antec C8 (Constellation C8): GPU máx. 440 mm, disipador máx. 175 mm (ficha del fabricante reproducida en https://www.overclockers.co.uk/antec-c8-argb-full-tower-white/CAS-ATC-02733.html y https://www.pccasegear.com/products/66167/antec-constellation-c8-dual-chamber-case-aluminum-white; full tower E-ATX/ATX/micro-ATX/ITX, fuente máx. 210 mm sin cable). No confundir con la C5 (410/160 mm) ni con la C8 Curve Wood (mismas medidas 440/175, otro frontal).
 - Rango pSEO caja+GPU 57→59 para incluir la C8 (la entrada 58 es duplicado de la A3-mATX); sin recorte de CPU esta pasada: el build queda por debajo de 20.000 archivos, recortar cola en la siguiente ampliación si hace falta.
+
+## Tramo 15 — 2026-12-26 (pasada x10 16:09, caja Versa H18)
+
+- Thermaltake Versa H18: GPU máx. 350 mm SIN ventilador frontal, disipador máx. 155 mm, fuente máx. 220 mm (ficha del fabricante reproducida en https://www.scan.co.uk/products/thermaltake-versa-h18-black-micro-atx-chassis-with-window-microatx-mini-itx-120mm-fan-2x-usb20-usb30 y https://www.eteknix.com/thermaltake-versa-h18-micro-atx-chassis-review/). Micro-ATX/mini-ITX. Ojo: con ventilador frontal de 25 mm el hueco de gráfica baja a ~325 mm; una Astral 5090 de 358 mm no cabe ni sin ventilador y un Peerless Assassin de 155 mm queda en el límite exacto.
+- Rango pSEO caja+GPU 59→60 para incluir la Versa H18; CPU de cola 86→85 para seguir bajo el límite de 20.000 archivos de Cloudflare Pages.

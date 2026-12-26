@@ -45,4 +45,5 @@ export const CASE_HUBS: Record<string, { name: string; path: string }> = {
   'montech-xr-wood': { name: 'Montech XR Wood', path: '/montech-xr-wood-que-grafica-y-disipador-caben' },
   'montech-x5m': { name: 'Montech X5M', path: '/montech-x5m-que-grafica-y-disipador-caben' },
   'antec-c8': { name: 'Antec C8', path: '/antec-c8-que-grafica-y-disipador-caben' },
+  'thermaltake-versa-h18': { name: 'Thermaltake Versa H18', path: '/thermaltake-versa-h18-que-grafica-y-disipador-caben' },
 };

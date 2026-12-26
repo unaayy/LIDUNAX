@@ -476,8 +476,8 @@
     "slug": "thermaltake-versa-h18",
     "brand": "Thermaltake",
     "model": "Thermaltake Versa H18",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 350,
+    "maxCoolerHeightMM": 155
   },
   {
     "type": "case",
@@ -1284,8 +1284,8 @@
     "slug": "thermaltake-versa-h18",
     "brand": "Thermaltake",
     "model": "Thermaltake Versa H18",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 350,
+    "maxCoolerHeightMM": 155
   },
   {
     "type": "case",
