@@ -524,8 +524,8 @@
     "slug": "nzxt-h9-elite",
     "brand": "NZXT",
     "model": "NZXT H9 Elite",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 435,
+    "maxCoolerHeightMM": 165
   },
   {
     "type": "case",
@@ -708,8 +708,8 @@
     "slug": "nzxt-h9-elite",
     "brand": "NZXT",
     "model": "NZXT H9 Elite",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 435,
+    "maxCoolerHeightMM": 165
   },
   {
     "type": "case",

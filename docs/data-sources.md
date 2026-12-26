@@ -250,3 +250,9 @@ En el top-40 GPU, 5 slugs se repetían para gráficas distintas (sapphire-pulse 
 
 - Corsair 5000D Airflow: GPU máx. 420 mm, disipador máx. 170 mm, fuente máx. 250 mm (ficha oficial Corsair https://www.corsair.com/uk/en/p/pc-cases/cc-9011210-ww/5000d-airflow-tempered-glass-mid-tower-atx-pc-case-black-cc-9011210-ww). Mid-tower ATX/E-ATX; mismas medidas que la iCUE 5000D RGB Airflow y la 5000D sin Airflow; no confundir con la 4000D Airflow (360/170 mm). Ojo: un NH-D15 de 168 mm entra con solo +2 mm; un radiador frontal resta grosor al hueco de gráfica.
 - Rango pSEO caja+GPU 60→63 para incluir la 5000D Airflow (la Silverstone Alta F2 intermedia entra sin datos, noindex y fuera del sitemap; la entrada 62 es duplicado de la H6 Flow RGB); CPU de cola 85→84 (sale Intel Core i5-9400F del rango generado) para seguir bajo el límite de 20.000 archivos de Cloudflare Pages.
+
+## Tramo 17 — 2026-12-26 (pasada x10 21:00, caja H9 Elite)
+
+- NZXT H9 Elite: GPU máx. 435 mm, disipador máx. 165 mm, fuente máx. 200 mm (ficha oficial NZXT https://nzxt.com/products/h9-elite y soporte https://support.nzxt.com/hc/en-us/articles/37840024628891-H9-2023-Series-Specs). Mismo chasis/medidas que la H9 Flow (2023) ya poblada; la Elite añade cristal superior y ventiladores RGB. Ojo: un NH-D15 de 168 mm no cabe (se pasa por 3 mm).
+- Silverstone Alta F2 sin poblar: su GPU máx. depende de la orientación (354 mm estándar / 604 mm con I/O trasera; disipador 205 mm), un único veredicto sería engañoso, igual que la A3-mATX y la CH160.
+- Rango pSEO caja+GPU 63→66 para incluir la H9 Elite (Ridge y 3500X intermedias entran sin datos, noindex y fuera del sitemap); CPU de cola 84→83 (sale AMD Ryzen 3 3100 del rango generado) para seguir bajo el límite de 20.000 archivos de Cloudflare Pages.
