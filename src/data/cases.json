@@ -452,8 +452,8 @@
     "slug": "montech-x5m",
     "brand": "Montech",
     "model": "Montech X5M",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 405,
+    "maxCoolerHeightMM": 165
   },
   {
     "type": "case",
@@ -1388,8 +1388,8 @@
     "slug": "montech-x5m",
     "brand": "Montech",
     "model": "Montech X5M",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 405,
+    "maxCoolerHeightMM": 165
   },
   {
     "type": "case",

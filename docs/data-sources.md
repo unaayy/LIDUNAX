@@ -230,3 +230,8 @@ En el top-40 GPU, 5 slugs se repetían para gráficas distintas (sapphire-pulse 
 - Montech XR Wood: GPU máx. 420 mm, disipador máx. 175 mm (ficha del fabricante reproducida en https://www.newegg.com/montech-atx-cases-steel-plastic-wood-computer-cases-atx-form-xr-wood-black/p/N82E16811970017?Item=N82E16811970017 y review con tabla de especificaciones https://geekawhat.com/montech-xr-wood-case-review/); mismas medidas que la XR original ya poblada.
 - DeepCool CH160 sin poblar: su GPU máx. depende de la fuente (305 mm con SFX/SFX-L, 230 mm con ATX; disipador 172 mm), un único veredicto sería engañoso, igual que la A3-mATX.
 - Rango pSEO caja+GPU 54→55 para incluir la XR Wood; CPU de cola 88→87 (sale Intel Core i5-14400 del rango generado) para seguir bajo el límite de 20.000 archivos de Cloudflare Pages.
+
+## Tramo 13 — 2026-12-26 (pasada x10 10:45, caja X5M)
+
+- Montech X5M: GPU máx. 405 mm, disipador máx. 165 mm (ficha del fabricante reproducida en https://www.newegg.com/global/kr-en/montech-micro-atx-cases-case-computer-cases-atx-form-black-x5m/p/N82E16811970029?Item=N82E16811970029 y https://www.scan.co.uk/products/montech-x5m-black-micro-atx-chassis-w-tempered-glass-4-x-120mm-argb-fans-usb30-matx-mitx). Micro-ATX/mini-ITX; no confundir con la X5 ATX (410/165 mm). Ojo: un NH-D15 de 168 mm se pasa por 3 mm.
+- Rango pSEO caja+GPU 55→57 para incluir la X5M (la CH160 intermedia entra sin datos, noindex y fuera del sitemap); CPU de cola 87→86 (sale Intel Core i7-10700K del rango generado) para seguir bajo el límite de 20.000 archivos de Cloudflare Pages.

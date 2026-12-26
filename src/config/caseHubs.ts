@@ -43,4 +43,5 @@ export const CASE_HUBS: Record<string, { name: string; path: string }> = {
   'nzxt-h6-flow-rgb': { name: 'NZXT H6 Flow RGB', path: '/nzxt-h6-flow-rgb-que-grafica-y-disipador-caben' },
   'asus-prime-ap201': { name: 'Asus Prime AP201', path: '/asus-prime-ap201-que-grafica-y-disipador-caben' },
   'montech-xr-wood': { name: 'Montech XR Wood', path: '/montech-xr-wood-que-grafica-y-disipador-caben' },
+  'montech-x5m': { name: 'Montech X5M', path: '/montech-x5m-que-grafica-y-disipador-caben' },
 };
