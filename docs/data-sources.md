@@ -235,3 +235,8 @@ En el top-40 GPU, 5 slugs se repetían para gráficas distintas (sapphire-pulse 
 
 - Montech X5M: GPU máx. 405 mm, disipador máx. 165 mm (ficha del fabricante reproducida en https://www.newegg.com/global/kr-en/montech-micro-atx-cases-case-computer-cases-atx-form-black-x5m/p/N82E16811970029?Item=N82E16811970029 y https://www.scan.co.uk/products/montech-x5m-black-micro-atx-chassis-w-tempered-glass-4-x-120mm-argb-fans-usb30-matx-mitx). Micro-ATX/mini-ITX; no confundir con la X5 ATX (410/165 mm). Ojo: un NH-D15 de 168 mm se pasa por 3 mm.
 - Rango pSEO caja+GPU 55→57 para incluir la X5M (la CH160 intermedia entra sin datos, noindex y fuera del sitemap); CPU de cola 87→86 (sale Intel Core i7-10700K del rango generado) para seguir bajo el límite de 20.000 archivos de Cloudflare Pages.
+
+## Tramo 14 — 2026-12-26 (pasada x10 13:00, caja Antec C8)
+
+- Antec C8 (Constellation C8): GPU máx. 440 mm, disipador máx. 175 mm (ficha del fabricante reproducida en https://www.overclockers.co.uk/antec-c8-argb-full-tower-white/CAS-ATC-02733.html y https://www.pccasegear.com/products/66167/antec-constellation-c8-dual-chamber-case-aluminum-white; full tower E-ATX/ATX/micro-ATX/ITX, fuente máx. 210 mm sin cable). No confundir con la C5 (410/160 mm) ni con la C8 Curve Wood (mismas medidas 440/175, otro frontal).
+- Rango pSEO caja+GPU 57→59 para incluir la C8 (la entrada 58 es duplicado de la A3-mATX); sin recorte de CPU esta pasada: el build queda por debajo de 20.000 archivos, recortar cola en la siguiente ampliación si hace falta.

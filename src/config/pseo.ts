@@ -11,7 +11,7 @@ export const PSEO_LIMITS = {
   // slugs desambiguados el total superaba el límite (20.654) y el build
   // de producción fallaba; cpus 100->95 deja ~19.800 archivos.
   cpuCooler: { cpus: 86, coolers: 100 },
-  caseGpu: { cases: 57, gpus: 40 },
+  caseGpu: { cases: 59, gpus: 40 },
   psuGpuCpu: { psus: 10, gpus: 10, cpus: 10 },
 } as const;
 

@@ -468,8 +468,8 @@
     "slug": "antec-c8",
     "brand": "Antec",
     "model": "Antec C8",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 440,
+    "maxCoolerHeightMM": 175
   },
   {
     "type": "case",
@@ -2252,8 +2252,8 @@
     "slug": "antec-c8",
     "brand": "Antec",
     "model": "Antec C8",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 440,
+    "maxCoolerHeightMM": 175
   },
   {
     "type": "case",
@@ -2444,8 +2444,8 @@
     "slug": "antec-c8",
     "brand": "Antec",
     "model": "Antec C8",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 440,
+    "maxCoolerHeightMM": 175
   },
   {
     "type": "case",
