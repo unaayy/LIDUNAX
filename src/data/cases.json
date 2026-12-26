@@ -436,8 +436,8 @@
     "slug": "montech-xr-wood",
     "brand": "Montech",
     "model": "Montech XR Wood",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 420,
+    "maxCoolerHeightMM": 175
   },
   {
     "type": "case",
@@ -2124,8 +2124,8 @@
     "slug": "montech-xr-wood",
     "brand": "Montech",
     "model": "Montech XR Wood",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 420,
+    "maxCoolerHeightMM": 175
   },
   {
     "type": "case",

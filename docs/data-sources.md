@@ -224,3 +224,9 @@ En el top-40 GPU, 5 slugs se repetían para gráficas distintas (sapphire-pulse 
 - NZXT H6 Flow RGB: GPU máx. 365 mm, disipador máx. 163 mm (ficha oficial NZXT https://nzxt.com/en-intl/products/h6-flow-rgb y soporte https://support.nzxt.com/hc/en-us/articles/40183529624347-H6-Flow-2023-Specs; mismo chasis que H6 Flow). Ojo: una Astral 5090 de 358 mm entra con solo +7 mm y un NH-D15 de 168 mm no cabe; no confundir con la H6 RGB+ (390/165).
 - Asus Prime AP201: GPU máx. 338 mm, disipador máx. 170 mm (ficha oficial ASUS https://www.asus.com/uk/motherboards-components/cases/prime/asus-prime-ap201-microatx-case/techspec/). Micro-ATX/mini-ITX; no confundir con AP202 ni A21 (380/165).
 - Rango pSEO caja+GPU 52→54 para incluir ambas; CPU de cola 90→88 (sale AMD Ryzen 9 3900X del rango generado; 89 era duplicado) para seguir bajo el límite de 20.000 archivos de Cloudflare Pages.
+
+## Tramo 12 — 2026-12-26 (pasada x10 08:00, caja XR Wood)
+
+- Montech XR Wood: GPU máx. 420 mm, disipador máx. 175 mm (ficha del fabricante reproducida en https://www.newegg.com/montech-atx-cases-steel-plastic-wood-computer-cases-atx-form-xr-wood-black/p/N82E16811970017?Item=N82E16811970017 y review con tabla de especificaciones https://geekawhat.com/montech-xr-wood-case-review/); mismas medidas que la XR original ya poblada.
+- DeepCool CH160 sin poblar: su GPU máx. depende de la fuente (305 mm con SFX/SFX-L, 230 mm con ATX; disipador 172 mm), un único veredicto sería engañoso, igual que la A3-mATX.
+- Rango pSEO caja+GPU 54→55 para incluir la XR Wood; CPU de cola 88→87 (sale Intel Core i5-14400 del rango generado) para seguir bajo el límite de 20.000 archivos de Cloudflare Pages.
