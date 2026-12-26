@@ -46,4 +46,5 @@ export const CASE_HUBS: Record<string, { name: string; path: string }> = {
   'montech-x5m': { name: 'Montech X5M', path: '/montech-x5m-que-grafica-y-disipador-caben' },
   'antec-c8': { name: 'Antec C8', path: '/antec-c8-que-grafica-y-disipador-caben' },
   'thermaltake-versa-h18': { name: 'Thermaltake Versa H18', path: '/thermaltake-versa-h18-que-grafica-y-disipador-caben' },
+  'corsair-5000d-airflow': { name: 'Corsair 5000D Airflow', path: '/corsair-5000d-airflow-que-grafica-y-disipador-caben' },
 };

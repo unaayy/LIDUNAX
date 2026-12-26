@@ -500,8 +500,8 @@
     "slug": "corsair-5000d-airflow",
     "brand": "Corsair",
     "model": "Corsair 5000D AIRFLOW",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 420,
+    "maxCoolerHeightMM": 170
   },
   {
     "type": "case",
@@ -3308,8 +3308,8 @@
     "slug": "corsair-5000d-airflow",
     "brand": "Corsair",
     "model": "Corsair 5000D AIRFLOW",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 420,
+    "maxCoolerHeightMM": 170
   },
   {
     "type": "case",

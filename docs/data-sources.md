@@ -245,3 +245,8 @@ En el top-40 GPU, 5 slugs se repetían para gráficas distintas (sapphire-pulse 
 
 - Thermaltake Versa H18: GPU máx. 350 mm SIN ventilador frontal, disipador máx. 155 mm, fuente máx. 220 mm (ficha del fabricante reproducida en https://www.scan.co.uk/products/thermaltake-versa-h18-black-micro-atx-chassis-with-window-microatx-mini-itx-120mm-fan-2x-usb20-usb30 y https://www.eteknix.com/thermaltake-versa-h18-micro-atx-chassis-review/). Micro-ATX/mini-ITX. Ojo: con ventilador frontal de 25 mm el hueco de gráfica baja a ~325 mm; una Astral 5090 de 358 mm no cabe ni sin ventilador y un Peerless Assassin de 155 mm queda en el límite exacto.
 - Rango pSEO caja+GPU 59→60 para incluir la Versa H18; CPU de cola 86→85 para seguir bajo el límite de 20.000 archivos de Cloudflare Pages.
+
+## Tramo 16 — 2026-12-26 (pasada x10 19:01, caja 5000D Airflow)
+
+- Corsair 5000D Airflow: GPU máx. 420 mm, disipador máx. 170 mm, fuente máx. 250 mm (ficha oficial Corsair https://www.corsair.com/uk/en/p/pc-cases/cc-9011210-ww/5000d-airflow-tempered-glass-mid-tower-atx-pc-case-black-cc-9011210-ww). Mid-tower ATX/E-ATX; mismas medidas que la iCUE 5000D RGB Airflow y la 5000D sin Airflow; no confundir con la 4000D Airflow (360/170 mm). Ojo: un NH-D15 de 168 mm entra con solo +2 mm; un radiador frontal resta grosor al hueco de gráfica.
+- Rango pSEO caja+GPU 60→63 para incluir la 5000D Airflow (la Silverstone Alta F2 intermedia entra sin datos, noindex y fuera del sitemap; la entrada 62 es duplicado de la H6 Flow RGB); CPU de cola 85→84 (sale Intel Core i5-9400F del rango generado) para seguir bajo el límite de 20.000 archivos de Cloudflare Pages.
