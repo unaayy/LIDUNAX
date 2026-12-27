@@ -266,3 +266,8 @@ En el top-40 GPU, 5 slugs se repetían para gráficas distintas (sapphire-pulse 
 
 - Corsair 3500X (sin ARGB): cifras en conflicto en la propia Corsair — la ficha de producto declara GPU máx. 425 mm y disipador máx. 170 mm (https://www.corsair.com/us/en/p/pc-cases/cc-9011276-ww/3500x-mid-tower-pc-case-cc-9011276-ww), mientras la página de la serie 3500X declara 410 mm de GPU y 170 mm de disipador (https://www.corsair.com/it/en/explorer/diy-builder/cases/3500x-mid-tower-case/), cifra que reproducen Scan y Overclockers. Se puebla el mínimo conservador 410/170 mm, igual que la 3500X ARGB ya poblada (mismo chasis), para no dar por buena una gráfica que no entre. Fuente máx. 180 mm.
 - Sin ampliación de rango: la 3500X ya estaba dentro del rango pSEO caja+GPU (66); al poblar el dato sus combinaciones entran solas en índice/sitemap.
+
+## Tramo 20 — 2026-12-27 (pasada x10 13:00, caja Zalman T3 PLUS)
+
+- Zalman T3 PLUS: GPU máx. 290 mm, disipador máx. 150 mm, fuente máx. 140 mm con bahía HDD (290 mm sin ella, según manual) (manual del fabricante reproducido en https://manuals.plus/zalman/t3-plus-matx-mini-tower-computer-case-manual.pdf y ficha reproducida en https://www.gifttree.co.nz/products/gift-tree-zalman-t3-plus-matx-mini-tower-black-case/). Micro-ATX/mini-ITX; no confundir con la antigua ZM-T3/T3 (GPU 250–300 mm según configuración). Ojo: una RTX 5070 Ti de 303 mm y un Peerless Assassin de 155 mm no caben; alguna review cita 300 mm de GPU, se usa la cifra del manual (290 mm).
+- Rango pSEO caja+GPU 66→67 para incluir la T3 PLUS; sin recorte de CPU esta pasada (build por debajo de 20.000 archivos, recortar cola en la siguiente ampliación si hace falta).
