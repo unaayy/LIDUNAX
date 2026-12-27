@@ -256,3 +256,8 @@ En el top-40 GPU, 5 slugs se repetían para gráficas distintas (sapphire-pulse 
 - NZXT H9 Elite: GPU máx. 435 mm, disipador máx. 165 mm, fuente máx. 200 mm (ficha oficial NZXT https://nzxt.com/products/h9-elite y soporte https://support.nzxt.com/hc/en-us/articles/37840024628891-H9-2023-Series-Specs). Mismo chasis/medidas que la H9 Flow (2023) ya poblada; la Elite añade cristal superior y ventiladores RGB. Ojo: un NH-D15 de 168 mm no cabe (se pasa por 3 mm).
 - Silverstone Alta F2 sin poblar: su GPU máx. depende de la orientación (354 mm estándar / 604 mm con I/O trasera; disipador 205 mm), un único veredicto sería engañoso, igual que la A3-mATX y la CH160.
 - Rango pSEO caja+GPU 63→66 para incluir la H9 Elite (Ridge y 3500X intermedias entran sin datos, noindex y fuera del sitemap); CPU de cola 84→83 (sale AMD Ryzen 3 3100 del rango generado) para seguir bajo el límite de 20.000 archivos de Cloudflare Pages.
+
+## Tramo 18 — 2026-12-27 (pasada x10 08:00, caja Ridge)
+
+- Fractal Design Ridge PCIe 4.0: GPU máx. 335 mm sin SSD de 2,5" frontal y 325 mm con SSD instalado, disipador máx. 70 mm, fuente SFX/SFX-L hasta 130 mm (product sheet oficial del fabricante https://cdn.sanity.io/files/uxzbxy2o/production/0a886c56e7ba1f672acf612d4687aa3ee67328db.pdf). Se puebla el mínimo conservador 325/70 mm para no dar por buena una gráfica que no entre con el SSD montado. Ojo también al grosor/altura de la gráfica: 57 mm con los 2 ventiladores laterales de 140 mm (82 mm sin ellos) y 125 mm de altura con ventiladores superiores (137 mm sin ellos); mini-ITX/mini-DTX, riser PCIe 4.0 incluido.
+- Sin ampliación de rango: la Ridge ya estaba dentro del rango pSEO caja+GPU (66); al poblar el dato sus combinaciones entran solas en índice/sitemap.

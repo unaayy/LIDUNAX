@@ -48,4 +48,5 @@ export const CASE_HUBS: Record<string, { name: string; path: string }> = {
   'thermaltake-versa-h18': { name: 'Thermaltake Versa H18', path: '/thermaltake-versa-h18-que-grafica-y-disipador-caben' },
   'corsair-5000d-airflow': { name: 'Corsair 5000D Airflow', path: '/corsair-5000d-airflow-que-grafica-y-disipador-caben' },
   'nzxt-h9-elite': { name: 'NZXT H9 Elite', path: '/nzxt-h9-elite-que-grafica-y-disipador-caben' },
+  'fractal-design-ridge-pcie-4-0': { name: 'Fractal Design Ridge', path: '/fractal-design-ridge-que-grafica-y-disipador-caben' },
 };

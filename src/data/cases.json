@@ -508,8 +508,8 @@
     "slug": "fractal-design-ridge-pcie-4-0",
     "brand": "Fractal",
     "model": "Fractal Design Ridge PCIe 4.0",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 325,
+    "maxCoolerHeightMM": 70
   },
   {
     "type": "case",
@@ -972,8 +972,8 @@
     "slug": "fractal-design-ridge-pcie-4-0",
     "brand": "Fractal",
     "model": "Fractal Design Ridge PCIe 4.0",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 325,
+    "maxCoolerHeightMM": 70
   },
   {
     "type": "case",
