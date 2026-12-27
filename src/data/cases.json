@@ -516,8 +516,8 @@
     "slug": "corsair-3500x",
     "brand": "Corsair",
     "model": "Corsair 3500X",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 410,
+    "maxCoolerHeightMM": 170
   },
   {
     "type": "case",
@@ -1564,8 +1564,8 @@
     "slug": "corsair-3500x",
     "brand": "Corsair",
     "model": "Corsair 3500X",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 410,
+    "maxCoolerHeightMM": 170
   },
   {
     "type": "case",

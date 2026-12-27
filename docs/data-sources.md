@@ -261,3 +261,8 @@ En el top-40 GPU, 5 slugs se repetían para gráficas distintas (sapphire-pulse 
 
 - Fractal Design Ridge PCIe 4.0: GPU máx. 335 mm sin SSD de 2,5" frontal y 325 mm con SSD instalado, disipador máx. 70 mm, fuente SFX/SFX-L hasta 130 mm (product sheet oficial del fabricante https://cdn.sanity.io/files/uxzbxy2o/production/0a886c56e7ba1f672acf612d4687aa3ee67328db.pdf). Se puebla el mínimo conservador 325/70 mm para no dar por buena una gráfica que no entre con el SSD montado. Ojo también al grosor/altura de la gráfica: 57 mm con los 2 ventiladores laterales de 140 mm (82 mm sin ellos) y 125 mm de altura con ventiladores superiores (137 mm sin ellos); mini-ITX/mini-DTX, riser PCIe 4.0 incluido.
 - Sin ampliación de rango: la Ridge ya estaba dentro del rango pSEO caja+GPU (66); al poblar el dato sus combinaciones entran solas en índice/sitemap.
+
+## Tramo 19 — 2026-12-27 (pasada x10 10:45, caja 3500X)
+
+- Corsair 3500X (sin ARGB): cifras en conflicto en la propia Corsair — la ficha de producto declara GPU máx. 425 mm y disipador máx. 170 mm (https://www.corsair.com/us/en/p/pc-cases/cc-9011276-ww/3500x-mid-tower-pc-case-cc-9011276-ww), mientras la página de la serie 3500X declara 410 mm de GPU y 170 mm de disipador (https://www.corsair.com/it/en/explorer/diy-builder/cases/3500x-mid-tower-case/), cifra que reproducen Scan y Overclockers. Se puebla el mínimo conservador 410/170 mm, igual que la 3500X ARGB ya poblada (mismo chasis), para no dar por buena una gráfica que no entre. Fuente máx. 180 mm.
+- Sin ampliación de rango: la 3500X ya estaba dentro del rango pSEO caja+GPU (66); al poblar el dato sus combinaciones entran solas en índice/sitemap.
