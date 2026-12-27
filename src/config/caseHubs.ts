@@ -53,4 +53,5 @@ export const CASE_HUBS: Record<string, { name: string; path: string }> = {
   'zalman-t3-plus': { name: 'Zalman T3 PLUS', path: '/zalman-t3-plus-que-grafica-y-disipador-caben' },
   'antec-flux-pro': { name: 'Antec FLUX PRO', path: '/antec-flux-pro-que-grafica-y-disipador-caben' },
   'cooler-master-elite-301': { name: 'Cooler Master Elite 301', path: '/cooler-master-elite-301-que-grafica-y-disipador-caben' },
+  'jonsbo-jonsplus-z20': { name: 'Jonsbo Z20', path: '/jonsbo-z20-que-grafica-y-disipador-caben' },
 };

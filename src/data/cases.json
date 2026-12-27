@@ -564,8 +564,8 @@
     "slug": "jonsbo-jonsplus-z20",
     "brand": "Jonsbo",
     "model": "Jonsbo Jonsplus Z20",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 363,
+    "maxCoolerHeightMM": 163
   },
   {
     "type": "case",
@@ -3052,16 +3052,16 @@
     "slug": "jonsbo-jonsplus-z20",
     "brand": "Jonsbo",
     "model": "Jonsbo Jonsplus Z20",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 363,
+    "maxCoolerHeightMM": 163
   },
   {
     "type": "case",
     "slug": "jonsbo-jonsplus-z20",
     "brand": "Jonsbo",
     "model": "Jonsbo Jonsplus Z20",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 363,
+    "maxCoolerHeightMM": 163
   },
   {
     "type": "case",
@@ -3404,8 +3404,8 @@
     "slug": "jonsbo-jonsplus-z20",
     "brand": "Jonsbo",
     "model": "Jonsbo Jonsplus Z20",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 363,
+    "maxCoolerHeightMM": 163
   },
   {
     "type": "case",
@@ -26660,8 +26660,8 @@
     "slug": "jonsbo-jonsplus-z20",
     "brand": "Jonsbo",
     "model": "Jonsbo Jonsplus Z20",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 363,
+    "maxCoolerHeightMM": 163
   },
   {
     "type": "case",
@@ -36044,8 +36044,8 @@
     "slug": "jonsbo-jonsplus-z20",
     "brand": "Jonsbo",
     "model": "Jonsbo Jonsplus Z20",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 363,
+    "maxCoolerHeightMM": 163
   },
   {
     "type": "case",

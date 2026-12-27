@@ -281,3 +281,8 @@ En el top-40 GPU, 5 slugs se repetían para gráficas distintas (sapphire-pulse 
 
 - Cooler Master Elite 301 (sin Lite): GPU máx. 365 mm SIN ventiladores frontales ni radiador, disipador máx. 163,5 mm (se pobla 163 conservador), fuente ATX máx. 160 mm, radiador 280 mm arriba / 240 mm delante (product sheet del fabricante https://gzhls.at/blob/ldb/3/1/1/c/6ebc590a00b9f235395f4d15e37c9b9198b5.pdf y ficha reproducida en https://www.newegg.com/global/sg-en/cooler-master-micro-atx-mini-tower-steel-plastic-tempered-glass-case-white-elite-301/p/N82E16811119457?Item=N82E16811119457). Mismo chasis y medidas que la Elite 301 Lite ya poblada; la diferencia es ventiladores ARGB y USB-C de serie. Ojo: con los ventiladores frontales montados hay que restar su grosor, una Astral 5090 de 358 mm deja de caber.
 - Rango pSEO caja+GPU 68→69 para incluir la Elite 301; sin recorte de CPU esta pasada (build por debajo de 20.000 archivos).
+
+## Tramo 23 — 2026-12-27 (pasada x10 21:00, caja Jonsbo Z20)
+
+- Jonsbo (Jonsplus) Z20: GPU máx. 363 mm, disipador máx. 164 mm (Intel) / 163 mm (AMD), radiador 240 mm arriba (manual/ficha del fabricante reproducidos en https://manuals.plus/asin/B0CWQK3LMB y https://www.guru3d.com/story/jonsbo-20-microatx-case-with-top-side-handle-released/). Se puebla 363/163 mm, el mínimo conservador entre plataformas, para no dar por bueno un disipador de 164 mm en AMD. Micro-ATX/mini-ITX con asa; fuente ATX corta recomendada (≤140 mm según el resto del hardware) o SFX/SFX-L. Ojo: una Astral 5090 de 358 mm entra con solo +5 mm.
+- Rango pSEO caja+GPU 69→71 para incluir la Z20 (la entrada 69 es duplicado de la O11 Dynamic EVO XL); CPU de cola 82→81 para seguir bajo el límite de 20.000 archivos de Cloudflare Pages.
