@@ -540,8 +540,8 @@
     "slug": "antec-flux-pro",
     "brand": "Antec",
     "model": "Antec FLUX PRO",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 455,
+    "maxCoolerHeightMM": 190
   },
   {
     "type": "case",
@@ -4244,8 +4244,8 @@
     "slug": "antec-flux-pro",
     "brand": "Antec",
     "model": "Antec FLUX PRO",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 455,
+    "maxCoolerHeightMM": 190
   },
   {
     "type": "case",

@@ -271,3 +271,8 @@ En el top-40 GPU, 5 slugs se repetían para gráficas distintas (sapphire-pulse 
 
 - Zalman T3 PLUS: GPU máx. 290 mm, disipador máx. 150 mm, fuente máx. 140 mm con bahía HDD (290 mm sin ella, según manual) (manual del fabricante reproducido en https://manuals.plus/zalman/t3-plus-matx-mini-tower-computer-case-manual.pdf y ficha reproducida en https://www.gifttree.co.nz/products/gift-tree-zalman-t3-plus-matx-mini-tower-black-case/). Micro-ATX/mini-ITX; no confundir con la antigua ZM-T3/T3 (GPU 250–300 mm según configuración). Ojo: una RTX 5070 Ti de 303 mm y un Peerless Assassin de 155 mm no caben; alguna review cita 300 mm de GPU, se usa la cifra del manual (290 mm).
 - Rango pSEO caja+GPU 66→67 para incluir la T3 PLUS; sin recorte de CPU esta pasada (build por debajo de 20.000 archivos, recortar cola en la siguiente ampliación si hace falta).
+
+## Tramo 21 — 2026-12-27 (pasada x10 16:09, caja FLUX PRO)
+
+- Antec FLUX PRO: GPU máx. 455 mm, disipador máx. 190 mm (ficha del fabricante reproducida en https://gamersnexus.net/cases/best-case-2024-so-far-antec-flux-pro-review-benchmarks y https://www.scan.co.uk/products/antec-flux-pro-black-wood-full-tower-chassis-w-tempered-glass-4x-140mm-2x-120mm-fans-usb-c-e-atx-atx). Full-tower E-ATX (placas hasta 285 mm de ancho); radiador 420 mm delante o arriba, no ambos a la vez (420+360 mm combinado); fuente máx. condicional 180/300 mm con jaula HDD, 470 mm sin ella, 180 mm lateral. No confundir con la FLUX sin PRO.
+- Rango pSEO caja+GPU 67→68 para incluir la FLUX PRO; CPU de cola 83→82 (sale Intel Core Ultra 5 245K del rango generado) para seguir bajo el límite de 20.000 archivos de Cloudflare Pages.

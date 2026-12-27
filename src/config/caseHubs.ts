@@ -51,4 +51,5 @@ export const CASE_HUBS: Record<string, { name: string; path: string }> = {
   'fractal-design-ridge-pcie-4-0': { name: 'Fractal Design Ridge', path: '/fractal-design-ridge-que-grafica-y-disipador-caben' },
   'corsair-3500x': { name: 'Corsair 3500X', path: '/corsair-3500x-que-grafica-y-disipador-caben' },
   'zalman-t3-plus': { name: 'Zalman T3 PLUS', path: '/zalman-t3-plus-que-grafica-y-disipador-caben' },
+  'antec-flux-pro': { name: 'Antec FLUX PRO', path: '/antec-flux-pro-que-grafica-y-disipador-caben' },
 };
