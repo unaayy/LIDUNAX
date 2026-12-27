@@ -548,8 +548,8 @@
     "slug": "cooler-master-elite-301",
     "brand": "Cooler",
     "model": "Cooler Master Elite 301",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 365,
+    "maxCoolerHeightMM": 163
   },
   {
     "type": "case",
@@ -6140,8 +6140,8 @@
     "slug": "cooler-master-elite-301",
     "brand": "Cooler",
     "model": "Cooler Master Elite 301",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 365,
+    "maxCoolerHeightMM": 163
   },
   {
     "type": "case",

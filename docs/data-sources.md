@@ -276,3 +276,8 @@ En el top-40 GPU, 5 slugs se repetían para gráficas distintas (sapphire-pulse 
 
 - Antec FLUX PRO: GPU máx. 455 mm, disipador máx. 190 mm (ficha del fabricante reproducida en https://gamersnexus.net/cases/best-case-2024-so-far-antec-flux-pro-review-benchmarks y https://www.scan.co.uk/products/antec-flux-pro-black-wood-full-tower-chassis-w-tempered-glass-4x-140mm-2x-120mm-fans-usb-c-e-atx-atx). Full-tower E-ATX (placas hasta 285 mm de ancho); radiador 420 mm delante o arriba, no ambos a la vez (420+360 mm combinado); fuente máx. condicional 180/300 mm con jaula HDD, 470 mm sin ella, 180 mm lateral. No confundir con la FLUX sin PRO.
 - Rango pSEO caja+GPU 67→68 para incluir la FLUX PRO; CPU de cola 83→82 (sale Intel Core Ultra 5 245K del rango generado) para seguir bajo el límite de 20.000 archivos de Cloudflare Pages.
+
+## Tramo 22 — 2026-12-27 (pasada x10 19:01, caja Elite 301)
+
+- Cooler Master Elite 301 (sin Lite): GPU máx. 365 mm SIN ventiladores frontales ni radiador, disipador máx. 163,5 mm (se pobla 163 conservador), fuente ATX máx. 160 mm, radiador 280 mm arriba / 240 mm delante (product sheet del fabricante https://gzhls.at/blob/ldb/3/1/1/c/6ebc590a00b9f235395f4d15e37c9b9198b5.pdf y ficha reproducida en https://www.newegg.com/global/sg-en/cooler-master-micro-atx-mini-tower-steel-plastic-tempered-glass-case-white-elite-301/p/N82E16811119457?Item=N82E16811119457). Mismo chasis y medidas que la Elite 301 Lite ya poblada; la diferencia es ventiladores ARGB y USB-C de serie. Ojo: con los ventiladores frontales montados hay que restar su grosor, una Astral 5090 de 358 mm deja de caber.
+- Rango pSEO caja+GPU 68→69 para incluir la Elite 301; sin recorte de CPU esta pasada (build por debajo de 20.000 archivos).
