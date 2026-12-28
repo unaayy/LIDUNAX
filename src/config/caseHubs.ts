@@ -54,4 +54,5 @@ export const CASE_HUBS: Record<string, { name: string; path: string }> = {
   'antec-flux-pro': { name: 'Antec FLUX PRO', path: '/antec-flux-pro-que-grafica-y-disipador-caben' },
   'cooler-master-elite-301': { name: 'Cooler Master Elite 301', path: '/cooler-master-elite-301-que-grafica-y-disipador-caben' },
   'jonsbo-jonsplus-z20': { name: 'Jonsbo Z20', path: '/jonsbo-z20-que-grafica-y-disipador-caben' },
+  'fractal-design-pop-mini-air': { name: 'Fractal Design Pop Mini Air', path: '/fractal-design-pop-mini-air-que-grafica-y-disipador-caben' },
 };

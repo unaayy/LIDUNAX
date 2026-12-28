@@ -286,3 +286,8 @@ En el top-40 GPU, 5 slugs se repetían para gráficas distintas (sapphire-pulse 
 
 - Jonsbo (Jonsplus) Z20: GPU máx. 363 mm, disipador máx. 164 mm (Intel) / 163 mm (AMD), radiador 240 mm arriba (manual/ficha del fabricante reproducidos en https://manuals.plus/asin/B0CWQK3LMB y https://www.guru3d.com/story/jonsbo-20-microatx-case-with-top-side-handle-released/). Se puebla 363/163 mm, el mínimo conservador entre plataformas, para no dar por bueno un disipador de 164 mm en AMD. Micro-ATX/mini-ITX con asa; fuente ATX corta recomendada (≤140 mm según el resto del hardware) o SFX/SFX-L. Ojo: una Astral 5090 de 358 mm entra con solo +5 mm.
 - Rango pSEO caja+GPU 69→71 para incluir la Z20 (la entrada 69 es duplicado de la O11 Dynamic EVO XL); CPU de cola 82→81 para seguir bajo el límite de 20.000 archivos de Cloudflare Pages.
+
+## Tramo 24 — 2026-12-28 (pasada x10 08:00, caja Pop Mini Air)
+
+- Fractal Design Pop Mini Air: GPU máx. 365 mm con ventilador frontal montado, disipador máx. 170 mm, fuente ATX máx. 150 mm, radiador 240 mm delante o arriba (arriba limita RAM a 46 mm) (product sheet del fabricante reproducido en http://content.etilize.com/Manufacturer-Brochure/1074015344.pdf y ficha reproducida en https://www.pccasegear.com/products/57872/fractal-design-pop-mini-air-rgb-tg-clear-tint-black). Se puebla 365/170 mm, la cifra con ventilador frontal; sin él hay más hueco, pero con radiador frontal hay que restar su grosor. Micro-ATX/mini-ITX; no confundir con la Pop Mini Silent. Ojo: una Astral 5090 de 358 mm entra con solo +7 mm y un NH-D15 de 168 mm con +2 mm.
+- Rango pSEO caja+GPU 71→72 para incluir la Pop Mini Air; sin recorte de CPU esta pasada (build por debajo de 20.000 archivos).

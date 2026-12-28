@@ -572,8 +572,8 @@
     "slug": "fractal-design-pop-mini-air",
     "brand": "Fractal",
     "model": "Fractal Design Pop Mini Air",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 365,
+    "maxCoolerHeightMM": 170
   },
   {
     "type": "case",
@@ -1396,8 +1396,8 @@
     "slug": "fractal-design-pop-mini-air",
     "brand": "Fractal",
     "model": "Fractal Design Pop Mini Air",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 365,
+    "maxCoolerHeightMM": 170
   },
   {
     "type": "case",
