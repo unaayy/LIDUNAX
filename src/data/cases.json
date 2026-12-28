@@ -652,8 +652,8 @@
     "slug": "okinos-cypress-3",
     "brand": "Okinos",
     "model": "Okinos Cypress 3",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 285,
+    "maxCoolerHeightMM": 164
   },
   {
     "type": "case",
@@ -3892,8 +3892,8 @@
     "slug": "okinos-cypress-3",
     "brand": "Okinos",
     "model": "Okinos Cypress 3",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 285,
+    "maxCoolerHeightMM": 164
   },
   {
     "type": "case",
