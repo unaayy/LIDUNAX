@@ -620,8 +620,8 @@
     "slug": "lian-li-a4-h20-x4",
     "brand": "Lian",
     "model": "Lian Li A4-H20 X4",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 322,
+    "maxCoolerHeightMM": 55
   },
   {
     "type": "case",

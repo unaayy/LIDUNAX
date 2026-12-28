@@ -58,4 +58,5 @@ export const CASE_HUBS: Record<string, { name: string; path: string }> = {
   'azza-fighter': { name: 'Azza Fighter', path: '/azza-fighter-que-grafica-y-disipador-caben' },
   'msi-mag-forge-321r-airflow': { name: 'MSI MAG Forge 321R Airflow', path: '/msi-mag-forge-321r-airflow-que-grafica-y-disipador-caben' },
   'jonsbo-d32-pro': { name: 'Jonsbo D32 PRO', path: '/jonsbo-d32-pro-que-grafica-y-disipador-caben' },
+  'lian-li-a4-h20-x4': { name: 'Lian Li A4-H20 X4', path: '/lian-li-a4-h20-x4-que-grafica-y-disipador-caben' },
 };
