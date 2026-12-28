@@ -612,8 +612,8 @@
     "slug": "jonsbo-d32-pro",
     "brand": "Jonsbo",
     "model": "Jonsbo D32 PRO",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 365,
+    "maxCoolerHeightMM": 163
   },
   {
     "type": "case",
@@ -3076,8 +3076,8 @@
     "slug": "jonsbo-d32-pro",
     "brand": "Jonsbo",
     "model": "Jonsbo D32 PRO",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 365,
+    "maxCoolerHeightMM": 163
   },
   {
     "type": "case",
