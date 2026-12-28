@@ -580,8 +580,8 @@
     "slug": "azza-fighter",
     "brand": "Azza",
     "model": "Azza Fighter",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 320,
+    "maxCoolerHeightMM": 155
   },
   {
     "type": "case",

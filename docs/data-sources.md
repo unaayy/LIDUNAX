@@ -291,3 +291,8 @@ En el top-40 GPU, 5 slugs se repetían para gráficas distintas (sapphire-pulse 
 
 - Fractal Design Pop Mini Air: GPU máx. 365 mm con ventilador frontal montado, disipador máx. 170 mm, fuente ATX máx. 150 mm, radiador 240 mm delante o arriba (arriba limita RAM a 46 mm) (product sheet del fabricante reproducido en http://content.etilize.com/Manufacturer-Brochure/1074015344.pdf y ficha reproducida en https://www.pccasegear.com/products/57872/fractal-design-pop-mini-air-rgb-tg-clear-tint-black). Se puebla 365/170 mm, la cifra con ventilador frontal; sin él hay más hueco, pero con radiador frontal hay que restar su grosor. Micro-ATX/mini-ITX; no confundir con la Pop Mini Silent. Ojo: una Astral 5090 de 358 mm entra con solo +7 mm y un NH-D15 de 168 mm con +2 mm.
 - Rango pSEO caja+GPU 71→72 para incluir la Pop Mini Air; sin recorte de CPU esta pasada (build por debajo de 20.000 archivos).
+
+## Tramo 25 — 2026-12-28 (pasada x10 10:45, caja Azza Fighter)
+
+- Azza Fighter (CSAZ-290): GPU máx. 320 mm, disipador máx. 155 mm, radiador frontal hasta 360 mm (manual del fabricante reproducido en https://manuals.plus/asin/B0DGFNGPPF). Mid-tower; dimensiones 390 x 195 x 450 mm. Ojo: una RX 9070 XT Sapphire Pulse de 320 mm y un Peerless Assassin 120 SE de 155 mm quedan ambos en el límite exacto (0 mm), sin margen para radiador/ventilador frontal extra ni para elevar el ventilador del disipador por RAM alta.
+- Rango pSEO caja+GPU 72→73 para incluir la Fighter; CPU de cola 81→80 para seguir bajo el límite de 20.000 archivos de Cloudflare Pages.
