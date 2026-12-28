@@ -296,3 +296,8 @@ En el top-40 GPU, 5 slugs se repetían para gráficas distintas (sapphire-pulse 
 
 - Azza Fighter (CSAZ-290): GPU máx. 320 mm, disipador máx. 155 mm, radiador frontal hasta 360 mm (manual del fabricante reproducido en https://manuals.plus/asin/B0DGFNGPPF). Mid-tower; dimensiones 390 x 195 x 450 mm. Ojo: una RX 9070 XT Sapphire Pulse de 320 mm y un Peerless Assassin 120 SE de 155 mm quedan ambos en el límite exacto (0 mm), sin margen para radiador/ventilador frontal extra ni para elevar el ventilador del disipador por RAM alta.
 - Rango pSEO caja+GPU 72→73 para incluir la Fighter; CPU de cola 81→80 para seguir bajo el límite de 20.000 archivos de Cloudflare Pages.
+
+## Tramo 26 — 2026-12-28 (pasada x10 13:00, caja MSI MAG Forge 321R Airflow)
+
+- MSI MAG Forge 321R Airflow: GPU máx. 390 mm con ventilador frontal preinstalado, altura de gráfica máx. 150 mm, disipador máx. 160 mm, fuente máx. 200 mm sin bandeja HDD (160 mm con ella), radiador frontal hasta 240 mm y superior hasta 360 mm (ficha y manual del fabricante: https://www.msi.com/PC-Case/MAG-FORGE-321R-AIRFLOW/Specification y https://download-2.msi.com/archive/mnu_exe/case/MAGFORGE320R321R120A121AAIRFLOW_EN.pdf). Mid-tower ATX; no confundir con la 320R (mismo chasis y medidas, distinta configuración de ventiladores) ni con las 120A/121A (GPU máx. 330 mm). Ojo: un Peerless Assassin 120 SE de 155 mm entra con solo +5 mm y un NH-D15 de 168 mm no cabe.
+- Rango pSEO caja+GPU 73→76 para incluir la 321R (las entradas 73 y 74 son duplicados de North XL y 4000D Airflow); sin recorte de CPU esta pasada (build por debajo de 20.000 archivos).

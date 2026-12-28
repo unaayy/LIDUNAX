@@ -56,4 +56,5 @@ export const CASE_HUBS: Record<string, { name: string; path: string }> = {
   'jonsbo-jonsplus-z20': { name: 'Jonsbo Z20', path: '/jonsbo-z20-que-grafica-y-disipador-caben' },
   'fractal-design-pop-mini-air': { name: 'Fractal Design Pop Mini Air', path: '/fractal-design-pop-mini-air-que-grafica-y-disipador-caben' },
   'azza-fighter': { name: 'Azza Fighter', path: '/azza-fighter-que-grafica-y-disipador-caben' },
+  'msi-mag-forge-321r-airflow': { name: 'MSI MAG Forge 321R Airflow', path: '/msi-mag-forge-321r-airflow-que-grafica-y-disipador-caben' },
 };

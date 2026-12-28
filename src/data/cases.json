@@ -604,8 +604,8 @@
     "slug": "msi-mag-forge-321r-airflow",
     "brand": "MSI",
     "model": "MSI MAG FORGE 321R AIRFLOW",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 390,
+    "maxCoolerHeightMM": 160
   },
   {
     "type": "case",
