@@ -60,4 +60,5 @@ export const CASE_HUBS: Record<string, { name: string; path: string }> = {
   'jonsbo-d32-pro': { name: 'Jonsbo D32 PRO', path: '/jonsbo-d32-pro-que-grafica-y-disipador-caben' },
   'lian-li-a4-h20-x4': { name: 'Lian Li A4-H20 X4', path: '/lian-li-a4-h20-x4-que-grafica-y-disipador-caben' },
   'okinos-cypress-3': { name: 'Okinos Cypress 3', path: '/okinos-cypress-3-que-grafica-y-disipador-caben' },
+  'fractal-design-focus-g': { name: 'Fractal Design Focus G', path: '/fractal-design-focus-g-que-grafica-y-disipador-caben' },
 };

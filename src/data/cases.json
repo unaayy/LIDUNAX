@@ -660,8 +660,8 @@
     "slug": "fractal-design-focus-g",
     "brand": "Fractal",
     "model": "Fractal Design Focus G",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 380,
+    "maxCoolerHeightMM": 165
   },
   {
     "type": "case",

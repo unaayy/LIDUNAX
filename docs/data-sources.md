@@ -316,3 +316,8 @@ En el top-40 GPU, 5 slugs se repetían para gráficas distintas (sapphire-pulse 
 
 - Okinos Cypress 3 (micro-ATX, 372 x 210 x 402 mm): GPU máx. según posición de los ventiladores frontales: 285 mm con el ventilador en la parte trasera del panel frontal y 320 mm con el ventilador delante del panel; disipador máx. 164 mm (manual del fabricante reproducido en https://manuals.plus/asin/B0DQPR55H6). Se puebla 285/164 mm, el mínimo conservador válido en ambas posiciones de ventilador, para no dar por buena una gráfica que solo entre moviendo los ventiladores. Ojo: una RTX 5070 Ti de 303 mm solo cabe con los ventiladores delante (+17 mm), una RX 9070 XT Sapphire Pulse de 320 mm quedaría en el límite exacto en esa posición, y un NH-D15 de 168 mm no cabe.
 - Rango pSEO caja+GPU 78→82 para incluir la Cypress 3 (las entradas 78-80 son duplicados de O11 Vision, North y C5 ARGB); CPU de cola 79→78 para seguir bajo el límite de 20.000 archivos de Cloudflare Pages.
+
+## Tramo 30 — 2026-12-29 (pasada x10 08:00, caja Fractal Design Focus G)
+
+- Fractal Design Focus G (ATX, 205 x 444 x 464 mm): GPU máx. 380 mm sin comprometer las bahías de disco, disipador máx. 165 mm, fuente máx. 230 mm, radiador frontal 280/240 mm y superior 240 mm (hoja de producto del fabricante reproducida en https://distrinode.co.za/documents/7350041084907/pc-case-fractal-design-focus-g-midi-tower-black-93902-leaflet.pdf?raw=1). Se puebla 380/165 mm. Ojo: una Astral 5090 de 358 mm entra con +22 mm y un NH-D15 de 168 mm no cabe por 3 mm; no confundir con la Focus G Mini (mismas medidas de GPU/disipador, micro-ATX).
+- Rango pSEO caja+GPU 82→83 para incluir la Focus G; sin recorte de CPU esta pasada (build por debajo de 20.000 archivos).
