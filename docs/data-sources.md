@@ -326,3 +326,8 @@ En el top-40 GPU, 5 slugs se repetían para gráficas distintas (sapphire-pulse 
 
 - Thermaltake View 170 TG ARGB (CA-1Z4-00M1WN-00, micro-ATX/mini-ITX, 438 x 212 x 377,5 mm): GPU máx. 340 mm, disipador máx. 160 mm, fuente máx. 180 mm, radiador superior 280/240 mm y trasero 120 mm (manual y hoja de datos del fabricante reproducidos en https://distrinode.lv/documents/4711475645349/pc-case-thermaltake-view-170-tg-argb-snow-micro-tower-white-29415-leaflet.pdf y https://www.1fodiscount.com/ressources/site/document/product/presentation-de-la-gamme-pour-thermaltake-view-170-tg-noir_12014.pdf). Se puebla 340/160 mm. Ojo: una Astral 5090 de 358 mm no cabe (sobran 18 mm), un Peerless Assassin 120 SE de 155 mm entra con solo +5 mm y un NH-D15 de 168 mm no cabe.
 - Rango pSEO caja+GPU 83→84 para incluir la View 170 ARGB; CPU de cola 78→77 para seguir bajo el límite de 20.000 archivos de Cloudflare Pages.
+
+## Tramo 32 — 2026-12-29 (pasada x10 13:00, caja NZXT H5 Flow RGB (2024))
+
+- NZXT H5 Flow RGB (2024) (CC-H52FB-R1/CC-H52FW-R1, semitorre ATX compacta, 465 x 225 x 430 mm): GPU máx. 410 mm, disipador máx. 170 mm, fuente máx. 200 mm, radiador frontal 360 mm y superior 240 mm (280 mm solo con memoria de perfil bajo) (ficha y soporte del fabricante: https://nzxt.com/en-intl/products/h5-flow-rgb?variant=1 y https://support.nzxt.com/hc/en-us/articles/40225168535451-H5-Flow-2024-Specs). Se puebla 410/170 mm. Ojo: una Astral 5090 de 358 mm entra con +52 mm y un NH-D15 de 168 mm con solo +2 mm; no confundir con la H5 Flow de 2022/2023 (365 mm de GPU).
+- Rango pSEO caja+GPU 84→85 para incluir la H5 Flow RGB (2024); sin recorte de CPU esta pasada (build por debajo de 20.000 archivos).

@@ -676,8 +676,8 @@
     "slug": "nzxt-h5-flow-rgb-2024",
     "brand": "NZXT",
     "model": "NZXT H5 Flow RGB (2024)",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 410,
+    "maxCoolerHeightMM": 170
   },
   {
     "type": "case",
@@ -1092,8 +1092,8 @@
     "slug": "nzxt-h5-flow-rgb-2024",
     "brand": "NZXT",
     "model": "NZXT H5 Flow RGB (2024)",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 410,
+    "maxCoolerHeightMM": 170
   },
   {
     "type": "case",

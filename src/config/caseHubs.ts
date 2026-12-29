@@ -62,4 +62,5 @@ export const CASE_HUBS: Record<string, { name: string; path: string }> = {
   'okinos-cypress-3': { name: 'Okinos Cypress 3', path: '/okinos-cypress-3-que-grafica-y-disipador-caben' },
   'fractal-design-focus-g': { name: 'Fractal Design Focus G', path: '/fractal-design-focus-g-que-grafica-y-disipador-caben' },
   'thermaltake-view-170-argb': { name: 'Thermaltake View 170 ARGB', path: '/thermaltake-view-170-argb-que-grafica-y-disipador-caben' },
+  'nzxt-h5-flow-rgb-2024': { name: 'NZXT H5 Flow RGB (2024)', path: '/nzxt-h5-flow-rgb-2024-que-grafica-y-disipador-caben' },
 };
