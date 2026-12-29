@@ -64,4 +64,5 @@ export const CASE_HUBS: Record<string, { name: string; path: string }> = {
   'thermaltake-view-170-argb': { name: 'Thermaltake View 170 ARGB', path: '/thermaltake-view-170-argb-que-grafica-y-disipador-caben' },
   'nzxt-h5-flow-rgb-2024': { name: 'NZXT H5 Flow RGB (2024)', path: '/nzxt-h5-flow-rgb-2024-que-grafica-y-disipador-caben' },
   'nzxt-h9-flow-rgb-2025': { name: 'NZXT H9 Flow RGB+ (2025)', path: '/nzxt-h9-flow-rgb-2025-que-grafica-y-disipador-caben' },
+  'corsair-7000d-airflow': { name: 'Corsair 7000D AIRFLOW', path: '/corsair-7000d-airflow-que-grafica-y-disipador-caben' },
 };

@@ -716,8 +716,8 @@
     "slug": "corsair-7000d-airflow",
     "brand": "Corsair",
     "model": "Corsair 7000D AIRFLOW",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 450,
+    "maxCoolerHeightMM": 190
   },
   {
     "type": "case",
@@ -4892,8 +4892,8 @@
     "slug": "corsair-7000d-airflow",
     "brand": "Corsair",
     "model": "Corsair 7000D AIRFLOW",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 450,
+    "maxCoolerHeightMM": 190
   },
   {
     "type": "case",
