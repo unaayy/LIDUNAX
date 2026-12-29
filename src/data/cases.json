@@ -668,8 +668,8 @@
     "slug": "thermaltake-view-170-argb",
     "brand": "Thermaltake",
     "model": "Thermaltake View 170 ARGB",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 340,
+    "maxCoolerHeightMM": 160
   },
   {
     "type": "case",
@@ -1164,8 +1164,8 @@
     "slug": "thermaltake-view-170-argb",
     "brand": "Thermaltake",
     "model": "Thermaltake View 170 ARGB",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 340,
+    "maxCoolerHeightMM": 160
   },
   {
     "type": "case",
@@ -7044,8 +7044,8 @@
     "slug": "thermaltake-view-170-argb",
     "brand": "Thermaltake",
     "model": "Thermaltake View 170 ARGB",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 340,
+    "maxCoolerHeightMM": 160
   },
   {
     "type": "case",

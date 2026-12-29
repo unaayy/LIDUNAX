@@ -321,3 +321,8 @@ En el top-40 GPU, 5 slugs se repetían para gráficas distintas (sapphire-pulse 
 
 - Fractal Design Focus G (ATX, 205 x 444 x 464 mm): GPU máx. 380 mm sin comprometer las bahías de disco, disipador máx. 165 mm, fuente máx. 230 mm, radiador frontal 280/240 mm y superior 240 mm (hoja de producto del fabricante reproducida en https://distrinode.co.za/documents/7350041084907/pc-case-fractal-design-focus-g-midi-tower-black-93902-leaflet.pdf?raw=1). Se puebla 380/165 mm. Ojo: una Astral 5090 de 358 mm entra con +22 mm y un NH-D15 de 168 mm no cabe por 3 mm; no confundir con la Focus G Mini (mismas medidas de GPU/disipador, micro-ATX).
 - Rango pSEO caja+GPU 82→83 para incluir la Focus G; sin recorte de CPU esta pasada (build por debajo de 20.000 archivos).
+
+## Tramo 31 — 2026-12-29 (pasada x10 10:45, caja Thermaltake View 170 ARGB)
+
+- Thermaltake View 170 TG ARGB (CA-1Z4-00M1WN-00, micro-ATX/mini-ITX, 438 x 212 x 377,5 mm): GPU máx. 340 mm, disipador máx. 160 mm, fuente máx. 180 mm, radiador superior 280/240 mm y trasero 120 mm (manual y hoja de datos del fabricante reproducidos en https://distrinode.lv/documents/4711475645349/pc-case-thermaltake-view-170-tg-argb-snow-micro-tower-white-29415-leaflet.pdf y https://www.1fodiscount.com/ressources/site/document/product/presentation-de-la-gamme-pour-thermaltake-view-170-tg-noir_12014.pdf). Se puebla 340/160 mm. Ojo: una Astral 5090 de 358 mm no cabe (sobran 18 mm), un Peerless Assassin 120 SE de 155 mm entra con solo +5 mm y un NH-D15 de 168 mm no cabe.
+- Rango pSEO caja+GPU 83→84 para incluir la View 170 ARGB; CPU de cola 78→77 para seguir bajo el límite de 20.000 archivos de Cloudflare Pages.
