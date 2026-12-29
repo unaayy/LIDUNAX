@@ -341,3 +341,8 @@ En el top-40 GPU, 5 slugs se repetían para gráficas distintas (sapphire-pulse 
 
 - Corsair 7000D AIRFLOW (CC-9011218-WW/CC-9011219-WW, torre completa ATX, 600 x 248 x 550 mm): GPU máx. 450 mm, disipador máx. 190 mm, fuente máx. 225 mm, radiadores de hasta 480 mm en frontal/lateral y 420 mm arriba (ficha del fabricante: https://www.corsair.com/us/en/p/pc-cases/cc-9011218-ww/7000d-airflow-full-tower-atx-pc-case-black-cc-9011218-ww?position=1&queryID=616fc5922287e8c579c5a955eeb08f34). Se puebla 450/190 mm. Ojo: una Astral 5090 de 358 mm entra con +92 mm y un NH-D15 de 168 mm con +22 mm; no confundir con la 7000X RGB de frontal de cristal.
 - Rango pSEO caja+GPU 87→90 para incluir la 7000D AIRFLOW (las entradas 87-88 son duplicados de LANCOOL 207 y H9 Elite ya en rango); sin recorte de CPU esta pasada (build por debajo de 20.000 archivos).
+
+## Tramo 35 — 2026-12-29 (pasada x10 21:00, caja Lian Li ODYSSEY X)
+
+- Lian Li ODYSSEY X (TR-01X/TR-01A, torre completa de aluminio transformable Dynamic/Dynamic-R/Performance, 575,5 x 234 x 558,5 mm en modo Dynamic): GPU máx. 423 mm, disipador máx. 167 mm, fuente máx. 280 mm, radiadores de hasta 480 mm según modo (ficha del fabricante: https://lian-li.com/product/odyssey-x/). Se puebla 423/167 mm en las dos entradas del dataset. Ojo: una Astral 5090 de 358 mm entra con +65 mm y un Peerless Assassin 120 SE de 155 mm con +12 mm, pero un NH-D15 de 168 mm no cabe por 1 mm.
+- Rango pSEO caja+GPU 90→91 para incluir la ODYSSEY X; sin recorte de CPU esta pasada (build por debajo de 20.000 archivos, margen estrecho).

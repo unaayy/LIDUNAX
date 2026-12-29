@@ -724,8 +724,8 @@
     "slug": "lian-li-odyssey-x",
     "brand": "Lian",
     "model": "Lian Li ODYSSEY X",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 423,
+    "maxCoolerHeightMM": 167
   },
   {
     "type": "case",
@@ -1620,8 +1620,8 @@
     "slug": "lian-li-odyssey-x",
     "brand": "Lian",
     "model": "Lian Li ODYSSEY X",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 423,
+    "maxCoolerHeightMM": 167
   },
   {
     "type": "case",
