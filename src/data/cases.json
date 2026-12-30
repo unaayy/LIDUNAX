@@ -740,8 +740,8 @@
     "slug": "thermaltake-view-270-plus-tg-argb",
     "brand": "Thermaltake",
     "model": "Thermaltake View 270 Plus TG ARGB",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 420,
+    "maxCoolerHeightMM": 180
   },
   {
     "type": "case",
@@ -1468,8 +1468,8 @@
     "slug": "thermaltake-view-270-plus-tg-argb",
     "brand": "Thermaltake",
     "model": "Thermaltake View 270 Plus TG ARGB",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 420,
+    "maxCoolerHeightMM": 180
   },
   {
     "type": "case",
@@ -3252,8 +3252,8 @@
     "slug": "thermaltake-view-270-plus-tg-argb",
     "brand": "Thermaltake",
     "model": "Thermaltake View 270 Plus TG ARGB",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 420,
+    "maxCoolerHeightMM": 180
   },
   {
     "type": "case",
@@ -3644,8 +3644,8 @@
     "slug": "thermaltake-view-270-plus-tg-argb",
     "brand": "Thermaltake",
     "model": "Thermaltake View 270 Plus TG ARGB",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 420,
+    "maxCoolerHeightMM": 180
   },
   {
     "type": "case",
@@ -4564,8 +4564,8 @@
     "slug": "thermaltake-view-270-plus-tg-argb",
     "brand": "Thermaltake",
     "model": "Thermaltake View 270 Plus TG ARGB",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 420,
+    "maxCoolerHeightMM": 180
   },
   {
     "type": "case",
