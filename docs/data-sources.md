@@ -346,3 +346,8 @@ En el top-40 GPU, 5 slugs se repetían para gráficas distintas (sapphire-pulse 
 
 - Lian Li ODYSSEY X (TR-01X/TR-01A, torre completa de aluminio transformable Dynamic/Dynamic-R/Performance, 575,5 x 234 x 558,5 mm en modo Dynamic): GPU máx. 423 mm, disipador máx. 167 mm, fuente máx. 280 mm, radiadores de hasta 480 mm según modo (ficha del fabricante: https://lian-li.com/product/odyssey-x/). Se puebla 423/167 mm en las dos entradas del dataset. Ojo: una Astral 5090 de 358 mm entra con +65 mm y un Peerless Assassin 120 SE de 155 mm con +12 mm, pero un NH-D15 de 168 mm no cabe por 1 mm.
 - Rango pSEO caja+GPU 90→91 para incluir la ODYSSEY X; sin recorte de CPU esta pasada (build por debajo de 20.000 archivos, margen estrecho).
+
+## Tramo 36 — 2026-12-30 (pasada x10 08:00, caja Lian Li LANCOOL 216)
+
+- Lian Li LANCOOL 216 (LAN216X, semitorre ATX, 480,9 x 235 x 491,7 mm, 2 ventiladores frontales de 160 mm + 1 trasero de 140 mm): GPU máx. 392 mm, disipador máx. 180,5 mm, fuente máx. 220 mm, radiadores de hasta 360 mm en frontal/superior (especificaciones del fabricante reproducidas en https://www.kitguru.net/components/cases/james-dawson/lian-li-lancool-216-case-review-atx-with-external-fan/ y https://www.tomshardware.com/news/lian-li-lancool-216-chassis). Se puebla 392/180 mm (180 conservador). Ojo: una Astral 5090 de 358 mm entra con +34 mm y un NH-D15 de 168 mm con +12 mm; radiador frontal resta grosor al espacio de GPU; no confundir con la LANCOOL 216 RGB (mismo chasis, ya poblada 392/180).
+- Rango pSEO caja+GPU 91→92 para incluir la LANCOOL 216; CPU de cola 76→75 para seguir bajo el límite de 20.000 archivos de Cloudflare Pages (19.986 en el build anterior).

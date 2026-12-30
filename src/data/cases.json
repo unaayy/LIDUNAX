@@ -732,8 +732,8 @@
     "slug": "lian-li-lancool-216",
     "brand": "Lian",
     "model": "Lian Li LANCOOL 216",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 392,
+    "maxCoolerHeightMM": 180
   },
   {
     "type": "case",
