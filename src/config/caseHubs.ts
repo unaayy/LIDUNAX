@@ -68,4 +68,5 @@ export const CASE_HUBS: Record<string, { name: string; path: string }> = {
   'lian-li-odyssey-x': { name: 'Lian Li ODYSSEY X', path: '/lian-li-odyssey-x-que-grafica-y-disipador-caben' },
   'lian-li-lancool-216': { name: 'Lian Li LANCOOL 216', path: '/lian-li-lancool-216-que-grafica-y-disipador-caben' },
   'thermaltake-view-270-plus-tg-argb': { name: 'Thermaltake View 270 Plus TG ARGB', path: '/thermaltake-view-270-plus-tg-argb-que-grafica-y-disipador-caben' },
+  'antec-flux': { name: 'Antec FLUX', path: '/antec-flux-que-grafica-y-disipador-caben' },
 };

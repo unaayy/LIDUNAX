@@ -748,8 +748,8 @@
     "slug": "antec-flux",
     "brand": "Antec",
     "model": "Antec FLUX",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 408,
+    "maxCoolerHeightMM": 180
   },
   {
     "type": "case",
@@ -4444,8 +4444,8 @@
     "slug": "antec-flux",
     "brand": "Antec",
     "model": "Antec FLUX",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 408,
+    "maxCoolerHeightMM": 180
   },
   {
     "type": "case",
