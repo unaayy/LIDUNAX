@@ -764,8 +764,8 @@
     "slug": "cooler-master-masterbox-nr200p-v2",
     "brand": "Cooler",
     "model": "Cooler Master MasterBox NR200P V2",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 334,
+    "maxCoolerHeightMM": 67
   },
   {
     "type": "case",
@@ -1900,8 +1900,8 @@
     "slug": "cooler-master-masterbox-nr200p-v2",
     "brand": "Cooler",
     "model": "Cooler Master MasterBox NR200P V2",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 334,
+    "maxCoolerHeightMM": 67
   },
   {
     "type": "case",
