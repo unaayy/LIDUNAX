@@ -780,8 +780,8 @@
     "slug": "corsair-9000d-rgb-airflow",
     "brand": "Corsair",
     "model": "Corsair 9000D RGB AIRFLOW",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 580,
+    "maxCoolerHeightMM": 180
   },
   {
     "type": "case",
@@ -2492,8 +2492,8 @@
     "slug": "corsair-9000d-rgb-airflow",
     "brand": "Corsair",
     "model": "Corsair 9000D RGB AIRFLOW",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 580,
+    "maxCoolerHeightMM": 180
   },
   {
     "type": "case",
