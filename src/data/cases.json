@@ -836,8 +836,8 @@
     "slug": "fractal-design-pop-air-rgb",
     "brand": "Fractal",
     "model": "Fractal Design Pop Air RGB",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 405,
+    "maxCoolerHeightMM": 170
   },
   {
     "type": "case",
