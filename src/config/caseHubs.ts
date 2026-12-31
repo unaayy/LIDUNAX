@@ -71,4 +71,5 @@ export const CASE_HUBS: Record<string, { name: string; path: string }> = {
   'antec-flux': { name: 'Antec FLUX', path: '/antec-flux-que-grafica-y-disipador-caben' },
   'cooler-master-masterbox-nr200p-v2': { name: 'Cooler Master MasterBox NR200P V2', path: '/cooler-master-masterbox-nr200p-v2-que-grafica-y-disipador-caben' },  'corsair-9000d-rgb-airflow': { name: 'Corsair 9000D RGB AIRFLOW', path: '/corsair-9000d-rgb-airflow-que-grafica-y-disipador-caben' },
   'mars-gaming-mc-s2': { name: 'Mars Gaming MC-S2', path: '/mars-gaming-mc-s2-que-grafica-y-disipador-caben' },
+  'corsair-frame-4000d-rs': { name: 'Corsair FRAME 4000D RS', path: '/corsair-frame-4000d-rs-que-grafica-y-disipador-caben' },
 };

@@ -804,8 +804,8 @@
     "slug": "corsair-frame-4000d-rs",
     "brand": "Corsair",
     "model": "Corsair FRAME 4000D RS",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 430,
+    "maxCoolerHeightMM": 170
   },
   {
     "type": "case",
@@ -3700,8 +3700,8 @@
     "slug": "corsair-frame-4000d-rs",
     "brand": "Corsair",
     "model": "Corsair FRAME 4000D RS",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 430,
+    "maxCoolerHeightMM": 170
   },
   {
     "type": "case",
