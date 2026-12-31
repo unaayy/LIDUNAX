@@ -812,8 +812,8 @@
     "slug": "fractal-design-focus-2",
     "brand": "Fractal",
     "model": "Fractal Design Focus 2",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 405,
+    "maxCoolerHeightMM": 170
   },
   {
     "type": "case",
@@ -1956,8 +1956,8 @@
     "slug": "fractal-design-focus-2",
     "brand": "Fractal",
     "model": "Fractal Design Focus 2",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 405,
+    "maxCoolerHeightMM": 170
   },
   {
     "type": "case",
@@ -11404,8 +11404,8 @@
     "slug": "fractal-design-focus-2",
     "brand": "Fractal",
     "model": "Fractal Design Focus 2",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 405,
+    "maxCoolerHeightMM": 170
   },
   {
     "type": "case",
