@@ -796,8 +796,8 @@
     "slug": "mars-gaming-mc-s2",
     "brand": "Mars",
     "model": "Mars Gaming MC-S2",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 256,
+    "maxCoolerHeightMM": 145
   },
   {
     "type": "case",
@@ -5108,8 +5108,8 @@
     "slug": "mars-gaming-mc-s2",
     "brand": "Mars",
     "model": "Mars Gaming MC-S2",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 256,
+    "maxCoolerHeightMM": 145
   },
   {
     "type": "case",
