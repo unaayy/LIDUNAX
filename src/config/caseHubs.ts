@@ -74,4 +74,5 @@ export const CASE_HUBS: Record<string, { name: string; path: string }> = {
   'corsair-frame-4000d-rs': { name: 'Corsair FRAME 4000D RS', path: '/corsair-frame-4000d-rs-que-grafica-y-disipador-caben' },
   'fractal-design-focus-2': { name: 'Fractal Design Focus 2', path: '/fractal-design-focus-2-que-grafica-y-disipador-caben' },
   'asus-rog-strix-helios': { name: 'Asus ROG Strix Helios', path: '/asus-rog-strix-helios-que-grafica-y-disipador-caben' },
+  'deepcool-ch260': { name: 'Deepcool CH260', path: '/deepcool-ch260-que-grafica-y-disipador-caben' },
 };

@@ -828,8 +828,8 @@
     "slug": "deepcool-ch260",
     "brand": "Deepcool",
     "model": "Deepcool CH260",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 388,
+    "maxCoolerHeightMM": 174
   },
   {
     "type": "case",
@@ -2780,8 +2780,8 @@
     "slug": "deepcool-ch260",
     "brand": "Deepcool",
     "model": "Deepcool CH260",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 388,
+    "maxCoolerHeightMM": 174
   },
   {
     "type": "case",
