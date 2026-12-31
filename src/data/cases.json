@@ -820,8 +820,8 @@
     "slug": "asus-rog-strix-helios",
     "brand": "Asus",
     "model": "Asus ROG Strix Helios",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 450,
+    "maxCoolerHeightMM": 190
   },
   {
     "type": "case",
