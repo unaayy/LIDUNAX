@@ -79,4 +79,5 @@ export const CASE_HUBS: Record<string, { name: string; path: string }> = {
   'zalman-cubix': { name: 'Zalman CUBIX', path: '/zalman-cubix-que-grafica-y-disipador-caben' },
   'deepcool-cg530-4f': { name: 'Deepcool CG530 4F', path: '/deepcool-cg530-4f-que-grafica-y-disipador-caben' },
   'nzxt-h9-flow-2025': { name: 'NZXT H9 Flow (2025)', path: '/nzxt-h9-flow-2025-que-grafica-y-disipador-caben' },  'montech-king-65-pro': { name: 'Montech KING 65 PRO', path: '/montech-king-65-pro-que-grafica-y-disipador-caben' },
+  'deepcool-cc560-v2': { name: 'Deepcool CC560 V2', path: '/deepcool-cc560-v2-que-grafica-y-disipador-caben' },
 };

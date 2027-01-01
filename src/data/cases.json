@@ -876,8 +876,8 @@
     "slug": "deepcool-cc560-v2",
     "brand": "Deepcool",
     "model": "Deepcool CC560 V2",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 370,
+    "maxCoolerHeightMM": 163
   },
   {
     "type": "case",
