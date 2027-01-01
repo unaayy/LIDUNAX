@@ -76,4 +76,5 @@ export const CASE_HUBS: Record<string, { name: string; path: string }> = {
   'asus-rog-strix-helios': { name: 'Asus ROG Strix Helios', path: '/asus-rog-strix-helios-que-grafica-y-disipador-caben' },
   'deepcool-ch260': { name: 'Deepcool CH260', path: '/deepcool-ch260-que-grafica-y-disipador-caben' },
   'fractal-design-pop-air-rgb': { name: 'Fractal Design Pop Air RGB', path: '/fractal-design-pop-air-rgb-que-grafica-y-disipador-caben' },
+  'zalman-cubix': { name: 'Zalman CUBIX', path: '/zalman-cubix-que-grafica-y-disipador-caben' },
 };

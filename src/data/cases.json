@@ -844,8 +844,8 @@
     "slug": "zalman-cubix",
     "brand": "Zalman",
     "model": "Zalman CUBIX",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 260,
+    "maxCoolerHeightMM": 135
   },
   {
     "type": "case",
@@ -3020,8 +3020,8 @@
     "slug": "zalman-cubix",
     "brand": "Zalman",
     "model": "Zalman CUBIX",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 260,
+    "maxCoolerHeightMM": 135
   },
   {
     "type": "case",
