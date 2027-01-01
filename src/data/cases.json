@@ -852,8 +852,8 @@
     "slug": "deepcool-cg530-4f",
     "brand": "Deepcool",
     "model": "Deepcool CG530 4F",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 410,
+    "maxCoolerHeightMM": 160
   },
   {
     "type": "case",
@@ -1828,8 +1828,8 @@
     "slug": "deepcool-cg530-4f",
     "brand": "Deepcool",
     "model": "Deepcool CG530 4F",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 410,
+    "maxCoolerHeightMM": 160
   },
   {
     "type": "case",
