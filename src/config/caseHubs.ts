@@ -78,4 +78,5 @@ export const CASE_HUBS: Record<string, { name: string; path: string }> = {
   'fractal-design-pop-air-rgb': { name: 'Fractal Design Pop Air RGB', path: '/fractal-design-pop-air-rgb-que-grafica-y-disipador-caben' },
   'zalman-cubix': { name: 'Zalman CUBIX', path: '/zalman-cubix-que-grafica-y-disipador-caben' },
   'deepcool-cg530-4f': { name: 'Deepcool CG530 4F', path: '/deepcool-cg530-4f-que-grafica-y-disipador-caben' },
+  'nzxt-h9-flow-2025': { name: 'NZXT H9 Flow (2025)', path: '/nzxt-h9-flow-2025-que-grafica-y-disipador-caben' },
 };

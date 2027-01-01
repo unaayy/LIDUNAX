@@ -860,8 +860,8 @@
     "slug": "nzxt-h9-flow-2025",
     "brand": "NZXT",
     "model": "NZXT H9 Flow (2025)",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 410,
+    "maxCoolerHeightMM": 165
   },
   {
     "type": "case",
@@ -1708,8 +1708,8 @@
     "slug": "nzxt-h9-flow-2025",
     "brand": "NZXT",
     "model": "NZXT H9 Flow (2025)",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 410,
+    "maxCoolerHeightMM": 165
   },
   {
     "type": "case",
