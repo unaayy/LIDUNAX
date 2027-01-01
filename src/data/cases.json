@@ -884,8 +884,8 @@
     "slug": "fractal-design-define-r5",
     "brand": "Fractal",
     "model": "Fractal Design Define R5",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 310,
+    "maxCoolerHeightMM": 180
   },
   {
     "type": "case",
@@ -10652,8 +10652,8 @@
     "slug": "fractal-design-define-r5",
     "brand": "Fractal",
     "model": "Fractal Design Define R5",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 310,
+    "maxCoolerHeightMM": 180
   },
   {
     "type": "case",
@@ -15036,8 +15036,8 @@
     "slug": "fractal-design-define-r5",
     "brand": "Fractal",
     "model": "Fractal Design Define R5",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 310,
+    "maxCoolerHeightMM": 180
   },
   {
     "type": "case",
@@ -16924,8 +16924,8 @@
     "slug": "fractal-design-define-r5",
     "brand": "Fractal",
     "model": "Fractal Design Define R5",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 310,
+    "maxCoolerHeightMM": 180
   },
   {
     "type": "case",
@@ -21268,8 +21268,8 @@
     "slug": "fractal-design-define-r5",
     "brand": "Fractal",
     "model": "Fractal Design Define R5",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 310,
+    "maxCoolerHeightMM": 180
   },
   {
     "type": "case",
@@ -31180,8 +31180,8 @@
     "slug": "fractal-design-define-r5",
     "brand": "Fractal",
     "model": "Fractal Design Define R5",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 310,
+    "maxCoolerHeightMM": 180
   },
   {
     "type": "case",
