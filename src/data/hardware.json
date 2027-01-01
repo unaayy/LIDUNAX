@@ -60592,8 +60592,8 @@
     "slug": "montech-king-65-pro",
     "brand": "Montech",
     "model": "Montech KING 65 PRO",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 420,
+    "maxCoolerHeightMM": 175
   },
   {
     "type": "case",
@@ -63048,8 +63048,8 @@
     "slug": "montech-king-65-pro",
     "brand": "Montech",
     "model": "Montech KING 65 PRO",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 420,
+    "maxCoolerHeightMM": 175
   },
   {
     "type": "case",
