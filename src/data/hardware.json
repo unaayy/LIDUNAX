@@ -60648,8 +60648,8 @@
     "slug": "cooler-master-q300l-v2",
     "brand": "Cooler",
     "model": "Cooler Master Q300L V2",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 360,
+    "maxCoolerHeightMM": 159
   },
   {
     "type": "case",

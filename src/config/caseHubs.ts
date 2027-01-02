@@ -83,4 +83,5 @@ export const CASE_HUBS: Record<string, { name: string; path: string }> = {
   'fractal-design-define-r5': { name: 'Fractal Design Define R5', path: '/fractal-design-define-r5-que-grafica-y-disipador-caben' },
   'nzxt-h510': { name: 'NZXT H510', path: '/nzxt-h510-que-grafica-y-disipador-caben' },
   'lian-li-vector-v100r': { name: 'Lian Li Vector V100R', path: '/lian-li-vector-v100r-que-grafica-y-disipador-caben' },
+  'cooler-master-q300l-v2': { name: 'Cooler Master Q300L V2', path: '/cooler-master-q300l-v2-que-grafica-y-disipador-caben' },
 };
