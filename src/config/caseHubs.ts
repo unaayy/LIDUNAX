@@ -84,4 +84,5 @@ export const CASE_HUBS: Record<string, { name: string; path: string }> = {
   'nzxt-h510': { name: 'NZXT H510', path: '/nzxt-h510-que-grafica-y-disipador-caben' },
   'lian-li-vector-v100r': { name: 'Lian Li Vector V100R', path: '/lian-li-vector-v100r-que-grafica-y-disipador-caben' },
   'cooler-master-q300l-v2': { name: 'Cooler Master Q300L V2', path: '/cooler-master-q300l-v2-que-grafica-y-disipador-caben' },
+  'antec-c8-wood': { name: 'Antec C8 Wood', path: '/antec-c8-wood-que-grafica-y-disipador-caben' },
 };

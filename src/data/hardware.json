@@ -60656,8 +60656,8 @@
     "slug": "antec-c8-wood",
     "brand": "Antec",
     "model": "Antec C8 Wood",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 440,
+    "maxCoolerHeightMM": 175
   },
   {
     "type": "case",
