@@ -900,8 +900,8 @@
     "slug": "lian-li-vector-v100r",
     "brand": "Lian",
     "model": "Lian Li Vector V100R",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 420,
+    "maxCoolerHeightMM": 178
   },
   {
     "type": "case",
@@ -1628,8 +1628,8 @@
     "slug": "lian-li-vector-v100r",
     "brand": "Lian",
     "model": "Lian Li Vector V100R",
-    "maxGpuLengthMM": null,
-    "maxCoolerHeightMM": null
+    "maxGpuLengthMM": 420,
+    "maxCoolerHeightMM": 178
   },
   {
     "type": "case",
